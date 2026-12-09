@@ -1,33 +1,28 @@
 # VisuQHL
 
-VisuQHL generates derivations in quantum Hoare logic (QHL+) for annotated quantum programs and shows them in a
-browser. You write a program, its pre- and postcondition, a loop invariant and a bound function for each loop, and
-optionally intermediate assertions. The generator applies the QHL+ proof rules backwards, builds the derivation
-tree, and checks every verification condition: classical parts with Z3, quantum parts with SymPy (or NumPy for large
-examples). What it cannot build or check becomes a hole. The viewer shows the result in four linked views: the
-program with its circuit and Γ column, the control flow as an automaton, the derivation tree, and the tree cut into
-steps.
+VisuQHL generates proof derivations in quantum Hoare logic for annotated quantum programs and shows them in a
+browser. The logic is QHL+ from Ying's paper "A Practical Quantum Hoare Logic with Classical Variables, I".
+
+You write a program with its precondition, its postcondition and a loop invariant for each loop. The generator
+applies the proof rules backwards from the postcondition, builds the derivation tree and checks each verification
+condition with Z3, SymPy or NumPy. The viewer shows the program, its control flow as an automaton, the derivation
+tree and the tree split into smaller steps. Clicking an item in one view highlights it in the others.
 
 This repository accompanies the paper *VisuQHL: Generating and Exploring Quantum Hoare Logic Derivations*.
 
-## Repository layout
+## Layout
 
 | Folder | Contents |
 |---|---|
-| `generator/` | `qhlgen.py`: parser, derivation generator and checker. `sessions.py`: the session analysis behind the Γ column. `simulate.py`: the symbolic simulator for the qubit states in Γ. `qhlview.py`: the notebook front end. `examples/`: the 14 example scripts. `test_*.py`: the tests. |
-| `app/` | The viewer: `index.html`, `app.js`, `export.js`, `styles.css`. A static page; it needs no server. `proofs/` holds the 18 data files the example scripts write. |
-| `notebook/` | `qhl_viewer.ipynb`, the fix loop for one program in Jupyter, and `out/`, the viewer pages it saves. |
-| `measurements/` | The scripts that rebuild Tables 1 and 2 of the paper, and `results/`, the raw results behind them. |
+| `generator/` | The generator and checker (`qhlgen.py`), the session analysis for the Γ column (`sessions.py`), the simulator (`simulate.py`), the notebook front end (`qhlview.py`), the example scripts and the tests |
+| `app/` | The viewer, a static web page. `proofs/` holds the data files of the examples |
+| `notebook/` | A Jupyter notebook that derives one program step by step |
+| `measurements/` | The scripts and raw results for Tables 1 and 2 of the paper |
 
-## Requirements and installation
+## Installation
 
-- Python 3 with SymPy, NumPy and Z3 (the Python module `z3`). The results in this repository were produced with
-  Python 3.14.7, SymPy 1.14.0, NumPy 2.5.5 and Z3 5.1.0 on macOS.
-- A web browser for the viewer.
-- For the notebook: JupyterLab (or VS Code with the Jupyter extension).
-- For `measurements/nbtime.py`: `nbformat`, `nbclient` and `ipykernel`.
-
-All commands in this file use a virtual environment at `generator/.venv` and run from the repository root:
+You need Python 3 with SymPy, NumPy and Z3, and a web browser. We used Python 3.14.7, SymPy 1.14.0, NumPy 2.5.5 and
+Z3 5.1.0 on macOS.
 
 ```sh
 python3 -m venv generator/.venv
@@ -35,187 +30,89 @@ generator/.venv/bin/python -m pip install sympy numpy z3-solver
 generator/.venv/bin/python -m pip install jupyterlab nbformat nbclient ipykernel   # notebook and measurements
 ```
 
-`z3-solver` from pip provides the module `z3`. If Z3 is already installed system-wide with Python bindings (for
-example by Homebrew), you can instead create the environment with `python3 -m venv --system-site-packages
-generator/.venv` and leave out `z3-solver`; the paper's results used this setup.
+All commands below run from the repository root.
 
-## Quick start
+## Running an example
 
 ```sh
 generator/.venv/bin/python generator/examples/rus.py
 ```
 
-The script prints the derivation of repeat-until-success (RUS) with a mark for each verification condition and
-writes `app/proofs/rus.gen.js`, `rus-noinv.gen.js` and `rus-wronginv.gen.js`. Open `app/index.html` in a browser
-(double-click it; no server is needed) and pick an example from the menu in the header. You can also add an example's
-key to the URL, such as `index.html#qpe`. The data files of all 14 examples are already in `app/proofs`, so the viewer
-works without running anything.
+This prints the derivation of the repeat-until-success (RUS) program with a mark on each verification condition and
+writes its data file to `app/proofs/`. Then open `app/index.html` in a browser and pick an example from the menu. The
+data files of all examples are already in the repository, so the viewer also works before you run anything.
 
-## The examples
+The marks are ✓ for checked exactly, ≈ for tested on random samples, ✗ for fails with a counterexample and ? for a
+hole.
 
-Each script in `generator/examples/` builds one derivation, prints it, runs the session analysis and (except for the
-two Fermi-Hubbard examples) the symbolic simulation, and writes `app/proofs/<key>.gen.js`. The data files are
-deterministic: a run writes the same bytes again.
+## Examples
 
-| Script | Program | Qubits | Rule appl. | VCs | Notes |
-|---|---|---|---|---|---|
-| `rus.py` | Repeat-until-success (QEDIA's HeraldedRUS) | 2 | 14 | 4 ✓ | A loop around a measurement. Also writes `rus-noinv` and `rus-wronginv`. |
-| `qft.py` | QFT for n = 3, Ying's Examples 3.2, 5.1 and 5.2 | 3 | 14 | 6 ✓ | Straight-line, with Ying's intermediate assertions. Also writes `qft-wrongassert`. |
-| `tgate.py` | T gate by magic-state injection | 2 | 8 | 3 ✓ | An `if` on a measurement outcome. |
-| `qftloop.py` | QFT rotations on q[1] as a loop (our rewrite) | 3 | 10 | 7 ✓ | The counter is a gate parameter and a subscript: `CR(l)[q[l], q[1]]`. Also writes `qftloop-loose`. |
-| `bell.py` | Bell state (QEDIA) | 2 | 3 | 1 ✓ | |
-| `parh.py` | Parallel Hadamard, n = 3 (QEDIA) | 3 | 10 | 5 ✓ | Size parameter `N`. |
-| `cluster.py` | Cluster state, n = 3 (QEDIA) | 3 | 19 | 11 ✓ | Size parameter `N`. |
-| `qftq.py` | QFT with QEDIA's nested loops, n = 3 | 3 | 37 | 23 ✓ | Size parameter `N`. |
-| `iqft.py` | Inverse QFT with nested loops, n = 3 (QEDIA) | 3 | 37 | 23 ✓ | |
-| `qpe.py` | Phase estimation, 3 counting qubits (QEDIA) | 4 | 55 | 33 ✓ | Size parameter `N` (counting qubits). |
-| `trotter.py` | Trotter product formula, transverse-field Ising model, N = 2 (QEDIA) | 3 | 44 | 12 ✓, 14 ≈ | Numeric checks. |
-| `bk.py` | Bravyi-Kitaev basis change, 4 qubits (QEDIA) | 4 | 42 | 33 ✓ | Two nested loops around an `if`, for every input state. |
-| `hubbardlcu.py` | Fermi-Hubbard LCU block encoding (QEDIA) | 8 | 48 | 10 ✓, 15 ≈ | Numeric checks; not simulated. |
-| `hubbardqsp.py` | Fermi-Hubbard QSP after Bravyi-Kitaev (QEDIA) | 8 | 147 | 41 ✓, 44 ≈ | Numeric checks; not simulated. |
+| Script | Program | Qubits | Rule applications | Verification conditions |
+|---|---|---|---|---|
+| `qft.py` | QFT example of the QHL+ paper | 3 | 14 | 6 |
+| `rus.py` | Repeat-until-success | 2 | 14 | 4 |
+| `bell.py` | Bell state | 2 | 3 | 1 |
+| `parh.py` | Parallel Hadamard | 3 | 10 | 5 |
+| `cluster.py` | Cluster state | 3 | 19 | 11 |
+| `qftq.py` | QFT with nested loops | 3 | 37 | 23 |
+| `iqft.py` | Inverse QFT | 3 | 37 | 23 |
+| `qpe.py` | Phase estimation | 4 | 55 | 33 |
+| `trotter.py` | Trotter product formula | 3 | 44 | 26, of which 14 tested |
+| `bk.py` | Bravyi-Kitaev transformation | 4 | 42 | 33 |
+| `hubbardlcu.py` | Fermi-Hubbard LCU block encoding | 8 | 48 | 25, of which 15 tested |
+| `hubbardqsp.py` | Fermi-Hubbard QSP | 8 | 147 | 85, of which 44 tested |
+| `tgate.py` | T gate by magic-state injection | 2 | 8 | 3 |
+| `qftloop.py` | QFT rotations as a loop | 3 | 10 | 7 |
 
-✓ is a verification condition checked exactly, ≈ one tested numerically. The ten QEDIA programs plus RUS are all
-eleven of QEDIA's verified programs (Lean 4), ported as fixed small instances; each script's docstring cites the Lean
-definitions it follows, with file and line.
+The eleven programs from `rus.py` to `hubbardqsp.py` are the programs verified in QEDIA, as small fixed instances.
+The scripts `parh.py`, `cluster.py`, `qftq.py` and `qpe.py` take their size from the line `N = 3`.
 
-**Numeric checks.** In `trotter`, `hubbardlcu` and `hubbardqsp`, exact simplification is out of reach (symbolic 8×8
-predicates, or a 256-dimensional space). Their matrices are NumPy functions of a random sample, and every quantum
-verification condition is tested in floating point. The classical parts and the `Dist` conditions are still proved by
-Z3.
-
-**Versions with broken annotations.** A normal run of three scripts also writes these versions for the viewer, listed
-in the menu under their example:
-
-| Key | Written by | What is broken | Result |
-|---|---|---|---|
-| `rus-noinv` | `rus.py` | no loop invariant | the loop and the verification condition before it are holes |
-| `rus-wronginv` | `rus.py` | the precondition used as the loop invariant | 2 fail with counterexamples, 2 checked |
-| `qft-wrongassert` | `qft.py` | the assertion after `H[q[2]]` claims the phase `0.j₂j₃` one line too early | 2 fail, 4 checked |
-| `qftloop-loose` | `qftloop.py` | invariant `0 ≤ l ≤ 3` instead of `1 ≤ l ≤ 3` | 2 `Dist` conditions fail with `l = 0`, 5 checked |
-
-To print one of them on the console instead, pass a flag; the script then writes no file:
-
-```sh
-generator/.venv/bin/python generator/examples/rus.py --variant missing-invariant   # or wrong-invariant
-generator/.venv/bin/python generator/examples/qft.py --variant wrong-assert
-generator/.venv/bin/python generator/examples/qftloop.py --variant loose-bound
-```
-
-**Other sizes.** `parh.py`, `cluster.py`, `qftq.py` and `qpe.py` take their size from the line `N = 3`. Changing it
-gives the program, the input and the specification at that size; the loop invariants and bound functions are already
-written in `N`. Display texts stay written for n = 3. Such a run overwrites the example's data file, so restore it
-afterwards with `git checkout app/proofs`.
-
-**Run times.** Each script finishes within a few seconds; all 14 together take about 25 seconds.
+Three scripts also write versions with a broken annotation, which the viewer lists under the example. `rus.py`
+writes one without a loop invariant and one with a wrong loop invariant, `qft.py` one with an assertion placed one
+line too early, and `qftloop.py` one whose loop invariant admits `l = 0`.
 
 ## The viewer
 
-`app/index.html` reads the data files listed in it and shows one example at a time. The header holds the example menu
-(grouped by source: Ying's QHL+ paper, QEDIA, and ours), the count of verification conditions by result, and the
-**Export** menu.
-
 | View | Shows |
 |---|---|
-| Program (top left) | The program with its pre- and postcondition and `assert` lines; next to it a circuit with one wire per qubit, and the Γ column: the sessions and their types after each line, and the state each session holds. |
-| Automaton (top right) | The control flow, laid out from the program. Each edge carries its assertion, with the classical part in blue. Loops and branches are drawn as regions that nest the way the derivation does. |
-| Derivation tree (bottom left) | The whole derivation, with the rule names of Ying's and QEDIA's papers, such as `(Axiom-Uni)` and `(Rule-Loop-tot)`. |
-| Steps (bottom right) | The same derivation cut into steps, each in a dashed frame; a premise split out reads `(Step I)`. |
+| Program | The program with its assertions, a circuit and the Γ column |
+| Automaton | The control flow, with an assertion on each edge |
+| Derivation tree | The whole derivation with the rule names of QHL+ |
+| Steps | The same derivation split into smaller steps |
 
-- **Selection.** Clicking a line, a box, a region, a tree node or a step row selects that proof node in every view.
-  Each view scrolls just far enough to show it.
-- **The bar at the bottom** shows what no view shows for the selected node: how a verification condition was
-  checked, its counterexample or why it is a hole (**Check**), the substitution of an assignment or measurement
-  (**Subst**), and, for the whole program, the matrices whose legality rests on numeric evidence (**Notes**).
-- **Split and merge.** Click a red rule name in the tree, or `split` in Steps, to make a subtree its own step; `merge
-  into parent` in a step's title puts it back.
-- **Folding.** The second premise of Rule-Loop-tot (the termination premise, which proves the loop body again with the
-  bound function) starts folded into one line in the tree; click `show` to open it. Subformulas longer than 16
-  characters fold to `…`; click to open.
-- **Names.** A name with a dotted underline, such as `J` in RUS or a state name in Γ, opens its definition on click.
-- **Run mode.** **Run** in the Program header steps through one execution: `next step` (at a measurement, one button
-  per outcome with its probability), the classical values, the sessions with their states, and the probability of
-  the outcomes picked so far.
-- **Export.** **Automaton as SVG** downloads `automaton.svg`. **Steps as LaTeX** gives the steps as currently split,
-  to copy or download as `steps.tex`; its first comment lists the packages it needs.
-- **Marks and colours.** ✓ checked (proved exactly), ≈ tested (held on random samples only), ✗ fails (with a
-  counterexample), ? hole (not built or not checkable). Holes and failures get a dashed orange outline, and the header
-  turns orange. Each proof level from 2 to 10 has its own pale background colour, the same in every view. Green and
-  red mark the routes of measurement outcomes 0 and 1. In Γ, the qubits of a session share a colour.
+Clicking a line, a box, a tree node or a step selects it in every view. The bar at the bottom shows how the selected
+verification condition was checked, and its counterexample when it fails. Run steps through one execution of the
+program and asks for the outcome at each measurement. Export saves the automaton as SVG and the steps as LaTeX.
 
-Drag the gaps between views to resize them; double-click a gap to reset it.
+The Γ column lists after each line which qubits may be entangled and the state of each group. The groups come from a
+session analysis in the style of Qafny's session types, and the states come from a symbolic simulation.
 
-## The notebook
+## Notebook
 
 ```sh
 generator/.venv/bin/jupyter lab notebook/qhl_viewer.ipynb
 ```
 
-Run the cells from the top. The viewer appears under each cell, and `qhlview.show(..., path=...)` also saves it as a
-standalone page in `notebook/out/`. The notebook derives RUS three times, changing only the loop invariant:
-
-1. no invariant: `qhlview.failures` prints two holes;
-2. the precondition as invariant: two verification conditions fail, each with a counterexample;
-3. the right invariant `J(m)`: it prints `everything is checked`.
-
-A fourth part has a Bell-state program with an editable intermediate assertion, and the last cell shows any example
-from `app/proofs` by key. To execute the whole notebook from the command line:
-
-```sh
-generator/.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebook/qhl_viewer.ipynb
-```
+The notebook derives RUS three times, with no loop invariant, with a wrong one and with the right one. The viewer
+appears under each cell.
 
 ## Writing your own program
-
-**Program syntax.**
 
 ```
 S ::= skip | x := e | q := |0> | m := M[q1, ..., qk] | U[q1, ..., qk] | U(e1, ..., ej)[q1, ..., qk]
     | S1; S2 | { S } | if b then S1 else S0 fi | while b do S od | assert P
 ```
 
-`x`, `m` are classical integer variables; `e` and `b` are integer expressions with `+ - * ^`, `monus(e1, e2)`
-(subtraction cut at 0), comparisons `= != < <= > >=`, `and`, `or`, `not`. A qubit is a name or an array element
-`q[e]` whose subscript may be a classical expression. `U(e1, ...)` is a gate with classical parameters. `#` starts a
-comment.
+Classical variables hold integers. Expressions use `+ - * ^`, `monus(e1, e2)`, comparisons and `and`, `or`, `not`.
+A qubit is a name or an array element `q[e]`. A gate can take classical parameters, as in `U(e1, ..., ej)`.
 
-**Annotations.** For each loop (`qhlgen.loops(prog)` lists them in program order) set `loop.invariant = (phi, A)` and,
-for total correctness, the bound function `loop.rank = t`. A loop without an invariant is a hole. An outermost loop
-without a bound function is proved with Rule-Loop-par (partial correctness). `assert P` names an intermediate
-assertion; pass its meaning as `Generator(ctx, disp, annotations={'P': (phi, A)})`. A predicate is a pair: a classical
-formula `phi` (from `parse_expr`, or `TRUE`) and a quantum predicate `A` (`QName('A')`, or `QName('A', (e1, ...))`
-with classical arguments).
-
-**The Context** gives every name its meaning:
-
-```python
-Context(qubits, cvars, gates, meas, preds, params, samples=12, seed=7, sampler=None)
-```
-
-- `qubits`: the qubit names in tensor order, such as `['a', 'd']` or `['q[1]', 'q[2]', 'q[3]']`.
-- `cvars`: the domain of each classical variable: `'bit'`, `'nat'`, `'int'`, or a range `(lo, hi)`. Quantum checks
-  enumerate the finite ones.
-- `gates`: name to SymPy matrix, or to a function of the gate's classical parameters.
-- `meas`: name to the list of measurement operators `[M0, M1, ...]`.
-- `preds`: name to a matrix on all qubits, or to a function of the predicate's classical arguments.
-- `params`: the SymPy symbols the matrices may contain. Their SymPy assumptions (`real=True`, `positive=True`, ...)
-  are respected by the random samples.
-- `samples`, `seed`: the number of random points for numeric tests, and the seed. With `samples=0` an unproved
-  quantum condition is a hole.
-- `sampler`: a function of a `random.Random` that returns a sample `S`. With it the context is numeric: gates,
-  measurements and predicates are functions of `S` (and their classical arguments) that return NumPy arrays.
-
-**Generate, export, show.** `Generator(ctx, disp).generate(prog, pre, post)` returns the derivation tree.
-`print_tree(gen, root)` prints it. `payload(gen, root, prog, source, title, extra=None)` builds the data the viewer
-reads. `export_js(path, key, data)` writes it as a data file; to show it in `app/index.html`, put the file in
-`app/proofs/` and add a `<script src="proofs/<key>.gen.js">` line to `index.html`. `qhlview.show(data, path=None)`
-shows the viewer in a notebook cell and, with `path`, saves a standalone page. `qhlview.failures(data)` lists what is
-missing or fails. A `Display(inline=..., defs=...)` sets how names are printed and the definitions the viewer opens.
-
-A minimal complete example, run from the repository root with `generator/.venv/bin/python flip.py`:
+`Context` takes the qubits, the domain of each classical variable (`'bit'`, `'nat'`, `'int'` or a range) and the
+SymPy matrices of the gates, measurements and predicates. `params` lists the symbols these matrices contain. Each
+loop gets a loop invariant and a bound function. The following script is a complete example.
 
 ```python
 import sys
-sys.path.insert(0, 'generator')           # run from the repository root
+sys.path.insert(0, 'generator')
 import sympy as sp
 from sessions import declare, session_types
 from qhlgen import (TRUE, Context, Display, Generator, QName, loops, parse_expr,
@@ -256,82 +153,32 @@ print(qhlview.failures(data))
 qhlview.show(data, path='flip.html')      # a standalone viewer page
 ```
 
-It prints a derivation with 5 verification conditions, all checked, then `everything is checked`, and writes
-`flip.html`. Change the invariant to `QName('P0')` to see a verification condition fail. To add qubit states to Γ,
-run a `Simulator` from `simulate.py` as the example scripts do.
-
-## The Γ column
-
-The Γ column comes from a session analysis after Qafny's session types (Li et al., ECOOP 2024), in
-`generator/sessions.py`. The qubits are split into sessions, groups that may be entangled, and each session has a type:
-`Nor(b)` (the basis state `|b⟩`), `Had(r)` (the qubit `(|0⟩ + e^{2πi·r}|1⟩)/√2`) or `CH` (any state). The indices `b`
-and `r` are expressions in the input bits, such as `Had(0.j₁j₂)`. The typing rules read only the program and
-properties of the gate and measurement matrices; their texts, and whether each is Qafny's, adapted from Qafny or ours,
-are in the dictionary `RULES` in `sessions.py`, and the viewer opens them from the tags in the Γ column. The input's
-sessions and types are part of the specification, given with `declare(ctx, ...)`.
-
-`generator/simulate.py` runs the program forwards on a symbolic input state, one path per measurement outcome, and
-writes the qubit state next to each session. It also checks the rules: a session that joins qubits whose computed state
-factors is marked conservative, and a session finer than the computed state stops generation with an error. On the 12
-simulated examples all 147 rows agree with the computed states. `hubbardlcu` and `hubbardqsp` (8 qubits) are not
-simulated; their Γ shows types without states. The simulation is display only and plays no part in the derivation.
+Save it as `flip.py` and run it with `generator/.venv/bin/python flip.py`. It prints a derivation with 5 verification
+conditions, all checked, and writes `flip.html`. With `QName('P0')` as the loop invariant a verification condition
+fails. The scripts in `generator/examples/` show larger programs, intermediate assertions, numeric matrices and the
+simulation.
 
 ## Tests
 
 ```sh
 cd generator
-.venv/bin/python test_regressions.py   # unittest: "Ran 110 tests" and "OK"
-.venv/bin/python test_gen.py           # prints "ok"
-.venv/bin/python test_domains.py       # prints "ok"
+.venv/bin/python test_regressions.py
+.venv/bin/python test_gen.py
+.venv/bin/python test_domains.py
 ```
 
-Each takes about a second and writes no file. `test_regressions.py` prints some expected warnings about matrices whose
-legality is only tested. pytest also collects all three.
-
-## Reproducing the paper
-
-The scripts in `measurements/` rebuild Tables 1 and 2 and the times quoted in the text. Run them from the repository
-root, one at a time. `--out` names a new folder for the results, outside `app/`. Each script except `counts.py` copies
-`generator/`, `app/` and `notebook/` into a temporary directory and runs everything there, so nothing is written into
-the checkout. Before its recorded runs each script waits until the machine is quiet; `--no-wait` skips the wait.
+## Reproducing the tables of the paper
 
 ```sh
 PY=generator/.venv/bin/python
 $PY measurements/table1.py --out ~/qhl-results/table1         # Table 1, about 2 minutes
 $PY measurements/identical.py --out ~/qhl-results/identical   # data files and whole-script times, about 1 minute
-$PY measurements/nbtime.py --out ~/qhl-results/nbtime         # the RUS cells of the notebook, under 1 minute
-$PY measurements/profile_generate.py --out ~/qhl-results/profile   # what Total contains besides Z3 and Quantum, under 1 minute
-$PY measurements/table2.py --out ~/qhl-results/table2 --table1 ~/qhl-results/table1   # Table 2, up to about 45 minutes
-$PY measurements/counts.py                                    # count columns of Table 1 from app/proofs, a second
+$PY measurements/table2.py --out ~/qhl-results/table2 --table1 ~/qhl-results/table1   # Table 2, about 45 minutes
+$PY measurements/counts.py                                    # the count columns of Table 1
 ```
 
-Table 2 spends most of its time on four cells, `qftq_n5`, `parh_n8`, `cluster_n8` and `qpe_n5`, each 3 to 7 minutes per run and run twice;
-`--skip-long` leaves them out and the rest takes about 4 minutes. Cell or example names restrict a run, for example
-`table2.py --out DIR parh_n4 cluster_n4`. `table1.py --summarize DIR` and `table2.py --summarize DIR --table1 DIR1`
-recompute `summary.json` and `tables.txt` from an earlier run's `all.json`.
+Each script runs the examples in a temporary copy of the code, once as a warm-up and then three times, and reports
+the median. Table 2 spends most of its time on its four largest entries, and `--skip-long` leaves them out. Both
+table scripts write `tables.txt` with the rows as they appear in the paper.
 
-A quick check that the scripts work, about 15 seconds:
-
-```sh
-$PY measurements/table1.py --no-wait --out /tmp/q/table1 bell parh
-$PY measurements/identical.py --no-wait --out /tmp/q/identical bell parh
-$PY measurements/table2.py --no-wait --out /tmp/q/table2 --table1 /tmp/q/table1 parh_n4 cluster_n4
-$PY measurements/nbtime.py --no-wait --runs 1 --out /tmp/q/nbtime
-$PY measurements/profile_generate.py --no-wait --out /tmp/q/profile bell parh rus
-```
-
-**Protocol.** Each example script runs once as a warm-up, then three times in fresh processes; the median is reported.
-A runner times three functions and changes nothing else: `Generator.generate` (Total), `z3.Solver.check` (Z3) and
-`check_quantum` minus its Z3 calls (Quantum). The simulation and the session analysis are not part of these times.
-A Table 1 row whose spread exceeds 10 % is run again once. A Table 2 cell whose warm-up takes more than 180 s gets one
-recorded run instead of three. `table1.py` and `identical.py` also compare every data file the runs write with
-`app/proofs` byte for byte. The whole-script time of an example is the wall time of the process, measured by
-`identical.py`; it adds the interpreter start, the imports, the simulation, the session analysis and the data file.
-
-**The results in `measurements/results/`** were measured on 2026-12-05 on an Apple M4 Pro, with the versions listed
-under "Requirements" (and nbclient 0.11.0, ipykernel 7.4.0), with the scripts above at commit `e2f993c` of the
-development repository (recorded in `results/commit.txt`; that commit is not part of this repository). The 18 example
-data files of that version are byte-identical to the ones in this release. The checker and the session analysis
-received three fixes after that commit, which change no data file and no count of Table 1.
-`run-info.json` in each folder records the commit, the versions and the machine of its run; `--summarize` reproduces `summary.json` and `tables.txt` from
-`all.json`. In the load logs the commands of other processes are replaced by `other process`.
+`measurements/results/` holds the raw results behind the tables of the paper, measured on an Apple M4 Pro.
