@@ -8,8 +8,7 @@ examples). What it cannot build or check becomes a hole. The viewer shows the re
 program with its circuit and Γ column, the control flow as an automaton, the derivation tree, and the tree cut into
 steps.
 
-This repository accompanies the paper *VisuQHL: Generating and Exploring Quantum Hoare Logic Derivations*
-(QP 2027).
+This repository accompanies the paper *VisuQHL: Generating and Exploring Quantum Hoare Logic Derivations*.
 
 ## Repository layout
 
@@ -261,37 +260,6 @@ It prints a derivation with 5 verification conditions, all checked, then `everyt
 `flip.html`. Change the invariant to `QName('P0')` to see a verification condition fail. To add qubit states to Γ,
 run a `Simulator` from `simulate.py` as the example scripts do.
 
-## What is checked
-
-- **Classical parts** of every entailment, the `Dist` conditions (Ying's requirement that a gate acts on distinct
-  qubits, added when a subscript depends on a classical variable or the precondition itself names a gate) and the premise `φ → t ≥ 0` of Rule-Loop-tot are
-  proved with Z3 over the integers, assuming each variable's declared domain.
-- **Quantum parts** `A ≤ B` under `φ` are first tested on random values of the symbolic parameters; a negative
-  eigenvalue gives `fails` with the counterexample. Then SymPy tries to prove the inequality exactly (zero difference,
-  a rule for pure-state preconditions, or SymPy's positive semidefinite test when `B - A` has no symbols, which also
-  decides a constant difference below the tolerance of the floating-point test); if it succeeds the result is
-  `checked`, otherwise `tested`. In a numeric
-  context the result is `tested` or `fails`, never `checked`. Bits and bounded integers in predicates are checked for
-  every value allowed by `φ`.
-- **Samples respect the parameters' assumptions.** A real symbol is drawn from [0, 2π] (or [-2π, 0] if declared
-  negative), an integer from -8..8 cut to its declared sign, other symbols as complex Gaussians. An assumption the
-  sampler cannot respect (such as `even` or `rational`) leaves the property untested or makes the condition a hole, so
-  a counterexample always satisfies the declared assumptions.
-- **Declared ranges.** Before deriving, a value analysis checks that every assignment and measurement keeps bits,
-  `nat` variables and bounded integers in their declared domains; otherwise generation stops with `RangeError`.
-- **Legal inputs.** Each named predicate must be Hermitian and positive semidefinite, each gate unitary, each
-  measurement complete, each matrix finite and of the right size, and each qubit reference must name a qubit of the
-  program. A refuted property stops generation with `IllegalMatrixError` or `HoleError`. A property shown only on
-  samples is listed in the payload's `matrixNotes`. The invariant of Rule-Loop-par must also be at most `I`.
-- **Holes.** A missing loop invariant, a loop without a bound function inside a loop proved by Rule-Loop-tot, a
-  classical variable without a finite range in a quantum predicate, a classical condition that needs the value of a
-  power whose exponent cannot be bounded, or `samples=0` each give a hole; anything that depends on a hole is a hole too.
-
-A derivation with no hole in which every verification condition is ✓ and every property of the matrices is proved
-(no `matrixNotes`) is a finished proof: a QHL+ derivation for the stated instance, with the bounded integers in their
-declared ranges and the fixed sizes of the example. With ≈ marks, the
-tested conditions held on samples but are not proved.
-
 ## The Γ column
 
 The Γ column comes from a session analysis after Qafny's session types (Li et al., ECOOP 2024), in
@@ -367,38 +335,3 @@ data files of that version are byte-identical to the ones in this release. The c
 received three fixes after that commit, which change no data file and no count of Table 1.
 `run-info.json` in each folder records the commit, the versions and the machine of its run; `--summarize` reproduces `summary.json` and `tables.txt` from
 `all.json`. In the load logs the commands of other processes are replaced by `other process`.
-
-**Where each number of the paper comes from** (`T1` = `results/table1`, `T2` = `results/table2`; in `summary.json`,
-`wall` is Total, `z3` is Z3 and `sympy_numpy` is Quantum):
-
-| Paper | Source |
-|---|---|
-| Table 1, columns Z3, Quantum, Total and the row Total (14) | `T1/summary.json`, printed with the paper's rounding in `T1/tables.txt` |
-| Table 1, columns Loops, Annot., Rule appl., VC; Sec. 5.1: 212 checked and 73 tested | `T1/summary.json`, equal to `app/proofs` |
-| Table 1, columns Qubits, Lines | `app/proofs`, printed by `counts.py` |
-| Sec. 5.1: eight of 14 under one second; none above 6.8 s; quantum checks 13.4 of 17.0 s, Z3 1.8 s | `T1/tables.txt`, lines `under 1 s`, `slowest`, `totals over 14 examples` |
-| Sec. 5.1: each version with broken annotations within 0.3 s | `T1/tables.txt`, line `broken versions` |
-| Sec. 3: RUS builds in 0.7 s | `T1/summary.json`, key `rus` |
-| Sec. 5 (Environment): each data file byte-identical in three runs | `results/identical/identical.json`; also `T1/datacheck.json` |
-| Sec. 5 (Environment): each script finishes within 7 s | `results/identical/identical.json`, `median_wall` of each example (the whole-script time) |
-| Table 2 and the larger sizes in Sec. 5.1 | `T2/summary.json` (key = cell, e.g. `qftq_n4`), printed in `T2/tables.txt`; column n = 3 from `T1/summary.json` |
-| Sec. 5.1: the QFT and QPE exceed the limit of 900 s per run from n = 6 on | `T2/limit-n6.json`: one generate-only run of `table2_runner.py` for each program with `N = 6`, stopped at 900 s |
-| What Total contains besides Z3 and Quantum | `T1/profile.log` |
-
-The line counts in the paper are `wc -l` of `generator/qhlgen.py`, `sessions.py`, `simulate.py`, `qhlview.py` and of
-`app/app.js`, `export.js`, `styles.css`, `index.html` in the development version, without the tests.
-
-## Citation
-
-```bibtex
-@inproceedings{visuqhl2027,
-  title     = {{VisuQHL}: Generating and Exploring Quantum {Hoare} Logic Derivations},
-  author    = {Chang, Le and Tao, Runzhou},
-  booktitle = {QP 2027},
-  year      = {2027}
-}
-```
-
-## License
-
-License: to be added.
