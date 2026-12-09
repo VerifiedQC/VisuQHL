@@ -86,6 +86,7 @@ program and asks for the outcome at each measurement. Export saves the automaton
 
 The Γ column lists after each line which qubits may be entangled and the state of each group. The groups come from a
 session analysis in the style of Qafny's session types, and the states come from a symbolic simulation.
+`generator/sessions-soundness.md` proves the analysis sound: qubits in different sessions are not entangled.
 
 ## Notebook
 
@@ -107,8 +108,9 @@ Classical variables hold integers. Expressions use `+ - * ^`, `monus(e1, e2)`, c
 A qubit is a name or an array element `q[e]`. A gate can take classical parameters, as in `U(e1, ..., ej)`.
 
 `Context` takes the qubits, the domain of each classical variable (`'bit'`, `'nat'`, `'int'` or a range) and the
-SymPy matrices of the gates, measurements and predicates. `params` lists the symbols these matrices contain. Each
-loop gets a loop invariant and a bound function. The following script is a complete example.
+SymPy matrices of the gates, measurements and predicates. `params` lists the symbols these matrices contain, and
+`normalized=[(c0, c1)]` declares that `c0` and `c1` are the amplitudes of one state. Each loop gets a loop
+invariant and a bound function. The following script is a complete example.
 
 ```python
 import sys

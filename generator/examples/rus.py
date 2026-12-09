@@ -45,6 +45,7 @@ ctx = Context(
     meas={'M': [P0, P1]},
     preds={'R': R, 'S': S, 'J': lambda m: S if m == 0 else R},
     params=[theta, chi, lam, c0, c1],
+    normalized=[(c0, c1)],  # |psi> is a state: every sample has |c0|^2 + |c1|^2 = 1
 )
 
 SOURCE = """m := 1;

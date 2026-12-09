@@ -1075,12 +1075,17 @@ def _domain_problem(d):
 class Context:
     """Qubits, classical variables and the meaning of every gate, measurement and predicate name."""
 
-    def __init__(self, qubits, cvars, gates, meas, preds, params, samples=12, seed=7, sampler=None):
+    def __init__(self, qubits, cvars, gates, meas, preds, params, samples=12, seed=7, sampler=None, normalized=()):
         """With a sampler the context is numeric: gates, measurement operators and predicates are functions
         of a sample S = sampler(rng) (and of their classical arguments) that return numpy arrays, and every
         quantum verification condition is tested in floating point on `samples` random samples ('tested').
         A declared domain that is not 'bit', 'nat', 'int' or a pair (lo, hi) of integers with lo ≤ hi, and a `samples`
-        that is not a non-negative integer, raise ValueError here: an empty range would make every check vacuous."""
+        that is not a non-negative integer, raise ValueError here: an empty range would make every check vacuous.
+
+        `normalized` lists groups of parameters that are the amplitudes of one quantum state, such as [(c0, c1)] for
+        |ψ⟩ = c0|0⟩ + c1|1⟩. Every random value of such a group has squared moduli that sum to 1 (_param_values), so the
+        samples of the checks and every counterexample are states. A member that is not in `params`, that is in two
+        groups or whose assumptions an amplitude cannot have raises ValueError."""
         if isinstance(samples, bool) or not isinstance(samples, numbers.Integral) or samples < 0:
             raise ValueError(f'samples must be a non-negative integer, not {samples!r}')
         for name, d in dict(cvars).items():
@@ -1094,6 +1099,15 @@ class Context:
         self.meas = meas  # name -> [M_0, M_1, ...]
         self.preds = preds  # name -> matrix on all qubits, or callable(*args) -> matrix
         self.params = list(params)  # sympy symbols that may appear in the matrices
+        self.normalized = tuple(tuple(g) for g in normalized)  # groups of them that are the amplitudes of one state
+        seen = set()
+        for g in self.normalized:
+            for x in g:
+                why = ('is not one of the parameters' if x not in self.params else 'is in two groups' if x in seen
+                       else _amplitude_problem(x))
+                if why:
+                    raise ValueError(f'normalized: {x} {why}')
+                seen.add(x)
         self.samples = int(samples)
         self.rng = random.Random(seed)
         self._embed = {}
@@ -1236,7 +1250,7 @@ class Context:
         ck = (key[0], self.samples, content)
         leg = self._legal_cache.get(ck)
         if leg is None:
-            leg = self._legal_cache[ck] = classify(m, self.samples)
+            leg = self._legal_cache[ck] = classify(m, self.samples, normalized=self.normalized)
         self._record_legality(key, leg)
 
     def start_run(self):
@@ -1926,10 +1940,47 @@ def _param_value(x, rng):
         return None
     return complex(rng.gauss(0, 1), rng.gauss(0, 1))
 
-def _sample_points(m, syms, n, seed=0):
+def _amplitude_problem(x):
+    """Why the symbol x cannot be an amplitude of a normalized state ('' when it can): an amplitude is any complex
+    number, or any real number when x is declared real, so x must carry no other assumption that restricts its value."""
+    if x.is_integer or x.is_imaginary or any(getattr(x, 'is_' + k) for k in _UNSAMPLED):
+        return 'cannot be an amplitude: it is declared integer, imaginary or with an assumption no sample respects'
+    if any(getattr(x, 'is_' + k) for k in ('positive', 'negative', 'nonnegative', 'nonpositive', 'nonzero')):
+        return 'cannot be an amplitude: it is declared with a sign'
+    return ''
+
+
+def _amplitude(x, rng):
+    """A random value of one amplitude before normalization: a Gaussian for a real x, a complex Gaussian otherwise."""
+    return rng.gauss(0, 1) if x.is_real else _param_value(x, rng)
+
+
+def _param_values(syms, rng, normalized=()):
+    """Random values of the symbols syms, in their order: each by _param_value, and with every group of `normalized`
+    (the amplitudes of one quantum state, Context) divided by its norm, so its squared moduli sum to 1. The group is
+    then uniform on the unit sphere. A member of a group that is not in syms is drawn too, after the others, so the
+    members in syms have the values they have in a state. Without groups the draws are those of _param_value alone."""
+    amp = {x for g in normalized for x in g}
+    vals = [_amplitude(x, rng) if x in amp else _param_value(x, rng) for x in syms]
+    if not amp.intersection(syms) or any(v is None for v in vals):
+        return vals
+    at = dict(zip(syms, vals))
+    for g in normalized:
+        if not any(x in at for x in g):
+            continue
+        full = [at[x] if x in at else _amplitude(x, rng) for x in g]
+        norm = math.sqrt(sum(abs(v) ** 2 for v in full))
+        for x, v in zip(g, full):
+            if x in at:
+                at[x] = v / norm
+    return [at[x] for x in syms]
+
+
+def _sample_points(m, syms, n, seed=0, normalized=()):
     """Floating-point values of the SymPy matrix m: the matrix itself if it has no symbols, otherwise n random points
-    (drawn by _param_value, which respects the symbols' assumptions), as (values, array) pairs. Empty if it cannot be
-    evaluated. Uses its own random generator, so the samples the checks draw stay as they were."""
+    (drawn by _param_values, which respects the symbols' assumptions and the groups of `normalized`), as (values, array)
+    pairs. Empty if it cannot be evaluated. Uses its own random generator, so the samples the checks draw stay as they
+    were."""
     import numpy as np
     try:
         with np.errstate(all='ignore'):  # a point that overflows is left out, without a warning
@@ -1939,7 +1990,7 @@ def _sample_points(m, syms, n, seed=0):
             f = sp.lambdify(syms, m, modules='numpy')
             rng, out = random.Random(seed), []
             for _ in range(n):
-                vals = [_param_value(x, rng) for x in syms]
+                vals = _param_values(syms, rng, normalized)
                 if any(v is None for v in vals):  # an assumption the sampler cannot respect: no point, left untested
                     return []
                 a = np.array(f(*vals), dtype=complex).reshape(m.rows, m.cols)
@@ -2001,7 +2052,7 @@ def _projector_multiple(m, pts):
     return _zero_matrix(t1 * m2 - m2.trace() * m) and _nonneg(t1)
 
 
-def classify_matrix(m, samples=12, seed=0):
+def classify_matrix(m, samples=12, seed=0, normalized=()):
     """Is the predicate matrix m legal, that is, Hermitian and positive semidefinite? Returns a Legality.
 
     Hermitian: refuted when an entry differs from the conjugate of its mirror image on a floating-point point (beyond
@@ -2034,7 +2085,7 @@ def classify_matrix(m, samples=12, seed=0):
     if bad:
         return Legality('illegal', 'illegal', f'has a non-finite entry: {bad}')
     syms = sorted(m.free_symbols, key=str)
-    pts = _sample_points(m, syms, samples, seed)
+    pts = _sample_points(m, syms, samples, seed, normalized)
     how = 'in floating point' if not syms else 'on random samples'
     hint = _unreal_hint(syms)
     decided = []
@@ -2146,17 +2197,17 @@ def _shape_problem(shapes):
     return ''
 
 
-def classify_gate(u, samples=12, seed=0):
+def classify_gate(u, samples=12, seed=0, normalized=()):
     """Is the gate matrix u unitary, u†u = I? Returns an OpLegality ('unitary'); see _classify_isometry."""
-    return _classify_isometry([u], 'unitary', samples, seed)
+    return _classify_isometry([u], 'unitary', samples, seed, normalized)
 
 
-def classify_measurement(ms, samples=12, seed=0):
+def classify_measurement(ms, samples=12, seed=0, normalized=()):
     """Is the measurement with operators ms complete, Σ_i M_i†M_i = I? Returns an OpLegality ('complete')."""
-    return _classify_isometry(list(ms), 'complete', samples, seed)
+    return _classify_isometry(list(ms), 'complete', samples, seed, normalized)
 
 
-def _classify_isometry(ms, prop, samples=12, seed=0):
+def _classify_isometry(ms, prop, samples=12, seed=0, normalized=()):
     """Σ_i M_i†M_i = I for the matrices ms (a gate [U], or the operators of a measurement), as classify_matrix decides
     the properties of a predicate. Refuted when an entry of G = Σ_i M_i†M_i differs from I beyond the relative tolerance
     LEGAL_TOL on a floating-point point, which is the constant G itself or one of `samples` random values of the
@@ -2190,7 +2241,7 @@ def _classify_isometry(ms, prop, samples=12, seed=0):
         return leg
     g = sum((m.H * m for m in ms), sp.zeros(*ms[0].shape))
     syms = sorted(set().union(*(m.free_symbols for m in ms)), key=str)
-    pts = _sample_points(g, syms, samples, seed)
+    pts = _sample_points(g, syms, samples, seed, normalized)
     for vals, a in pts:
         gap = _identity_gap(a)
         if gap is None:
@@ -2532,7 +2583,8 @@ def _supported(ctx, a, env, prop):
 def _psd_counterexample(ctx, d):
     """Return a parameter assignment where d is not positive semidefinite ('' when d has no symbols), or None.
 
-    A d with symbols is evaluated at ctx.samples random values of them, drawn from ctx.rng. A d without symbols has one
+    A d with symbols is evaluated at ctx.samples random values of them, drawn from ctx.rng (_param_values, so a group
+    of ctx.normalized is a state). A d without symbols has one
     value, so it is converted to floating point once, in one step (the values of complex() on each entry), and its
     eigenvalues are computed once; no random value is drawn for it, so the stream of ctx.rng is as before.
 
@@ -2544,7 +2596,7 @@ def _psd_counterexample(ctx, d):
         return '' if _lowest_eigenvalue(mpmath.matrix(np.array(d.evalf(), dtype=complex).tolist())) < -1e-9 else None
     f = sp.lambdify(syms, d, modules='mpmath')
     for _ in range(ctx.samples):
-        vals = [_param_value(s, ctx.rng) for s in syms]
+        vals = _param_values(syms, ctx.rng, ctx.normalized)
         if any(v is None for v in vals):
             bad = ', '.join(str(s) for s, v in zip(syms, vals) if v is None)
             raise HoleError(f'the samples cannot respect the declared assumptions of {bad}')

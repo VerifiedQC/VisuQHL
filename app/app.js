@@ -332,7 +332,14 @@
   function typesInfo(r, env) {
     if (!r || r.key == null) return null;
     const passes = env && r.line != null && TY && TY.byEnv ? TY.byEnv[String(r.line)] : null;
-    const p = passes && passes.find((e) => Object.keys(e.env).every((x) => env[x] == null || env[x] === e.env[x]));
+    /* the pass of the run's classical state: no value contradicts it, most values agree, fewest are unknown in the run */
+    let p = null, best = null;
+    (passes || []).forEach((e) => {
+      const xs = Object.keys(e.env);
+      if (xs.some((x) => env[x] != null && env[x] !== e.env[x])) return;
+      const score = [xs.filter((x) => env[x] === e.env[x]).length, -xs.filter((x) => env[x] == null).length];
+      if (!best || score[0] > best[0] || (score[0] === best[0] && score[1] > best[1])) { p = e; best = score; }
+    });
     return p || TROWS[r.key] || null;
   }
   const rulesOf = (inf) => (inf && inf.rule ? inf.rule.filter((x, k, a) => a.indexOf(x) === k) : []);

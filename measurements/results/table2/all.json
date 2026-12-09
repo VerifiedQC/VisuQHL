@@ -2,16 +2,16 @@
  "parh_n4": {
   "full": {
    "process_rc": 0,
-   "process_wall": 0.3487962919753045,
+   "process_wall": 0.35076304199174047,
    "name": "parh_n4",
    "phases": {
-    "generate": 0.09632100001908839,
-    "simulate": 0.0005089170299470425,
-    "states_payload": 0.005395707907155156,
-    "session_types": 0.0030923341400921345,
-    "export_js": 0.0006263330578804016
+    "generate": 0.11168162524700165,
+    "simulate": 0.0005053342320024967,
+    "states_payload": 0.005605250131338835,
+    "session_types": 0.003312375396490097,
+    "export_js": 0.0006162496283650398
    },
-   "started": "2026-12-05 05:20:13",
+   "started": "2026-12-09 14:04:43",
    "rule_applications": 10,
    "vc": 5,
    "vc_status": {
@@ -26,19 +26,19 @@
     "conservative_rows": {}
    },
    "rc": 0,
-   "script_wall": 0.11739687481895089,
-   "finished": "2026-12-05 05:20:14"
+   "script_wall": 0.13602716708555818,
+   "finished": "2026-12-09 14:04:43"
   },
   "runs": [
    {
     "rc": 0,
-    "process_wall": 0.24239345896057785,
+    "process_wall": 0.24235837487503886,
     "records": [
      {
-      "wall": 0.09642162499949336,
-      "z3": 0.008661538129672408,
-      "sympy_numpy": 0.05855017015710473,
-      "quantum_incl_z3": 0.06538171018473804,
+      "wall": 0.09487441694363952,
+      "z3": 0.00835045799612999,
+      "sympy_numpy": 0.05754437576979399,
+      "quantum_incl_z3": 0.06412666710093617,
       "numeric_context": false,
       "qubits": 4,
       "lines": 5,
@@ -56,17 +56,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:14"
+    "when": "14:04:44"
    },
    {
     "rc": 0,
-    "process_wall": 0.24118804116733372,
+    "process_wall": 0.24223837535828352,
     "records": [
      {
-      "wall": 0.09579900000244379,
-      "z3": 0.008677169680595398,
-      "sympy_numpy": 0.05822291527874768,
-      "quantum_incl_z3": 0.06507729180157185,
+      "wall": 0.09414062509313226,
+      "z3": 0.008404167834669352,
+      "sympy_numpy": 0.05728508532047272,
+      "quantum_incl_z3": 0.06392612773925066,
       "numeric_context": false,
       "qubits": 4,
       "lines": 5,
@@ -84,17 +84,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:14"
+    "when": "14:04:44"
    },
    {
     "rc": 0,
-    "process_wall": 0.2422076251823455,
+    "process_wall": 0.24219841603189707,
     "records": [
      {
-      "wall": 0.0971380420960486,
-      "z3": 0.008695041527971625,
-      "sympy_numpy": 0.05930912494659424,
-      "quantum_incl_z3": 0.06617495836690068,
+      "wall": 0.09441554127261043,
+      "z3": 0.00859437370672822,
+      "sympy_numpy": 0.057111460249871016,
+      "quantum_incl_z3": 0.06390870874747634,
       "numeric_context": false,
       "qubits": 4,
       "lines": 5,
@@ -112,23 +112,23 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:14"
+    "when": "14:04:44"
    }
   ]
  },
  "parh_n5": {
   "full": {
    "process_rc": 0,
-   "process_wall": 0.627387166954577,
+   "process_wall": 0.6273714168928564,
    "name": "parh_n5",
    "phases": {
-    "generate": 0.41756749991327524,
-    "simulate": 0.001379749970510602,
-    "states_payload": 0.010024749906733632,
-    "session_types": 0.004131500143557787,
-    "export_js": 0.0007393748965114355
+    "generate": 0.40668512508273125,
+    "simulate": 0.0013350420631468296,
+    "states_payload": 0.009601875208318233,
+    "session_types": 0.004003583453595638,
+    "export_js": 0.0007046665996313095
    },
-   "started": "2026-12-05 05:20:14",
+   "started": "2026-12-09 14:04:44",
    "rule_applications": 10,
    "vc": 5,
    "vc_status": {
@@ -143,19 +143,19 @@
     "conservative_rows": {}
    },
    "rc": 0,
-   "script_wall": 0.44691708288155496,
-   "finished": "2026-12-05 05:20:15"
+   "script_wall": 0.4348980840295553,
+   "finished": "2026-12-09 14:04:45"
   },
   "runs": [
    {
     "rc": 0,
-    "process_wall": 0.5724773751571774,
+    "process_wall": 0.5725009166635573,
     "records": [
      {
-      "wall": 0.4149639580864459,
-      "z3": 0.01048991922289133,
-      "sympy_numpy": 0.3399446227122098,
-      "quantum_incl_z3": 0.3484790828078985,
+      "wall": 0.4090020409785211,
+      "z3": 0.010168751701712608,
+      "sympy_numpy": 0.33418662333860993,
+      "quantum_incl_z3": 0.34242583392187953,
       "numeric_context": false,
       "qubits": 5,
       "lines": 5,
@@ -173,17 +173,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:16"
+    "when": "14:04:45"
    },
    {
     "rc": 0,
-    "process_wall": 0.5693737079855055,
+    "process_wall": 0.5722775408066809,
     "records": [
      {
-      "wall": 0.4147187080234289,
-      "z3": 0.010321418289095163,
-      "sympy_numpy": 0.3392816218547523,
-      "quantum_incl_z3": 0.3476444568950683,
+      "wall": 0.40688233403488994,
+      "z3": 0.00998116610571742,
+      "sympy_numpy": 0.3330961661413312,
+      "quantum_incl_z3": 0.34119991632178426,
       "numeric_context": false,
       "qubits": 5,
       "lines": 5,
@@ -201,17 +201,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:16"
+    "when": "14:04:46"
    },
    {
     "rc": 0,
-    "process_wall": 0.5723315000068396,
+    "process_wall": 0.5723211667500436,
     "records": [
      {
-      "wall": 0.4144867919385433,
-      "z3": 0.010251416824758053,
-      "sympy_numpy": 0.33938900171779096,
-      "quantum_incl_z3": 0.3477533357217908,
+      "wall": 0.40790366707369685,
+      "z3": 0.010001336224377155,
+      "sympy_numpy": 0.33337449934333563,
+      "quantum_incl_z3": 0.3415246671065688,
       "numeric_context": false,
       "qubits": 5,
       "lines": 5,
@@ -229,23 +229,23 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:17"
+    "when": "14:04:46"
    }
   ]
  },
  "parh_n6": {
   "full": {
    "process_rc": 0,
-   "process_wall": 3.0911512079183012,
+   "process_wall": 2.9929153327830136,
    "name": "parh_n6",
    "phases": {
-    "generate": 2.8573679998517036,
-    "simulate": 0.004478458082303405,
-    "states_payload": 0.018090832978487015,
-    "session_types": 0.006457542069256306,
-    "export_js": 0.0010146249551326036
+    "generate": 2.7598270419985056,
+    "simulate": 0.0041300831362605095,
+    "states_payload": 0.01684279227629304,
+    "session_types": 0.005862500052899122,
+    "export_js": 0.0007978333160281181
    },
-   "started": "2026-12-05 05:20:17",
+   "started": "2026-12-09 14:04:47",
    "rule_applications": 10,
    "vc": 5,
    "vc_status": {
@@ -260,19 +260,19 @@
     "conservative_rows": {}
    },
    "rc": 0,
-   "script_wall": 2.9060924579389393,
-   "finished": "2026-12-05 05:20:20"
+   "script_wall": 2.805455374997109,
+   "finished": "2026-12-09 14:04:49"
   },
   "runs": [
    {
     "rc": 0,
-    "process_wall": 3.0217670840211213,
+    "process_wall": 2.937815542332828,
     "records": [
      {
-      "wall": 2.865988374920562,
-      "z3": 0.012283751973882318,
-      "sympy_numpy": 2.528878456214443,
-      "quantum_incl_z3": 2.5390653740614653,
+      "wall": 2.793522291816771,
+      "z3": 0.01170508423820138,
+      "sympy_numpy": 2.4736189134418964,
+      "quantum_incl_z3": 2.483388331718743,
       "numeric_context": false,
       "qubits": 6,
       "lines": 5,
@@ -290,17 +290,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:23"
+    "when": "14:04:52"
    },
    {
     "rc": 0,
-    "process_wall": 2.9848336251452565,
+    "process_wall": 2.9264697921462357,
     "records": [
      {
-      "wall": 2.831298500066623,
-      "z3": 0.012260788585990667,
-      "sympy_numpy": 2.504266460891813,
-      "quantum_incl_z3": 2.514432625612244,
+      "wall": 2.780949459411204,
+      "z3": 0.0115818758495152,
+      "sympy_numpy": 2.465509331319481,
+      "quantum_incl_z3": 2.475222499575466,
       "numeric_context": false,
       "qubits": 6,
       "lines": 5,
@@ -318,17 +318,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:26"
+    "when": "14:04:55"
    },
    {
     "rc": 0,
-    "process_wall": 3.0264788339845836,
+    "process_wall": 2.988226832821965,
     "records": [
      {
-      "wall": 2.8545744998846203,
-      "z3": 0.012647419469431043,
-      "sympy_numpy": 2.5288953720591962,
-      "quantum_incl_z3": 2.5393552926834673,
+      "wall": 2.7939936253242195,
+      "z3": 0.011789872776716948,
+      "sympy_numpy": 2.4749790863133967,
+      "quantum_incl_z3": 2.4847966679371893,
       "numeric_context": false,
       "qubits": 6,
       "lines": 5,
@@ -346,23 +346,23 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:29"
+    "when": "14:04:58"
    }
   ]
  },
  "cluster_n4": {
   "full": {
    "process_rc": 0,
-   "process_wall": 0.40720545896328986,
+   "process_wall": 0.4026945000514388,
    "name": "cluster_n4",
    "phases": {
-    "generate": 0.15589133300818503,
-    "simulate": 0.0009333749767392874,
-    "states_payload": 0.027344583068042994,
-    "session_types": 0.003987542120739818,
-    "export_js": 0.001055584056302905
+    "generate": 0.15371370827779174,
+    "simulate": 0.0008920421823859215,
+    "states_payload": 0.026664375327527523,
+    "session_types": 0.0038497080095112324,
+    "export_js": 0.0010037082247436047
    },
-   "started": "2026-12-05 05:20:29",
+   "started": "2026-12-09 14:04:58",
    "rule_applications": 19,
    "vc": 11,
    "vc_status": {
@@ -377,19 +377,19 @@
     "conservative_rows": {}
    },
    "rc": 0,
-   "script_wall": 0.1931532919406891,
-   "finished": "2026-12-05 05:20:29"
+   "script_wall": 0.19003908382728696,
+   "finished": "2026-12-09 14:04:59"
   },
   "runs": [
    {
     "rc": 0,
-    "process_wall": 0.29331658384762704,
+    "process_wall": 0.29742770874872804,
     "records": [
      {
-      "wall": 0.15644237492233515,
-      "z3": 0.01744841574691236,
-      "sympy_numpy": 0.10066258418373764,
-      "quantum_incl_z3": 0.11462825001217425,
+      "wall": 0.15269154217094183,
+      "z3": 0.01724653784185648,
+      "sympy_numpy": 0.09789054468274117,
+      "quantum_incl_z3": 0.11165595846250653,
       "numeric_context": false,
       "qubits": 4,
       "lines": 10,
@@ -407,17 +407,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:30"
+    "when": "14:04:59"
    },
    {
     "rc": 0,
-    "process_wall": 0.294517292175442,
+    "process_wall": 0.2941144169308245,
     "records": [
      {
-      "wall": 0.15639820811338723,
-      "z3": 0.0177409581374377,
-      "sympy_numpy": 0.100574831943959,
-      "quantum_incl_z3": 0.11471879063174129,
+      "wall": 0.15156175009906292,
+      "z3": 0.016791501082479954,
+      "sympy_numpy": 0.0976180830039084,
+      "quantum_incl_z3": 0.11099074967205524,
       "numeric_context": false,
       "qubits": 4,
       "lines": 10,
@@ -435,17 +435,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:30"
+    "when": "14:04:59"
    },
    {
     "rc": 0,
-    "process_wall": 0.29379358305595815,
+    "process_wall": 0.2972385003231466,
     "records": [
      {
-      "wall": 0.15564337489195168,
-      "z3": 0.017716129310429096,
-      "sympy_numpy": 0.09959349385462701,
-      "quantum_incl_z3": 0.11370216426439583,
+      "wall": 0.15410345885902643,
+      "z3": 0.018164913170039654,
+      "sympy_numpy": 0.09831025544553995,
+      "quantum_incl_z3": 0.11283079395070672,
       "numeric_context": false,
       "qubits": 4,
       "lines": 10,
@@ -463,23 +463,23 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:30"
+    "when": "14:05:00"
    }
   ]
  },
  "cluster_n5": {
   "full": {
    "process_rc": 0,
-   "process_wall": 1.2686110839713365,
+   "process_wall": 1.2326875422149897,
    "name": "cluster_n5",
    "phases": {
-    "generate": 0.6955820829607546,
-    "simulate": 0.002753708977252245,
-    "states_payload": 0.33915083413012326,
-    "session_types": 0.005413874983787537,
-    "export_js": 0.0012064168695360422
+    "generate": 0.682001625187695,
+    "simulate": 0.0026968340389430523,
+    "states_payload": 0.3291891673579812,
+    "session_types": 0.0052412087097764015,
+    "export_js": 0.0011730827391147614
    },
-   "started": "2026-12-05 05:20:30",
+   "started": "2026-12-09 14:05:00",
    "rule_applications": 19,
    "vc": 11,
    "vc_status": {
@@ -494,19 +494,19 @@
     "conservative_rows": {}
    },
    "rc": 0,
-   "script_wall": 1.0576746668666601,
-   "finished": "2026-12-05 05:20:31"
+   "script_wall": 1.0331503748893738,
+   "finished": "2026-12-09 14:05:01"
   },
   "runs": [
    {
     "rc": 0,
-    "process_wall": 0.8469156250357628,
+    "process_wall": 0.8475602078251541,
     "records": [
      {
-      "wall": 0.6943446670193225,
-      "z3": 0.02158762328326702,
-      "sympy_numpy": 0.6047259180340916,
-      "quantum_incl_z3": 0.6224539170507342,
+      "wall": 0.683161832857877,
+      "z3": 0.020912918262183666,
+      "sympy_numpy": 0.5960672502405941,
+      "quantum_incl_z3": 0.6132828337140381,
       "numeric_context": false,
       "qubits": 5,
       "lines": 10,
@@ -524,17 +524,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:32"
+    "when": "14:05:02"
    },
    {
     "rc": 0,
-    "process_wall": 0.8418975828681141,
+    "process_wall": 0.8474464998580515,
     "records": [
      {
-      "wall": 0.6929125001188368,
-      "z3": 0.02164175221696496,
-      "sympy_numpy": 0.604642994236201,
-      "quantum_incl_z3": 0.6224642472807318,
+      "wall": 0.6788155408576131,
+      "z3": 0.020267167128622532,
+      "sympy_numpy": 0.5927958744578063,
+      "quantum_incl_z3": 0.6095145428553224,
       "numeric_context": false,
       "qubits": 5,
       "lines": 10,
@@ -552,17 +552,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:33"
+    "when": "14:05:02"
    },
    {
     "rc": 0,
-    "process_wall": 0.8435365420300514,
+    "process_wall": 0.8474804172292352,
     "records": [
      {
-      "wall": 0.6923216660507023,
-      "z3": 0.021693501388654113,
-      "sympy_numpy": 0.6035412501078099,
-      "quantum_incl_z3": 0.6212684183847159,
+      "wall": 0.6826682919636369,
+      "z3": 0.020958995912224054,
+      "sympy_numpy": 0.5961791723966599,
+      "quantum_incl_z3": 0.6134217511862516,
       "numeric_context": false,
       "qubits": 5,
       "lines": 10,
@@ -580,23 +580,23 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:34"
+    "when": "14:05:03"
    }
   ]
  },
  "cluster_n6": {
   "full": {
    "process_rc": 0,
-   "process_wall": 4.551471957936883,
+   "process_wall": 4.413609750103205,
    "name": "cluster_n6",
    "phases": {
-    "generate": 4.222405916079879,
-    "simulate": 0.008521166862919927,
-    "states_payload": 0.11205908306874335,
-    "session_types": 0.00799916684627533,
-    "export_js": 0.0014588329941034317
+    "generate": 4.110706500243396,
+    "simulate": 0.00808795914053917,
+    "states_payload": 0.1073747081682086,
+    "session_types": 0.007826375309377909,
+    "export_js": 0.0013803746551275253
    },
-   "started": "2026-12-05 05:20:34",
+   "started": "2026-12-09 14:05:03",
    "rule_applications": 19,
    "vc": 11,
    "vc_status": {
@@ -611,19 +611,19 @@
     "conservative_rows": {}
    },
    "rc": 0,
-   "script_wall": 4.359763750107959,
-   "finished": "2026-12-05 05:20:38"
+   "script_wall": 4.242391541134566,
+   "finished": "2026-12-09 14:05:08"
   },
   "runs": [
    {
     "rc": 0,
-    "process_wall": 4.401298583019525,
+    "process_wall": 4.307466042228043,
     "records": [
      {
-      "wall": 4.241183290956542,
-      "z3": 0.026405879063531756,
-      "sympy_numpy": 3.957900372100994,
-      "quantum_incl_z3": 3.9800489998888224,
+      "wall": 4.126226082909852,
+      "z3": 0.024371876381337643,
+      "sympy_numpy": 3.857447335496545,
+      "quantum_incl_z3": 3.877812418155372,
       "numeric_context": false,
       "qubits": 6,
       "lines": 10,
@@ -641,17 +641,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:43"
+    "when": "14:05:12"
    },
    {
     "rc": 0,
-    "process_wall": 4.355560041964054,
+    "process_wall": 4.306829750072211,
     "records": [
      {
-      "wall": 4.175324583891779,
-      "z3": 0.025202917866408825,
-      "sympy_numpy": 3.900460039265454,
-      "quantum_incl_z3": 3.9215581251773983,
+      "wall": 4.134145082905889,
+      "z3": 0.024292375426739454,
+      "sympy_numpy": 3.8646217877976596,
+      "quantum_incl_z3": 3.8849490815773606,
       "numeric_context": false,
       "qubits": 6,
       "lines": 10,
@@ -669,17 +669,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:47"
+    "when": "14:05:16"
    },
    {
     "rc": 0,
-    "process_wall": 4.358632292132825,
+    "process_wall": 4.302534916903824,
     "records": [
      {
-      "wall": 4.20941395801492,
-      "z3": 0.02563104243017733,
-      "sympy_numpy": 3.9339195801876485,
-      "quantum_incl_z3": 3.9553769582416862,
+      "wall": 4.1352282501757145,
+      "z3": 0.024874750524759293,
+      "sympy_numpy": 3.8631090819835663,
+      "quantum_incl_z3": 3.8838809560984373,
       "numeric_context": false,
       "qubits": 6,
       "lines": 10,
@@ -697,23 +697,23 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:20:52"
+    "when": "14:05:21"
    }
   ]
  },
  "qpe_n4": {
   "full": {
    "process_rc": 0,
-   "process_wall": 21.985883875051513,
+   "process_wall": 21.546182999853045,
    "name": "qpe_n4",
    "phases": {
-    "generate": 21.69486933387816,
-    "simulate": 0.006500874878838658,
-    "states_payload": 0.03397529199719429,
-    "session_types": 0.020205958047881722,
-    "export_js": 0.0033448750618845224
+    "generate": 21.277050000149757,
+    "simulate": 0.006447208113968372,
+    "states_payload": 0.03342912532389164,
+    "session_types": 0.01952833402901888,
+    "export_js": 0.0031982921063899994
    },
-   "started": "2026-12-05 05:20:52",
+   "started": "2026-12-09 14:05:21",
    "rule_applications": 55,
    "vc": 33,
    "vc_status": {
@@ -728,19 +728,19 @@
     "conservative_rows": {}
    },
    "rc": 0,
-   "script_wall": 21.76775279105641,
-   "finished": "2026-12-05 05:21:13"
+   "script_wall": 21.34822233300656,
+   "finished": "2026-12-09 14:05:42"
   },
   "runs": [
    {
     "rc": 0,
-    "process_wall": 22.247721957974136,
+    "process_wall": 21.487941875122488,
     "records": [
      {
-      "wall": 22.095804624957964,
-      "z3": 0.8051572025287896,
-      "sympy_numpy": 21.14337497483939,
-      "quantum_incl_z3": 21.831289707683027,
+      "wall": 21.34440925018862,
+      "z3": 0.7476174836046994,
+      "sympy_numpy": 20.456167198251933,
+      "quantum_incl_z3": 21.091670790687203,
       "numeric_context": false,
       "qubits": 5,
       "lines": 25,
@@ -758,17 +758,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:21:36"
+    "when": "14:06:04"
    },
    {
     "rc": 0,
-    "process_wall": 22.02857350022532,
+    "process_wall": 21.570169125217944,
     "records": [
      {
-      "wall": 21.838666916824877,
-      "z3": 0.7815224055666476,
-      "sympy_numpy": 20.91002492280677,
-      "quantum_incl_z3": 21.575132708996534,
+      "wall": 21.43711195886135,
+      "z3": 0.745185730047524,
+      "sympy_numpy": 20.550474603660405,
+      "quantum_incl_z3": 21.185906623490155,
       "numeric_context": false,
       "qubits": 5,
       "lines": 25,
@@ -786,17 +786,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:21:58"
+    "when": "14:06:25"
    },
    {
     "rc": 0,
-    "process_wall": 22.138713666936383,
+    "process_wall": 21.833405999932438,
     "records": [
      {
-      "wall": 21.977053791983053,
-      "z3": 0.7855476653203368,
-      "sympy_numpy": 21.04231316037476,
-      "quantum_incl_z3": 21.71029357984662,
+      "wall": 21.668586417101324,
+      "z3": 0.7715114220045507,
+      "sympy_numpy": 20.750803251285106,
+      "quantum_incl_z3": 21.40853062737733,
       "numeric_context": false,
       "qubits": 5,
       "lines": 25,
@@ -814,19 +814,19 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:22:20"
+    "when": "14:06:47"
    }
   ]
  },
  "qftq_n4": {
   "full": {
    "process_rc": 0,
-   "process_wall": 22.44861783296801,
+   "process_wall": 22.182038875296712,
    "warmup_runner": {
-    "wall": 22.27793825021945,
-    "z3": 0.5751805484760553,
-    "sympy_numpy": 21.629465406760573,
-    "quantum_incl_z3": 22.1618742083665,
+    "wall": 21.95024829218164,
+    "z3": 0.575526162981987,
+    "sympy_numpy": 21.289690127130598,
+    "quantum_incl_z3": 21.821320832706988,
     "numeric_context": false,
     "qubits": 4,
     "lines": 15,
@@ -844,7 +844,7 @@
     "matrix_notes": []
    },
    "phases": {
-    "generate": 22.27793825021945
+    "generate": 21.95024829218164
    },
    "vc_status": {
     "checked": 23
@@ -853,13 +853,13 @@
   "runs": [
    {
     "rc": 0,
-    "process_wall": 21.93041366687976,
+    "process_wall": 22.594281875062734,
     "records": [
      {
-      "wall": 21.781391749856994,
-      "z3": 0.5725462071131915,
-      "sympy_numpy": 21.13676466792822,
-      "quantum_incl_z3": 21.665899413870648,
+      "wall": 22.368762291036546,
+      "z3": 0.5909553109668195,
+      "sympy_numpy": 21.6922021121718,
+      "quantum_incl_z3": 22.23967862362042,
       "numeric_context": false,
       "qubits": 4,
       "lines": 15,
@@ -877,17 +877,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:23:04"
+    "when": "14:07:32"
    },
    {
     "rc": 0,
-    "process_wall": 21.90457566594705,
+    "process_wall": 22.61429337505251,
     "records": [
      {
-      "wall": 21.732637709006667,
-      "z3": 0.547794739017263,
-      "sympy_numpy": 21.113389589823782,
-      "quantum_incl_z3": 21.620500665856525,
+      "wall": 22.366973999887705,
+      "z3": 0.5848898668773472,
+      "sympy_numpy": 21.69405146781355,
+      "quantum_incl_z3": 22.235129832755774,
       "numeric_context": false,
       "qubits": 4,
       "lines": 15,
@@ -905,17 +905,17 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:23:26"
+    "when": "14:07:54"
    },
    {
     "rc": 0,
-    "process_wall": 22.250619292026386,
+    "process_wall": 22.50497708376497,
     "records": [
      {
-      "wall": 22.09416766697541,
-      "z3": 0.5818743251729757,
-      "sympy_numpy": 21.43777383537963,
-      "quantum_incl_z3": 21.973858080338687,
+      "wall": 22.317710666917264,
+      "z3": 0.5834268243052065,
+      "sympy_numpy": 21.659926352091134,
+      "quantum_incl_z3": 22.199008255731314,
       "numeric_context": false,
       "qubits": 4,
       "lines": 15,
@@ -933,19 +933,19 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:23:49"
+    "when": "14:08:17"
    }
   ]
  },
  "qftq_n5": {
   "full": {
    "process_rc": 0,
-   "process_wall": 334.1192115419544,
+   "process_wall": 324.3561920002103,
    "warmup_runner": {
-    "wall": 333.93384145898744,
-    "z3": 1.6103700671810657,
-    "sympy_numpy": 332.18867842666805,
-    "quantum_incl_z3": 333.70428341440856,
+    "wall": 324.1626758752391,
+    "z3": 1.5665794257074594,
+    "sympy_numpy": 322.4615191947669,
+    "quantum_incl_z3": 323.93437474640086,
     "numeric_context": false,
     "qubits": 5,
     "lines": 15,
@@ -963,7 +963,7 @@
     "matrix_notes": []
    },
    "phases": {
-    "generate": 333.93384145898744
+    "generate": 324.1626758752391
    },
    "vc_status": {
     "checked": 23
@@ -972,13 +972,13 @@
   "runs": [
    {
     "rc": 0,
-    "process_wall": 334.21586812497117,
+    "process_wall": 325.212294917088,
     "records": [
      {
-      "wall": 333.9708648340311,
-      "z3": 1.558472284115851,
-      "sympy_numpy": 332.2649333754089,
-      "quantum_incl_z3": 333.73137737088837,
+      "wall": 324.9322781250812,
+      "z3": 1.5911936881020665,
+      "sympy_numpy": 323.1874153520912,
+      "quantum_incl_z3": 324.68603679025546,
       "numeric_context": false,
       "qubits": 5,
       "lines": 15,
@@ -996,19 +996,19 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:34:57"
+    "when": "14:19:06"
    }
   ]
  },
  "parh_n8": {
   "full": {
    "process_rc": 0,
-   "process_wall": 191.54362320899963,
+   "process_wall": 191.51044974988326,
    "warmup_runner": {
-    "wall": 191.2342199999839,
-    "z3": 0.016160997562110424,
-    "sympy_numpy": 175.29094900237396,
-    "quantum_incl_z3": 175.30490616615862,
+    "wall": 191.143191375304,
+    "z3": 0.016365998424589634,
+    "sympy_numpy": 175.12327737780288,
+    "quantum_incl_z3": 175.13721708394587,
     "numeric_context": false,
     "qubits": 8,
     "lines": 5,
@@ -1026,7 +1026,7 @@
     "matrix_notes": []
    },
    "phases": {
-    "generate": 191.2342199999839
+    "generate": 191.143191375304
    },
    "vc_status": {
     "checked": 5
@@ -1035,13 +1035,13 @@
   "runs": [
    {
     "rc": 0,
-    "process_wall": 191.49158637505025,
+    "process_wall": 192.26510112499818,
     "records": [
      {
-      "wall": 191.14255070802756,
-      "z3": 0.01578612346202135,
-      "sympy_numpy": 175.07399445935152,
-      "quantum_incl_z3": 175.0875797078479,
+      "wall": 191.8903275001794,
+      "z3": 0.016354623716324568,
+      "sympy_numpy": 175.87727750185877,
+      "quantum_incl_z3": 175.8910713759251,
       "numeric_context": false,
       "qubits": 8,
       "lines": 5,
@@ -1059,19 +1059,19 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:41:20"
+    "when": "14:25:31"
    }
   ]
  },
  "cluster_n8": {
   "full": {
    "process_rc": 0,
-   "process_wall": 263.157811375102,
+   "process_wall": 263.4842112502083,
    "warmup_runner": {
-    "wall": 262.9243637921754,
-    "z3": 0.03351779421791434,
-    "sympy_numpy": 252.4620873334352,
-    "quantum_incl_z3": 252.49123566807248,
+    "wall": 263.2014529579319,
+    "z3": 0.033515121787786484,
+    "sympy_numpy": 252.7270446694456,
+    "quantum_incl_z3": 252.75591195840389,
     "numeric_context": false,
     "qubits": 8,
     "lines": 10,
@@ -1089,7 +1089,7 @@
     "matrix_notes": []
    },
    "phases": {
-    "generate": 262.9243637921754
+    "generate": 263.2014529579319
    },
    "vc_status": {
     "checked": 11
@@ -1098,13 +1098,13 @@
   "runs": [
    {
     "rc": 0,
-    "process_wall": 266.6128623748664,
+    "process_wall": 263.79965470917523,
     "records": [
      {
-      "wall": 266.3685034159571,
-      "z3": 0.038900044513866305,
-      "sympy_numpy": 255.80302683077753,
-      "quantum_incl_z3": 255.83650016621687,
+      "wall": 263.5093936249614,
+      "z3": 0.03399908496066928,
+      "sympy_numpy": 253.0356485825032,
+      "quantum_incl_z3": 253.064979581628,
       "numeric_context": false,
       "qubits": 8,
       "lines": 10,
@@ -1122,19 +1122,19 @@
       "matrix_notes": []
      }
     ],
-    "when": "05:50:10"
+    "when": "14:34:18"
    }
   ]
  },
  "qpe_n5": {
   "full": {
    "process_rc": 0,
-   "process_wall": 396.5239068751689,
+   "process_wall": 397.3292735419236,
    "warmup_runner": {
-    "wall": 396.22484408295713,
-    "z3": 2.0258029240649194,
-    "sympy_numpy": 393.8523484871257,
-    "quantum_incl_z3": 395.6187303739134,
+    "wall": 397.05791270919144,
+    "z3": 2.0171401812694967,
+    "sympy_numpy": 394.6979546151124,
+    "quantum_incl_z3": 396.45559950266033,
     "numeric_context": false,
     "qubits": 6,
     "lines": 25,
@@ -1152,7 +1152,7 @@
     "matrix_notes": []
    },
    "phases": {
-    "generate": 396.22484408295713
+    "generate": 397.05791270919144
    },
    "vc_status": {
     "checked": 33
@@ -1161,13 +1161,13 @@
   "runs": [
    {
     "rc": 0,
-    "process_wall": 394.622474957956,
+    "process_wall": 397.1217910829,
     "records": [
      {
-      "wall": 394.3824885839131,
-      "z3": 1.9962958674877882,
-      "sympy_numpy": 392.04853955400176,
-      "quantum_incl_z3": 393.79190000193194,
+      "wall": 396.8481264170259,
+      "z3": 2.0175622599199414,
+      "sympy_numpy": 394.49568476201966,
+      "quantum_incl_z3": 396.2566274567507,
       "numeric_context": false,
       "qubits": 6,
       "lines": 25,
@@ -1185,7 +1185,7 @@
       "matrix_notes": []
      }
     ],
-    "when": "06:03:21"
+    "when": "14:47:32"
    }
   ]
  }

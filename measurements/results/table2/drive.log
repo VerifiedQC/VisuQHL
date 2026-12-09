@@ -1,43 +1,43 @@
-start 2026-12-05 05:20:13 table2 ['parh_n4', 'parh_n5', 'parh_n6', 'cluster_n4', 'cluster_n5', 'cluster_n6', 'qpe_n4', 'qftq_n4', 'qftq_n5', 'parh_n8', 'cluster_n8', 'qpe_n5'] waited 80 s for a quiet machine load 1.10 1.89 2.03
-copy of the project: <temporary directory>/qhl-measure-fvdw9cqd
-warmup parh_n4 rc 0 process 0.35 generate 0.096 vc {'checked': 5} phases {'generate': 0.096, 'simulate': 0.001, 'states_payload': 0.005, 'session_types': 0.003, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 05:20:14
-parh_n4 0 rc 0 0.24 [(0.096, 0.009, 0.059, {'checked': 5})]
-parh_n4 1 rc 0 0.24 [(0.096, 0.009, 0.058, {'checked': 5})]
-parh_n4 2 rc 0 0.24 [(0.097, 0.009, 0.059, {'checked': 5})]
-warmup parh_n5 rc 0 process 0.63 generate 0.418 vc {'checked': 5} phases {'generate': 0.418, 'simulate': 0.001, 'states_payload': 0.01, 'session_types': 0.004, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 05:20:15
-parh_n5 0 rc 0 0.57 [(0.415, 0.01, 0.34, {'checked': 5})]
-parh_n5 1 rc 0 0.57 [(0.415, 0.01, 0.339, {'checked': 5})]
-parh_n5 2 rc 0 0.57 [(0.414, 0.01, 0.339, {'checked': 5})]
-warmup parh_n6 rc 0 process 3.09 generate 2.857 vc {'checked': 5} phases {'generate': 2.857, 'simulate': 0.004, 'states_payload': 0.018, 'session_types': 0.006, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 05:20:20
-parh_n6 0 rc 0 3.02 [(2.866, 0.012, 2.529, {'checked': 5})]
-parh_n6 1 rc 0 2.98 [(2.831, 0.012, 2.504, {'checked': 5})]
-parh_n6 2 rc 0 3.03 [(2.855, 0.013, 2.529, {'checked': 5})]
-warmup cluster_n4 rc 0 process 0.41 generate 0.156 vc {'checked': 11} phases {'generate': 0.156, 'simulate': 0.001, 'states_payload': 0.027, 'session_types': 0.004, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 05:20:29
-cluster_n4 0 rc 0 0.29 [(0.156, 0.017, 0.101, {'checked': 11})]
-cluster_n4 1 rc 0 0.29 [(0.156, 0.018, 0.101, {'checked': 11})]
-cluster_n4 2 rc 0 0.29 [(0.156, 0.018, 0.1, {'checked': 11})]
-warmup cluster_n5 rc 0 process 1.27 generate 0.696 vc {'checked': 11} phases {'generate': 0.696, 'simulate': 0.003, 'states_payload': 0.339, 'session_types': 0.005, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 05:20:31
-cluster_n5 0 rc 0 0.85 [(0.694, 0.022, 0.605, {'checked': 11})]
-cluster_n5 1 rc 0 0.84 [(0.693, 0.022, 0.605, {'checked': 11})]
-cluster_n5 2 rc 0 0.84 [(0.692, 0.022, 0.604, {'checked': 11})]
-warmup cluster_n6 rc 0 process 4.55 generate 4.222 vc {'checked': 11} phases {'generate': 4.222, 'simulate': 0.009, 'states_payload': 0.112, 'session_types': 0.008, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 05:20:38
-cluster_n6 0 rc 0 4.4 [(4.241, 0.026, 3.958, {'checked': 11})]
-cluster_n6 1 rc 0 4.36 [(4.175, 0.025, 3.9, {'checked': 11})]
-cluster_n6 2 rc 0 4.36 [(4.209, 0.026, 3.934, {'checked': 11})]
-warmup qpe_n4 rc 0 process 21.99 generate 21.695 vc {'checked': 33} phases {'generate': 21.695, 'simulate': 0.007, 'states_payload': 0.034, 'session_types': 0.02, 'export_js': 0.003} gamma {'rows': 27, 'checked_rows': 24, 'agree': 24, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 05:21:14
-qpe_n4 0 rc 0 22.25 [(22.096, 0.805, 21.143, {'checked': 33})]
-qpe_n4 1 rc 0 22.03 [(21.839, 0.782, 20.91, {'checked': 33})]
-qpe_n4 2 rc 0 22.14 [(21.977, 0.786, 21.042, {'checked': 33})]
-warmup qftq_n4 rc 0 process 22.45 generate 22.278 vc {'checked': 23} phases {'generate': 22.278} gamma None 05:22:42
-qftq_n4 0 rc 0 21.93 [(21.781, 0.573, 21.137, {'checked': 23})]
-qftq_n4 1 rc 0 21.9 [(21.733, 0.548, 21.113, {'checked': 23})]
-qftq_n4 2 rc 0 22.25 [(22.094, 0.582, 21.438, {'checked': 23})]
-warmup qftq_n5 rc 0 process 334.12 generate 333.934 vc {'checked': 23} phases {'generate': 333.934} gamma None 05:29:23
-qftq_n5 0 rc 0 334.22 [(333.971, 1.558, 332.265, {'checked': 23})]
-warmup parh_n8 rc 0 process 191.54 generate 191.234 vc {'checked': 5} phases {'generate': 191.234} gamma None 05:38:08
-parh_n8 0 rc 0 191.49 [(191.143, 0.016, 175.074, {'checked': 5})]
-warmup cluster_n8 rc 0 process 263.16 generate 262.924 vc {'checked': 11} phases {'generate': 262.924} gamma None 05:45:43
-cluster_n8 0 rc 0 266.61 [(266.369, 0.039, 255.803, {'checked': 11})]
-warmup qpe_n5 rc 0 process 396.52 generate 396.225 vc {'checked': 33} phases {'generate': 396.225} gamma None 05:56:46
-qpe_n5 0 rc 0 394.62 [(394.382, 1.996, 392.049, {'checked': 33})]
-done 2026-12-05 06:03:21 load 1.58 1.98 2.18
+start 2026-12-09 14:04:43 table2 ['parh_n4', 'parh_n5', 'parh_n6', 'cluster_n4', 'cluster_n5', 'cluster_n6', 'qpe_n4', 'qftq_n4', 'qftq_n5', 'parh_n8', 'cluster_n8', 'qpe_n5'] waited 120 s for a quiet machine load 2.16 2.58 2.98
+copy of the project: <temporary directory>/qhl-measure-7n7kirl_
+warmup parh_n4 rc 0 process 0.35 generate 0.112 vc {'checked': 5} phases {'generate': 0.112, 'simulate': 0.001, 'states_payload': 0.006, 'session_types': 0.003, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 14:04:43
+parh_n4 0 rc 0 0.24 [(0.095, 0.008, 0.058, {'checked': 5})]
+parh_n4 1 rc 0 0.24 [(0.094, 0.008, 0.057, {'checked': 5})]
+parh_n4 2 rc 0 0.24 [(0.094, 0.009, 0.057, {'checked': 5})]
+warmup parh_n5 rc 0 process 0.63 generate 0.407 vc {'checked': 5} phases {'generate': 0.407, 'simulate': 0.001, 'states_payload': 0.01, 'session_types': 0.004, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 14:04:45
+parh_n5 0 rc 0 0.57 [(0.409, 0.01, 0.334, {'checked': 5})]
+parh_n5 1 rc 0 0.57 [(0.407, 0.01, 0.333, {'checked': 5})]
+parh_n5 2 rc 0 0.57 [(0.408, 0.01, 0.333, {'checked': 5})]
+warmup parh_n6 rc 0 process 2.99 generate 2.76 vc {'checked': 5} phases {'generate': 2.76, 'simulate': 0.004, 'states_payload': 0.017, 'session_types': 0.006, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 14:04:49
+parh_n6 0 rc 0 2.94 [(2.794, 0.012, 2.474, {'checked': 5})]
+parh_n6 1 rc 0 2.93 [(2.781, 0.012, 2.466, {'checked': 5})]
+parh_n6 2 rc 0 2.99 [(2.794, 0.012, 2.475, {'checked': 5})]
+warmup cluster_n4 rc 0 process 0.4 generate 0.154 vc {'checked': 11} phases {'generate': 0.154, 'simulate': 0.001, 'states_payload': 0.027, 'session_types': 0.004, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 14:04:59
+cluster_n4 0 rc 0 0.3 [(0.153, 0.017, 0.098, {'checked': 11})]
+cluster_n4 1 rc 0 0.29 [(0.152, 0.017, 0.098, {'checked': 11})]
+cluster_n4 2 rc 0 0.3 [(0.154, 0.018, 0.098, {'checked': 11})]
+warmup cluster_n5 rc 0 process 1.23 generate 0.682 vc {'checked': 11} phases {'generate': 0.682, 'simulate': 0.003, 'states_payload': 0.329, 'session_types': 0.005, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 14:05:01
+cluster_n5 0 rc 0 0.85 [(0.683, 0.021, 0.596, {'checked': 11})]
+cluster_n5 1 rc 0 0.85 [(0.679, 0.02, 0.593, {'checked': 11})]
+cluster_n5 2 rc 0 0.85 [(0.683, 0.021, 0.596, {'checked': 11})]
+warmup cluster_n6 rc 0 process 4.41 generate 4.111 vc {'checked': 11} phases {'generate': 4.111, 'simulate': 0.008, 'states_payload': 0.107, 'session_types': 0.008, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 14:05:08
+cluster_n6 0 rc 0 4.31 [(4.126, 0.024, 3.857, {'checked': 11})]
+cluster_n6 1 rc 0 4.31 [(4.134, 0.024, 3.865, {'checked': 11})]
+cluster_n6 2 rc 0 4.3 [(4.135, 0.025, 3.863, {'checked': 11})]
+warmup qpe_n4 rc 0 process 21.55 generate 21.277 vc {'checked': 33} phases {'generate': 21.277, 'simulate': 0.006, 'states_payload': 0.033, 'session_types': 0.02, 'export_js': 0.003} gamma {'rows': 27, 'checked_rows': 24, 'agree': 24, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 14:05:42
+qpe_n4 0 rc 0 21.49 [(21.344, 0.748, 20.456, {'checked': 33})]
+qpe_n4 1 rc 0 21.57 [(21.437, 0.745, 20.55, {'checked': 33})]
+qpe_n4 2 rc 0 21.83 [(21.669, 0.772, 20.751, {'checked': 33})]
+warmup qftq_n4 rc 0 process 22.18 generate 21.95 vc {'checked': 23} phases {'generate': 21.95} gamma None 14:07:09
+qftq_n4 0 rc 0 22.59 [(22.369, 0.591, 21.692, {'checked': 23})]
+qftq_n4 1 rc 0 22.61 [(22.367, 0.585, 21.694, {'checked': 23})]
+qftq_n4 2 rc 0 22.5 [(22.318, 0.583, 21.66, {'checked': 23})]
+warmup qftq_n5 rc 0 process 324.36 generate 324.163 vc {'checked': 23} phases {'generate': 324.163} gamma None 14:13:41
+qftq_n5 0 rc 0 325.21 [(324.932, 1.591, 323.187, {'checked': 23})]
+warmup parh_n8 rc 0 process 191.51 generate 191.143 vc {'checked': 5} phases {'generate': 191.143} gamma None 14:22:18
+parh_n8 0 rc 0 192.27 [(191.89, 0.016, 175.877, {'checked': 5})]
+warmup cluster_n8 rc 0 process 263.48 generate 263.201 vc {'checked': 11} phases {'generate': 263.201} gamma None 14:29:54
+cluster_n8 0 rc 0 263.8 [(263.509, 0.034, 253.036, {'checked': 11})]
+warmup qpe_n5 rc 0 process 397.33 generate 397.058 vc {'checked': 33} phases {'generate': 397.058} gamma None 14:40:55
+qpe_n5 0 rc 0 397.12 [(396.848, 2.018, 394.496, {'checked': 33})]
+done 2026-12-09 14:47:32 load 1.67 1.84 1.95

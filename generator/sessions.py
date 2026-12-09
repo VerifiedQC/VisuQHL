@@ -65,7 +65,8 @@ RULES = {
               'One qubit is left, so no session changes; its type follows from the gate\'s entries. A gate with one '
               'nonzero entry per column keeps Nor and Had: a diagonal one adds its relative phase to Had(r), an '
               'anti-diagonal one flips the bit of Nor(b). A Hadamard-like gate (every entry of modulus 1/√2) turns '
-              'Nor(b) into Had, and turns Had(r) back into Nor(b′) when r ≡ b′/2, that is when the phase is 0 or ½. '
+              'Nor(b) into Had, and turns Had(r) back into Nor(b′) when the phase r, plus the relative phase of the '
+              'gate\'s first row, is 0 or ½ (for H: r ≡ b′/2). '
               'Any other gate makes the qubit CH. A qubit inside a CH session leaves the session as it is.'),
     'G-Perm': ('ours', 'The gate only permutes qubits (SWAP): sessions and types move with the qubits.'),
     'G-Basis': ('ours; in Qafny\'s oracle semantics a Nor value goes to a Nor value; its T-Oracle asks for a CH session',
@@ -75,12 +76,15 @@ RULES = {
                 'Otherwise the sessions of the qubits left merge into one CH session.'),
     'T-Meas': ('adapted from Qafny T-Mea',
                'm := M[q] with every outcome a computational basis state: q leaves its session and is Nor; the rest '
-               'of the session stays CH. In Qafny the measured qubits leave the environment; here q stays, in a '
-               'basis state. Any other measurement merges the sessions of the measured qubits.'),
-    'T-Init': ('ours; Qafny\'s TInit only allocates fresh qubits', 'q := |0⟩: q leaves its session and is Nor(0).'),
+               'of the session stays CH. When the measured qubits come from several sessions, what is left of these '
+               'sessions merges into one CH session. In Qafny the measured qubits leave the environment; here q '
+               'stays, in a basis state. Any other measurement merges the sessions of the measured qubits.'),
+    'T-Init': ('ours; Qafny\'s TInit only allocates fresh qubits',
+               'q := |0⟩: q leaves its session and is Nor(0); the rest of the session stays CH.'),
     'T-Assign': ('ours; Qafny substitutes classical values while type checking (T-Exp)',
                  'x := e changes no session; the value of x is tracked.'),
     'T-Skip': ('Qafny TSkip; the assert case is ours', 'skip and assertions change nothing.'),
+    'T-Seq': ('Qafny T-Seq', 'S₁; S₂: the sessions after S₁ are the sessions before S₂.'),
     'T-If': ('ours', 'Classical if (not Qafny\'s T-If, which types a quantum conditional): each branch is typed in the '
                      'classical states that take it, and where both run, the results are joined.'),
     'T-While': ('ours', 'A loop whose counter is known is typed pass by pass, one pass for each value of the counter '
@@ -774,10 +778,10 @@ class Typer:
             for e, g in st.items():
                 d = dict(e)
                 if s.x in self.bounded:
-                    try:
-                        vals = [ceval(s.e, d)]
+                    lo, hi = self.ctx.domain(s.x)
+                    try:  # a value outside the range cannot occur (qhlgen.check_domains), so that state is not followed
+                        vals = [v for v in [ceval(s.e, d)] if lo <= v <= hi]
                     except KeyError:
-                        lo, hi = self.ctx.domain(s.x)
                         vals = list(range(lo, hi + 1))
                     keys = [self._key({**d, s.x: v}) for v in vals]
                 else:

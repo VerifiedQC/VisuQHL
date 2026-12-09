@@ -1078,5 +1078,89 @@ class ReviewOfDecember6Tests(unittest.TestCase):
         self.assertEqual(root['kids'][0]['status'], 'checked')
 
 
+class NormalizedStateTests(unittest.TestCase):
+    """Parameters declared as the amplitudes of one state (Context, normalized) are sampled with unit norm."""
+
+    c0, c1 = sp.symbols('c0 c1')
+    t = sp.Symbol('t', real=True)
+
+    def test_a_group_has_unit_norm(self):
+        rng = random.Random(1)
+        for _ in range(50):
+            a, b, t = q._param_values([self.c0, self.c1, self.t], rng, ((self.c0, self.c1),))
+            self.assertAlmostEqual(abs(a) ** 2 + abs(b) ** 2, 1)
+            self.assertTrue(0 <= t <= 2 * np.pi)  # a parameter outside the group is drawn as before
+        r0, r1 = sp.symbols('r0 r1', real=True)
+        signs = set()
+        for _ in range(50):
+            a, b = q._param_values([r0, r1], rng, ((r0, r1),))
+            self.assertAlmostEqual(a ** 2 + b ** 2, 1)
+            signs.add(a > 0)
+        self.assertEqual(signs, {True, False})  # a real amplitude takes both signs
+
+    def test_a_member_alone_is_part_of_a_state(self):
+        rng = random.Random(1)
+        for _ in range(50):
+            (a,) = q._param_values([self.c0], rng, ((self.c0, self.c1),))
+            self.assertLess(abs(a), 1)
+
+    def test_no_group_leaves_the_draws_unchanged(self):
+        syms = [self.c0, self.c1, self.t]
+        r1, r2 = random.Random(3), random.Random(3)
+        self.assertEqual(q._param_values(syms, r1), [q._param_value(x, r2) for x in syms])
+
+    def test_counterexamples_are_states(self):
+        # |ψ⟩⟨ψ| ≤ I holds for a state |ψ⟩ and fails for a vector longer than 1.
+        psi = sp.Matrix([self.c0, self.c1])
+        kw = dict(preds={'A': psi * psi.H, 'B': sp.eye(2)}, params=[self.c0, self.c1])
+        root = derive(context(**kw), 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
+        self.assertEqual(root['kids'][0]['status'], 'fails')
+        root = derive(context(normalized=[(self.c0, self.c1)], **kw), 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
+        self.assertEqual(root['kids'][0]['status'], 'tested')
+
+    def test_a_predicate_that_needs_the_norm_is_legal(self):
+        # I − |ψ⟩⟨ψ| is positive semidefinite exactly when |ψ⟩ is no longer than 1.
+        psi = sp.Matrix([self.c0, self.c1])
+        m = sp.eye(2) - psi * psi.H
+        self.assertEqual(q.classify_matrix(m).psd, 'illegal')
+        self.assertEqual(q.classify_matrix(m, normalized=((self.c0, self.c1),)).psd, 'numeric')
+
+    def test_bad_groups_are_rejected(self):
+        n = sp.Symbol('n', integer=True)
+        p = sp.Symbol('p', positive=True)
+        for params, groups, why in (([self.c0], [(self.c0, self.c1)], 'c1 is not one of the parameters'),
+                                    ([self.c0, self.c1], [(self.c0, self.c1), (self.c1,)], 'c1 is in two groups'),
+                                    ([self.c0, n], [(self.c0, n)], 'n cannot be an amplitude'),
+                                    ([self.c0, p], [(self.c0, p)], 'p cannot be an amplitude')):
+            with self.assertRaisesRegex(ValueError, why):
+                context(params=params, normalized=groups)
+
+
+class SessionAnalysisTests(unittest.TestCase):
+    """The session analysis returns, and its rule table is complete (sessions-soundness.md)."""
+
+    def test_bit_guard_with_a_bounded_counter_returns(self):
+        # The guard reads the bit m, which the analysis does not track, so the counter k went on past its range
+        # and the analysis never returned. A value outside the declared range is not followed now.
+        import signal
+        import sessions
+        ctx = context(qubits=['a'], cvars={'m': 'bit', 'k': (0, 2)}, gates={'H': sp.Matrix([[1, 1], [1, -1]]) / sp.sqrt(2)},
+                      meas={'M': [P0, P1]})
+        prog = q.parse_program('m := 1; k := 0; while m = 1 and k < 2 do H[a]; m := M[a]; k := k + 1 od')
+
+        def late(*_):
+            raise TimeoutError('the session analysis did not return')
+        before = signal.signal(signal.SIGALRM, late)
+        signal.alarm(20)
+        try:
+            out = session_types(ctx, prog, declare(ctx, ('Nor', {'a': 0})))
+        finally:
+            signal.alarm(0)
+            signal.signal(signal.SIGALRM, before)
+        self.assertEqual(out['rows']['post']['gamma'], [[['a'], 'Nor', None]])
+        self.assertEqual(len(sessions.RULES), 13)
+        self.assertIn('rule-T-Seq', sessions.defs())
+
+
 if __name__ == '__main__':
     unittest.main()
