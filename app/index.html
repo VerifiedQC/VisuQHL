@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisuQHL</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="title"><strong>VisuQHL</strong><span id="exTitle"></span></div>
+  <div class="checks" id="checks"></div>
+  <div class="xmenu" id="exportMenu">
+    <button type="button" class="xbtn" id="exportBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="exportList">Export &#9662;</button>
+    <div class="xlist" id="exportList" role="menu" aria-label="Export" hidden>
+      <button type="button" role="menuitem" id="exportSvg" title="Download the automaton as automaton.svg">Automaton as SVG</button>
+      <button type="button" role="menuitem" id="exportTex" title="The steps as LaTeX, to copy or to download as steps.tex">Steps as LaTeX</button>
+    </div>
+  </div>
+</header>
+<main class="grid" id="grid">
+  <div class="col c-left">
+    <section class="pane p-prog">
+      <h2>Program<button type="button" class="xbtn" id="runToggle" aria-pressed="false" aria-controls="runbar" title="Step through an execution">Run</button></h2>
+      <div class="runbar" id="runbar" hidden></div>
+      <div class="pb" id="program"></div>
+    </section>
+    <div class="gutter gh" data-gutter="rowL" title="drag to resize; double-click to reset"></div>
+    <section class="pane p-tree">
+      <h2>Derivation tree
+        <span class="zoom"><button type="button" data-zoom="-1">&minus;</button><button type="button" data-zoom="0">fit</button><button type="button" data-zoom="1">+</button></span></h2>
+      <div class="pb" id="treeBox"><div id="treeWrap"><div id="tree" class="m"></div></div></div>
+    </section>
+  </div>
+  <div class="gutter gv" data-gutter="col" title="drag to resize; double-click to reset"></div>
+  <div class="col c-right">
+    <section class="pane p-auto">
+      <h2>Automaton</h2>
+      <div class="pb autobox"><svg id="auto" preserveAspectRatio="xMidYMid meet"></svg></div>
+    </section>
+    <div class="gutter gh" data-gutter="rowR" title="drag to resize; double-click to reset"></div>
+    <section class="pane p-steps">
+      <h2>Steps</h2>
+      <div class="pb m" id="steps"></div>
+    </section>
+  </div>
+</main>
+<footer class="status" id="status" hidden></footer>
+<script src="proofs/rus.gen.js"></script>
+<script src="proofs/qft.gen.js"></script>
+<script src="proofs/tgate.gen.js"></script>
+<script src="proofs/qftloop.gen.js"></script>
+<script src="proofs/rus-noinv.gen.js"></script>
+<script src="proofs/rus-wronginv.gen.js"></script>
+<script src="proofs/qft-wrongassert.gen.js"></script>
+<script src="proofs/qftloop-loose.gen.js"></script>
+<script src="proofs/bell.gen.js"></script>
+<script src="proofs/parh.gen.js"></script>
+<script src="proofs/cluster.gen.js"></script>
+<script src="proofs/qftq.gen.js"></script>
+<script src="proofs/iqft.gen.js"></script>
+<script src="proofs/qpe.gen.js"></script>
+<script src="proofs/trotter.gen.js"></script>
+<script src="proofs/bk.gen.js"></script>
+<script src="proofs/hubbardlcu.gen.js"></script>
+<script src="proofs/hubbardqsp.gen.js"></script>
+<script src="app.js"></script>
+<script src="export.js"></script>
+</body>
+</html>

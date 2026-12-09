@@ -1,0 +1,21 @@
+cell        qb lines loops annot rules   VC  marks              all mn       Z3   Quantum     Total runs  spread  warm-up
+parh_n4      4     5     1     2    10    5  {'checked': 5}     yes  0    0.009     0.059     0.096    3    1.4%  whole script 0.1 s (generate 0.1, simulate 0.00, states 0.0, Γ 0.0), Γ rows 7 agree 7
+parh_n5      5     5     1     2    10    5  {'checked': 5}     yes  0    0.010     0.339     0.415    3    0.1%  whole script 0.4 s (generate 0.4, simulate 0.00, states 0.0, Γ 0.0), Γ rows 7 agree 7
+parh_n6      6     5     1     2    10    5  {'checked': 5}     yes  0    0.012     2.529     2.855    3    1.2%  whole script 2.9 s (generate 2.9, simulate 0.00, states 0.0, Γ 0.0), Γ rows 7 agree 7
+cluster_n4   4    10     2     4    19   11  {'checked': 11}    yes  0    0.018     0.101     0.156    3    0.5%  whole script 0.2 s (generate 0.2, simulate 0.00, states 0.0, Γ 0.0), Γ rows 12 agree 12
+cluster_n5   5    10     2     4    19   11  {'checked': 11}    yes  0    0.022     0.605     0.693    3    0.3%  whole script 1.1 s (generate 0.7, simulate 0.00, states 0.3, Γ 0.0), Γ rows 12 agree 12
+cluster_n6   6    10     2     4    19   11  {'checked': 11}    yes  0    0.026     3.934     4.209    3    1.6%  whole script 4.4 s (generate 4.2, simulate 0.01, states 0.1, Γ 0.0), Γ rows 12 agree 12
+qpe_n4       5    25     5    10    55   33  {'checked': 33}    yes  0    0.786    21.042    21.977    3    1.2%  whole script 21.8 s (generate 21.7, simulate 0.01, states 0.0, Γ 0.0), Γ rows 27 agree 24
+qftq_n4      4    15     3     6    37   23  {'checked': 23}    yes  0    0.573    21.137    21.781    3    1.7%  generate only, 22.3 s
+qftq_n5      5    15     3     6    37   23  {'checked': 23}    yes  0    1.558   332.265   333.971    1       -  generate only, 333.9 s
+parh_n8      8     5     1     2    10    5  {'checked': 5}     yes  0    0.016   175.074   191.143    1       -  generate only, 191.2 s
+cluster_n8   8    10     2     4    19   11  {'checked': 11}    yes  0    0.039   255.803   266.369    1       -  generate only, 262.9 s
+qpe_n5       6    25     5    10    55   33  {'checked': 33}    yes  0    1.996   392.049   394.382    1       -  generate only, 396.2 s
+
+counts per example over its sizes (rules, VC, annotations, all checked, matrix notes): {'parh': [(10, 5, 2, True, 0)], 'cluster': [(19, 11, 4, True, 0)], 'qpe': [(55, 33, 10, True, 0)], 'qftq': [(37, 23, 6, True, 0)]}
+
+Table 2 rows (n = 3 from Table 1):
+Parallel Hadamard      & 0.05 & 0.10 & 0.41 & 2.85 & 191 \\
+Cluster state          & 0.07 & 0.16 & 0.69 & 4.21 & 266 \\
+QFT                    & 1.64 & 21.8 & 334 & -- & -- \\
+QPE ($n + 1$ qubits)   & 1.78 & 22.0 & 394 & -- & -- \\

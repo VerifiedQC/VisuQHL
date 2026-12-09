@@ -1,0 +1,16 @@
+{
+ "what": "one generate-only run of measurements/table2_runner.py for qftq and for qpe with N = 6, stopped at the limit of table2.py",
+ "limit_s": 900,
+ "ended": "2026-12-05 04:55:35",
+ "code": "commit 83b0245; the code of generator/ and app/ is the same at e2f993c, where one docstring line differs",
+ "cells": {
+  "qftq_n6": {
+   "finished": false,
+   "killed_after_s": 900.0
+  },
+  "qpe_n6": {
+   "finished": false,
+   "killed_after_s": 900.0
+  }
+ }
+}

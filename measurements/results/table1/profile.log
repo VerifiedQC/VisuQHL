@@ -1,0 +1,55 @@
+start 2026-12-05 06:06:17 profile ['rus', 'bell', 'tgate', 'bk', 'qft', 'parh', 'cluster', 'qftq', 'iqft', 'qpe', 'qftloop', 'trotter', 'hubbardlcu', 'hubbardqsp'] waited 60 s for a quiet machine load 1.62 2.01 2.17
+rus         wall  0.646 z3  0.007 quantum  0.372 | rest  0.268 = check_domains 0.0000 + classify_constant_preds 0.119 + classify_constant_ops 0.145 + audit_matrices 0.000 + remainder 0.004 | Z3 in check_domains 0.0000, in audit_matrices 0.0000 | module loading during generate 0.061 s (210 modules), of it in rest 0.061 s, in classify_constant_preds 0.061 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+bell        wall  0.022 z3  0.000 quantum  0.001 | rest  0.020 = check_domains 0.0000 + classify_constant_preds 0.018 + classify_constant_ops 0.001 + audit_matrices 0.000 + remainder 0.002 | Z3 in check_domains 0.0000, in audit_matrices 0.0000 | module loading during generate 0.017 s (91 modules), of it in rest 0.017 s, in classify_constant_preds 0.017 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+tgate       wall  0.373 z3  0.002 quantum  0.286 | rest  0.085 = check_domains 0.0000 + classify_constant_preds 0.082 + classify_constant_ops 0.001 + audit_matrices 0.000 + remainder 0.002 | Z3 in check_domains 0.0000, in audit_matrices 0.0000 | module loading during generate 0.091 s (227 modules), of it in rest 0.060 s, in classify_constant_preds 0.060 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+warning: predicate Pre: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate Post: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate Ac(0, 1): Hermitian proved; positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate J(1): Hermitian proved; positive semidefinite only tested on random samples (numeric evidence)
+bk          wall  1.871 z3  0.130 quantum  1.237 | rest  0.505 = check_domains 0.0000 + classify_constant_preds 0.094 + classify_constant_ops 0.000 + audit_matrices 0.002 + remainder 0.408 | Z3 in check_domains 0.0000, in audit_matrices 0.0022 | module loading during generate 0.069 s (226 modules), of it in rest 0.069 s, in classify_constant_preds 0.069 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+qft         wall  0.297 z3  0.023 quantum  0.253 | rest  0.022 = check_domains 0.0000 + classify_constant_preds 0.017 + classify_constant_ops 0.002 + audit_matrices 0.000 + remainder 0.003 | Z3 in check_domains 0.0000, in audit_matrices 0.0000 | module loading during generate 0.017 s (91 modules), of it in rest 0.017 s, in classify_constant_preds 0.017 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+parh        wall  0.046 z3  0.007 quantum  0.016 | rest  0.023 = check_domains 0.0000 + classify_constant_preds 0.020 + classify_constant_ops 0.000 + audit_matrices 0.000 + remainder 0.003 | Z3 in check_domains 0.0000, in audit_matrices 0.0000 | module loading during generate 0.017 s (91 modules), of it in rest 0.017 s, in classify_constant_preds 0.017 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+cluster     wall  0.068 z3  0.014 quantum  0.028 | rest  0.025 = check_domains 0.0000 + classify_constant_preds 0.020 + classify_constant_ops 0.001 + audit_matrices 0.000 + remainder 0.005 | Z3 in check_domains 0.0000, in audit_matrices 0.0000 | module loading during generate 0.017 s (91 modules), of it in rest 0.017 s, in classify_constant_preds 0.017 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+qftq        wall  1.659 z3  0.199 quantum  1.413 | rest  0.048 = check_domains 0.0000 + classify_constant_preds 0.017 + classify_constant_ops 0.009 + audit_matrices 0.011 + remainder 0.011 | Z3 in check_domains 0.0000, in audit_matrices 0.0124 | module loading during generate 0.057 s (125 modules), of it in rest 0.025 s, in classify_constant_preds 0.017 s, in classify_constant_ops 0.008 s, in audit_matrices 0.000 s
+iqft        wall  1.418 z3  0.208 quantum  1.147 | rest  0.063 = check_domains 0.0000 + classify_constant_preds 0.021 + classify_constant_ops 0.013 + audit_matrices 0.018 + remainder 0.010 | Z3 in check_domains 0.0000, in audit_matrices 0.0209 | module loading during generate 0.065 s (125 modules), of it in rest 0.033 s, in classify_constant_preds 0.021 s, in classify_constant_ops 0.012 s, in audit_matrices 0.000 s
+qpe         wall  1.779 z3  0.278 quantum  1.427 | rest  0.074 = check_domains 0.0000 + classify_constant_preds 0.019 + classify_constant_ops 0.009 + audit_matrices 0.031 + remainder 0.015 | Z3 in check_domains 0.0000, in audit_matrices 0.0352 | module loading during generate 0.058 s (125 modules), of it in rest 0.026 s, in classify_constant_preds 0.018 s, in classify_constant_ops 0.008 s, in audit_matrices 0.000 s
+qftloop     wall  0.172 z3  0.031 quantum  0.119 | rest  0.022 = check_domains 0.0000 + classify_constant_preds 0.017 + classify_constant_ops 0.000 + audit_matrices 0.001 + remainder 0.004 | Z3 in check_domains 0.0000, in audit_matrices 0.0009 | module loading during generate 0.026 s (108 modules), of it in rest 0.017 s, in classify_constant_preds 0.017 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+warning: predicate Post: Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate PF: Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: gate RZZ(0): unitary only tested on random samples (numeric evidence)
+warning: predicate SZ(0, 1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate S(1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: gate RX(0): unitary only tested on random samples (numeric evidence)
+warning: predicate SX(0, 1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate Pre: Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+trotter     wall  0.161 z3  0.054 quantum  0.086 | rest  0.021 = check_domains 0.0000 + classify_constant_preds 0.000 + classify_constant_ops 0.000 + audit_matrices 0.008 + remainder 0.013 | Z3 in check_domains 0.0000, in audit_matrices 0.0105 | module loading during generate 0.000 s (0 modules), of it in rest 0.000 s, in classify_constant_preds 0.000 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+warning: gate X: unitary only tested in floating point (numeric evidence)
+warning: gate GI(4): unitary only tested on random samples (numeric evidence)
+warning: predicate Unprep(1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate Post: Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: gate CP(0, 0): unitary only tested on random samples (numeric evidence)
+warning: predicate Mid(0, 1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate Sel(1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: gate SGN(0): unitary only tested on random samples (numeric evidence)
+warning: gate G(0): unitary only tested on random samples (numeric evidence)
+warning: predicate Prep(1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate Pre: Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+hubbardlcu  wall  1.829 z3  0.164 quantum  1.606 | rest  0.059 = check_domains 0.0000 + classify_constant_preds 0.000 + classify_constant_ops 0.000 + audit_matrices 0.046 + remainder 0.013 | Z3 in check_domains 0.0000, in audit_matrices 0.0675 | module loading during generate 0.000 s (0 modules), of it in rest 0.000 s, in classify_constant_preds 0.000 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s
+warning: gate X: unitary only tested in floating point (numeric evidence)
+warning: gate Z: unitary only tested in floating point (numeric evidence)
+warning: gate CNOT: unitary only tested in floating point (numeric evidence)
+warning: gate GI(4): unitary only tested on random samples (numeric evidence)
+warning: predicate Unprep(0, 1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate Q(1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: gate CP(0, 0): unitary only tested on random samples (numeric evidence)
+warning: predicate Mid(0, 0, 1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate Sel(0, 1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: gate SGN(0): unitary only tested on random samples (numeric evidence)
+warning: gate G(0): unitary only tested on random samples (numeric evidence)
+warning: predicate Prep(0, 1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: gate PH(0): unitary only tested on random samples (numeric evidence)
+warning: predicate Post: Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate BA(0, 1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate BJ(1): Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+warning: predicate Pre: Hermitian and positive semidefinite only tested on random samples (numeric evidence)
+hubbardqsp  wall  6.872 z3  0.626 quantum  5.642 | rest  0.603 = check_domains 0.0000 + classify_constant_preds 0.000 + classify_constant_ops 0.000 + audit_matrices 0.139 + remainder 0.464 | Z3 in check_domains 0.0000, in audit_matrices 0.1651 | module loading during generate 0.000 s (0 modules), of it in rest 0.000 s, in classify_constant_preds 0.000 s, in classify_constant_ops 0.000 s, in audit_matrices 0.000 s

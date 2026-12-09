@@ -1,0 +1,74 @@
+{
+ "bell.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "parh.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "cluster.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "rus.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "rus-noinv.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "rus-wronginv.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "qft.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "qft-wrongassert.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "tgate.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "qftloop.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "qftloop-loose.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "hubbardlcu.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "hubbardqsp.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "qpe.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "qftq.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "bk.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "trotter.gen.js": {
+  "written": true,
+  "identical": true
+ },
+ "iqft.gen.js": {
+  "written": true,
+  "identical": true
+ }
+}
