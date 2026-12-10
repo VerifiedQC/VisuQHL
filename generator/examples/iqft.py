@@ -101,7 +101,7 @@ def fourier(x):
 
 def CR(k):
     """cphase(2π/2^k): |11> -> e^(2πi/2^k)|11>."""
-    return sp.diag(1, 1, 1, sp.exp(2 * sp.pi * sp.I / 2 ** k))
+    return sp.diag(1, 1, 1, sp.exp(2 * sp.pi * sp.I / sp.Integer(2) ** k))  # exact for every integer k
 
 
 
@@ -114,7 +114,7 @@ def irev(s, x):
 
 def CRi(k):
     """cphase(-2π/2^k): |11> -> e^(-2πi/2^k)|11>, the inverse of C(R_k)."""
-    return sp.diag(1, 1, 1, sp.exp(-2 * sp.pi * sp.I / 2 ** k))
+    return sp.diag(1, 1, 1, sp.exp(-2 * sp.pi * sp.I / sp.Integer(2) ** k))  # exact for every integer k
 
 
 H = sp.Matrix([[1, 1], [1, -1]]) / sp.sqrt(2)

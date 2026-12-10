@@ -177,6 +177,7 @@ $PY measurements/table1.py --out ~/qhl-results/table1         # Table 1, about 2
 $PY measurements/identical.py --out ~/qhl-results/identical   # data files and whole-script times, about 1 minute
 $PY measurements/table2.py --out ~/qhl-results/table2 --table1 ~/qhl-results/table1   # Table 2, about 45 minutes
 $PY measurements/counts.py                                    # the count columns of Table 1
+$PY measurements/premises.py --out ~/qhl-results/premises     # the conditions of the soundness proposition, under a minute
 ```
 
 Each script runs the examples in a temporary copy of the code, once as a warm-up and then three times, and reports

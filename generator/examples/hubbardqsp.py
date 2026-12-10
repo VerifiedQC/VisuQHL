@@ -209,19 +209,30 @@ def unprep(S, k, c):  # unprepPreQ: the first c inverse Givens (j = 4, 3, …) a
 
 
 proj = L.proj
+
+
+def family(state, *sizes):
+    """The predicate family |v⟩⟨v| of the states v = state(S, *args), where argument j lies in 0..sizes[j] − 1. The
+    counters also take the values at which their loops end (k = D, c = NA, i = NS), and the invariants use c + 1 and
+    k + 1. The proof outline has no state for those arguments, and the family is 0 there."""
+    zero = np.zeros((2 ** len(L.QUBITS),) * 2, dtype=complex)
+    return lambda S, *args: proj(state(S, *args)) if all(0 <= a < n for a, n in zip(args, sizes)) else zero
+
+
 preds = {
     'Pre': lambda S: proj(bk_at(S, 0)),
     'Post': lambda S: proj(qsp(S, D)),
     'BJ': lambda S, l: proj(bk_at(S, l)),
     'BA': lambda S, l, k: proj(bk_mid(S, l, k)),
-    'Q': lambda S, k: proj(qsp(S, k)),
-    'Prep': lambda S, k, c: proj(prep(S, k, c)),
-    'Sel': lambda S, k, c: proj(sel(S, k, c)),
-    'Mid': lambda S, k, c, i: proj(mid(S, k, c, i)),
-    'Unprep': lambda S, k, c: proj(unprep(S, k, c)),
+    'Q': family(qsp, D + 1),
+    'Prep': family(prep, D, NA),
+    'Sel': family(sel, D, NA + 1),
+    'Mid': family(mid, D, NA, NS + 1),
+    'Unprep': family(unprep, D, NA),
 }
 gates = dict(L.gates)
-gates.update({'PH': lambda S, k: phase(S['phi'][k]), 'Z': L.LET['z'], 'CNOT': CNOT})
+gates.update({'PH': lambda S, k: phase(S['phi'][k]) if k < D else np.eye(2, dtype=complex),  # no pass k = D
+              'Z': L.LET['z'], 'CNOT': CNOT})
 
 ctx = Context(qubits=L.QUBITS, cvars={'k': (0, D), 'c': (0, NA), 'i': (0, NS)}, gates=gates, meas={}, preds=preds,
               params=[], samples=3, sampler=sampler)

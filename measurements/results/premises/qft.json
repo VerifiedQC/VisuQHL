@@ -1,0 +1,777 @@
+{
+ "example": "qft",
+ "numeric_context": false,
+ "status_counts": {
+  "rule": 14,
+  "checked": 6
+ },
+ "matrix_notes": [],
+ "normalized": [],
+ "params": [],
+ "cvars": {
+  "j1": "bit",
+  "j2": "bit",
+  "j3": "bit"
+ },
+ "references": 11,
+ "not_enumerated": [],
+ "instances": [
+  {
+   "kind": "gate",
+   "name": "CR2",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "gate",
+   "name": "CR3",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "gate",
+   "name": "H",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "gate",
+   "name": "SWAP",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "predicate",
+   "name": "A123",
+   "args": [
+    "0",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "A123",
+   "args": [
+    "0",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "A123",
+   "args": [
+    "0",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "A123",
+   "args": [
+    "0",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "A123",
+   "args": [
+    "1",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "A123",
+   "args": [
+    "1",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "A123",
+   "args": [
+    "1",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "A123",
+   "args": [
+    "1",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "B",
+   "args": [
+    "0",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "B",
+   "args": [
+    "0",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "B",
+   "args": [
+    "0",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "B",
+   "args": [
+    "0",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "B",
+   "args": [
+    "1",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "B",
+   "args": [
+    "1",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "B",
+   "args": [
+    "1",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "B",
+   "args": [
+    "1",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Bs",
+   "args": [
+    "0",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Bs",
+   "args": [
+    "0",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Bs",
+   "args": [
+    "0",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Bs",
+   "args": [
+    "0",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Bs",
+   "args": [
+    "1",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Bs",
+   "args": [
+    "1",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Bs",
+   "args": [
+    "1",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Bs",
+   "args": [
+    "1",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P1",
+   "args": [
+    "0",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P1",
+   "args": [
+    "0",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P1",
+   "args": [
+    "0",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P1",
+   "args": [
+    "0",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P1",
+   "args": [
+    "1",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P1",
+   "args": [
+    "1",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P1",
+   "args": [
+    "1",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P1",
+   "args": [
+    "1",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1",
+   "args": [
+    "0",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1",
+   "args": [
+    "0",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1",
+   "args": [
+    "0",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1",
+   "args": [
+    "0",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1",
+   "args": [
+    "1",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1",
+   "args": [
+    "1",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1",
+   "args": [
+    "1",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1",
+   "args": [
+    "1",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1P2",
+   "args": [
+    "0",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1P2",
+   "args": [
+    "0",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1P2",
+   "args": [
+    "0",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1P2",
+   "args": [
+    "0",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1P2",
+   "args": [
+    "1",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1P2",
+   "args": [
+    "1",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1P2",
+   "args": [
+    "1",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1P2",
+   "args": [
+    "1",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1Q2",
+   "args": [
+    "0",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1Q2",
+   "args": [
+    "0",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1Q2",
+   "args": [
+    "0",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1Q2",
+   "args": [
+    "0",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1Q2",
+   "args": [
+    "1",
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1Q2",
+   "args": [
+    "1",
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1Q2",
+   "args": [
+    "1",
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Q1Q2",
+   "args": [
+    "1",
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  }
+ ],
+ "seconds": 0.13
+}

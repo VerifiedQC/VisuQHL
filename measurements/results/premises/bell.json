@@ -1,0 +1,49 @@
+{
+ "example": "bell",
+ "numeric_context": false,
+ "status_counts": {
+  "rule": 3,
+  "checked": 1
+ },
+ "matrix_notes": [],
+ "normalized": [],
+ "params": [],
+ "cvars": {},
+ "references": 4,
+ "not_enumerated": [],
+ "instances": [
+  {
+   "kind": "gate",
+   "name": "CNOT",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "gate",
+   "name": "H",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "predicate",
+   "name": "P00",
+   "args": [],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Pbell",
+   "args": [],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  }
+ ],
+ "seconds": 0.0
+}

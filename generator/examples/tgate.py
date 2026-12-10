@@ -37,6 +37,7 @@ ctx = Context(
     meas={'M': [P0, P1]},
     preds={'Pre': kron(psi * psi.H, tstate * tstate.H), 'Post': kron(Tpsi * Tpsi.H, I2)},
     params=[c0, c1],
+    normalized=[(c0, c1)],  # |psi> is a state: every sample has |c0|^2 + |c1|^2 = 1
 )
 
 SOURCE = """CNOT[q, a];

@@ -1,0 +1,164 @@
+{
+ "example": "cluster",
+ "numeric_context": false,
+ "status_counts": {
+  "rule": 19,
+  "checked": 11
+ },
+ "matrix_notes": [],
+ "normalized": [],
+ "params": [],
+ "cvars": {
+  "c": [
+   0,
+   3
+  ]
+ },
+ "references": 10,
+ "not_enumerated": [],
+ "instances": [
+  {
+   "kind": "gate",
+   "name": "CZ",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "gate",
+   "name": "H",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "predicate",
+   "name": "Cl",
+   "args": [
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Cl",
+   "args": [
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Cl",
+   "args": [
+    "2"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Cl",
+   "args": [
+    "3"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Cl",
+   "args": [
+    "4"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Cn",
+   "args": [],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Had",
+   "args": [
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Had",
+   "args": [
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Had",
+   "args": [
+    "2"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Had",
+   "args": [
+    "3"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Had",
+   "args": [
+    "4"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P0",
+   "args": [],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  }
+ ],
+ "seconds": 0.02
+}

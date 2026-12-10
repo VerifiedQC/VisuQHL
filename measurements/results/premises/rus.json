@@ -1,0 +1,70 @@
+{
+ "example": "rus",
+ "numeric_context": false,
+ "status_counts": {
+  "rule": 14,
+  "checked": 4
+ },
+ "matrix_notes": [],
+ "normalized": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "params": [
+  "theta",
+  "chi",
+  "lambda",
+  "c0",
+  "c1"
+ ],
+ "cvars": {
+  "m": "bit",
+  "k": "nat",
+  "N": "nat"
+ },
+ "references": 5,
+ "not_enumerated": [],
+ "instances": [
+  {
+   "kind": "gate",
+   "name": "W",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "predicate",
+   "name": "J",
+   "args": [
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved for a unit state",
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2"
+  },
+  {
+   "kind": "predicate",
+   "name": "J",
+   "args": [
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved for a unit state",
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 2), c = |c0|^2+|c1|^2"
+  },
+  {
+   "kind": "predicate",
+   "name": "R",
+   "args": [],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved for a unit state",
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 2), c = |c0|^2+|c1|^2"
+  }
+ ],
+ "seconds": 0.24
+}

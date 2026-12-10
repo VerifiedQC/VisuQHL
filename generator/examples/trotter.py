@@ -83,12 +83,14 @@ def Rzz(phi):  # QEDIA Gate/Rzz.lean:66, exp(-i phi Z⊗Z / 2)
     return sp.diag(e, 1 / e, 1 / e, e)
 
 
+# The counter j ends its loops at n (Rx layer) and n − 1 (Rzz layer). The layers have no gate there, and the gate
+# families are the identity at these values.
 def RX(j):  # the gate of the Rx layer at counter j: Rx(2 a_j θ/N) (TrotterTFIMTriple.lean:117)
-    return Rx(2 * a[j] * theta / N)
+    return Rx(2 * a[j] * theta / N) if j < n else sp.eye(2)
 
 
 def RZZ(j):  # the gate of the Rzz layer at counter j: Rzz(2 b_j θ/N) (TrotterTFIMTriple.lean:133)
-    return Rzz(2 * b[j] * theta / N)
+    return Rzz(2 * b[j] * theta / N) if j < n - 1 else sp.eye(4)
 
 
 def on(j, g):  # a one-qubit gate on q[j] of three qubits
@@ -148,11 +150,11 @@ def on2_np(j, g):
 
 
 def RX_np(S, j):
-    return rx_np(2 * S['a'][j] * S['theta'] / N)
+    return rx_np(2 * S['a'][j] * S['theta'] / N) if j < n else np.eye(2, dtype=complex)
 
 
 def RZZ_np(S, j):
-    return rzz_np(2 * S['b'][j] * S['theta'] / N)
+    return rzz_np(2 * S['b'][j] * S['theta'] / N) if j < n - 1 else np.eye(4, dtype=complex)
 
 
 def Apart_np(S, k):

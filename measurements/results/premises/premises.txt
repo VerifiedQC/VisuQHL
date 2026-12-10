@@ -1,0 +1,17 @@
+example      proof         gates  predicates  not reached  result
+bell         finished        2/2         2/2            0  proved
+parh         finished        1/1         7/7            1  proved
+cluster      finished        2/2       12/12            2  proved
+rus          finished        1/1         3/3            0  proved for a unit state
+qft          finished        4/4       56/56            0  proved
+tgate        finished        2/2         2/2            0  proved for a unit state
+qftloop      finished        4/4       48/48           10  proved
+hubbardlcu   tested         0/43        0/54           29  numeric
+hubbardqsp   tested         0/48       0/198          129  numeric
+qpe          finished      12/12     262/262          114  proved
+qftq         finished        5/5     224/224           73  proved
+bk           tested          1/1        0/24            9  numeric
+trotter      tested          0/8        0/37           20  numeric
+iqft         finished        8/8     224/224           76  proved
+
+finished proofs: 10; of these, every instance proved: 10 (2 for a unit input state)

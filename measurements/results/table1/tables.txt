@@ -1,42 +1,42 @@
 key              rules  vc  status                              z3   quant   other   total      min    max spread agree match
-qft                 14   6  {'checked': 6}                   0.023   0.244   0.024   0.291    0.288  0.293   1.7% True True
-qft-wrongassert     14   6  {'checked': 4, 'fails': 2}       0.023   0.813   0.002   0.838    0.837  0.854   2.0% True True
-rus                 14   4  {'checked': 4}                   0.007   0.362   0.271   0.640    0.635  0.642   1.1% True True
-rus-noinv            4   1  {'hole': 1}                      0.005   0.000   0.002   0.007    0.007  0.008  19.4% True True
-rus-wronginv        15   4  {'fails': 2, 'checked': 2}       0.007   0.111   0.003   0.122    0.120  0.122   1.0% True True
-bell                 3   1  {'checked': 1}                   0.000   0.001   0.020   0.022    0.022  0.022   1.1% True True
-parh                10   5  {'checked': 5}                   0.007   0.016   0.024   0.047    0.046  0.047   1.5% True True
-cluster             19  11  {'checked': 11}                  0.015   0.027   0.026   0.068    0.066  0.070   5.1% True True
-qftq                37  23  {'checked': 23}                  0.204   1.344   0.051   1.599    1.596  1.610   0.9% True True
-iqft                37  23  {'checked': 23}                  0.214   1.061   0.056   1.331    1.322  1.332   0.8% True True
-qpe                 55  33  {'checked': 33}                  0.281   1.386   0.075   1.741    1.741  1.742   0.1% True True
-trotter             44  26  {'tested': 14, 'checked': 12}    0.055   0.085   0.022   0.162    0.161  0.162   0.6% True True
-bk                  42  33  {'checked': 33}                  0.134   1.223   0.509   1.866    1.862  1.874   0.6% True True
-hubbardlcu          48  25  {'tested': 15, 'checked': 10}    0.152   1.501   0.054   1.706    1.703  1.709   0.4% True True
-hubbardqsp         147  85  {'tested': 44, 'checked': 41}    0.575   5.358   0.566   6.500    6.472  6.511   0.6% True True
-tgate                8   3  {'checked': 3}                   0.002   0.276   0.085   0.363    0.363  0.366   1.0% True True
-qftloop             10   7  {'checked': 7}                   0.032   0.116   0.022   0.170    0.169  0.171   0.8% True True
-qftloop-loose       10   7  {'checked': 5, 'fails': 2}       0.045   0.108   0.011   0.165    0.165  0.165   0.3% True True
-totals over 14 examples: annot 70 rules 488 vc 285 checked 212 tested 73 z3 1.7021 quantum 12.9988 total 16.5054
-under 1 s: [('bell', 0.022), ('cluster', 0.068), ('parh', 0.047), ('qft', 0.291), ('qftloop', 0.17), ('rus', 0.64), ('tgate', 0.363), ('trotter', 0.162)] 8
-slowest: hubbardqsp 6.500, its quantum checks 5.358
-broken versions: {'qft-wrongassert': 0.838, 'rus-noinv': 0.0072, 'rus-wronginv': 0.1217, 'qftloop-loose': 0.1646}
+qft                 14   6  {'checked': 6}                   0.023   0.242   0.022   0.287    0.284  0.291   2.2% True True
+qft-wrongassert     14   6  {'checked': 4, 'fails': 2}       0.023   0.798   0.002   0.823    0.820  0.826   0.7% True True
+rus                 14   4  {'checked': 4}                   0.007   0.359   0.262   0.628    0.626  0.632   1.0% True True
+rus-noinv            4   1  {'hole': 1}                      0.005   0.000   0.002   0.007    0.007  0.007   4.2% True True
+rus-wronginv        15   4  {'fails': 2, 'checked': 2}       0.007   0.110   0.003   0.120    0.118  0.120   2.0% True True
+bell                 3   1  {'checked': 1}                   0.000   0.001   0.020   0.022    0.021  0.022   2.7% True True
+parh                10   5  {'checked': 5}                   0.007   0.015   0.023   0.046    0.046  0.046   0.7% True True
+cluster             19  11  {'checked': 11}                  0.014   0.026   0.025   0.066    0.066  0.067   1.6% True True
+qftq                37  23  {'checked': 23}                  0.213   1.403   0.049   1.666    1.652  1.695   2.6% True True
+iqft                37  23  {'checked': 23}                  0.216   1.068   0.053   1.337    1.336  1.355   1.4% True True
+qpe                 55  33  {'checked': 33}                  0.287   1.396   0.071   1.754    1.754  1.765   0.7% True True
+trotter             44  26  {'tested': 14, 'checked': 12}    0.056   0.088   0.023   0.167    0.163  0.167   2.3% True True
+bk                  42  33  {'checked': 33}                  0.145   1.271   0.537   1.953    1.909  1.986   3.9% True True
+hubbardlcu          48  25  {'tested': 15, 'checked': 10}    0.152   1.506   0.056   1.714    1.708  1.720   0.7% True True
+hubbardqsp         147  85  {'tested': 44, 'checked': 41}    0.572   5.394   0.577   6.543    6.529  6.546   0.3% True True
+tgate                8   3  {'checked': 3}                   0.002   0.274   0.085   0.361    0.358  0.362   1.0% True True
+qftloop             10   7  {'checked': 7}                   0.032   0.114   0.022   0.169    0.168  0.169   0.5% True True
+qftloop-loose       10   7  {'checked': 5, 'fails': 2}       0.045   0.107   0.011   0.163    0.162  0.164   0.8% True True
+totals over 14 examples: annot 70 rules 488 vc 285 checked 212 tested 73 z3 1.7263 quantum 13.1587 total 16.7120
+under 1 s: [('bell', 0.022), ('cluster', 0.066), ('parh', 0.046), ('qft', 0.287), ('qftloop', 0.169), ('rus', 0.628), ('tgate', 0.361), ('trotter', 0.167)] 8
+slowest: hubbardqsp 6.543, its quantum checks 5.394
+broken versions: {'qft-wrongassert': 0.8231, 'rus-noinv': 0.0069, 'rus-wronginv': 0.1197, 'qftloop-loose': 0.1626}
 rows of Table 1 with a spread above 10 %: []
 every count equal to app/proofs and every run agreeing: True
 
 Table 1 time columns (Z3 & Quantum & Total):
 QFT example                          0.02 & 0.24 & 0.29
-RUS                                  0.01 & 0.36 & 0.64
+RUS                                  0.01 & 0.36 & 0.63
 Bell state                           $<$0.01 & $<$0.01 & 0.02
 Parallel Hadamard                    0.01 & 0.02 & 0.05
-Cluster state                        0.02 & 0.03 & 0.07
-QFT                                  0.20 & 1.34 & 1.60
-Inverse QFT                          0.21 & 1.06 & 1.33
-QPE                                  0.28 & 1.39 & 1.74
-Trotter product formula              0.05 & 0.09 & 0.16
-Bravyi--Kitaev transformation        0.13 & 1.22 & 1.87
-Fermi--Hubbard LCU block encoding    0.15 & 1.50 & 1.71
-Fermi--Hubbard QSP                   0.58 & 5.36 & 6.50
-T gate by magic-state injection      $<$0.01 & 0.28 & 0.36
-QFT rotations as a loop              0.03 & 0.12 & 0.17
-Total (14)                           1.70 & 13.00 & 16.51
+Cluster state                        0.01 & 0.03 & 0.07
+QFT                                  0.21 & 1.40 & 1.67
+Inverse QFT                          0.22 & 1.07 & 1.34
+QPE                                  0.29 & 1.40 & 1.75
+Trotter product formula              0.06 & 0.09 & 0.17
+Bravyi--Kitaev transformation        0.14 & 1.27 & 1.95
+Fermi--Hubbard LCU block encoding    0.15 & 1.51 & 1.71
+Fermi--Hubbard QSP                   0.57 & 5.39 & 6.54
+T gate by magic-state injection      $<$0.01 & 0.27 & 0.36
+QFT rotations as a loop              0.03 & 0.11 & 0.17
+Total (14)                           1.73 & 13.16 & 16.71

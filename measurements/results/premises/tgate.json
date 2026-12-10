@@ -1,0 +1,59 @@
+{
+ "example": "tgate",
+ "numeric_context": false,
+ "status_counts": {
+  "rule": 8,
+  "checked": 3
+ },
+ "matrix_notes": [],
+ "normalized": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "params": [
+  "c0",
+  "c1"
+ ],
+ "cvars": {
+  "m": "bit"
+ },
+ "references": 4,
+ "not_enumerated": [],
+ "instances": [
+  {
+   "kind": "gate",
+   "name": "CNOT",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "gate",
+   "name": "S",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "predicate",
+   "name": "Post",
+   "args": [],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved for a unit state",
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 2), c = |c0|^2+|c1|^2"
+  },
+  {
+   "kind": "predicate",
+   "name": "Pre",
+   "args": [],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved for a unit state",
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2"
+  }
+ ],
+ "seconds": 0.03
+}

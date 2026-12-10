@@ -1,0 +1,621 @@
+{
+ "example": "trotter",
+ "numeric_context": true,
+ "status_counts": {
+  "rule": 44,
+  "tested": 14,
+  "checked": 12
+ },
+ "matrix_notes": [
+  "Predicate PF: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples.",
+  "Predicate Post: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples.",
+  "Predicate Pre: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples.",
+  "Predicate S: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples, for S(0), S(1), S(2).",
+  "Predicate SX: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples, for SX(0, 0), SX(0, 1), SX(0, 2), SX(0, 3) and 4 more.",
+  "Predicate SZ: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples, for SZ(0, 0), SZ(0, 1), SZ(0, 2), SZ(1, 0) and 2 more.",
+  "Gate RX: unitary only tested on random samples (numeric evidence), 8 samples, for RX(0), RX(1), RX(2).",
+  "Gate RZZ: unitary only tested on random samples (numeric evidence), 8 samples, for RZZ(0), RZZ(1)."
+ ],
+ "normalized": [],
+ "params": [],
+ "cvars": {
+  "i": [
+   0,
+   2
+  ],
+  "j": [
+   0,
+   3
+  ]
+ },
+ "references": 14,
+ "not_enumerated": [],
+ "instances": [
+  {
+   "kind": "gate",
+   "name": "RX",
+   "args": [
+    "0"
+   ],
+   "used": true,
+   "unitary": "numeric",
+   "samples": 8
+  },
+  {
+   "kind": "gate",
+   "name": "RX",
+   "args": [
+    "1"
+   ],
+   "used": true,
+   "unitary": "numeric",
+   "samples": 8
+  },
+  {
+   "kind": "gate",
+   "name": "RX",
+   "args": [
+    "2"
+   ],
+   "used": true,
+   "unitary": "numeric",
+   "samples": 8
+  },
+  {
+   "kind": "gate",
+   "name": "RX",
+   "args": [
+    "3"
+   ],
+   "used": false,
+   "unitary": "numeric",
+   "samples": 8
+  },
+  {
+   "kind": "gate",
+   "name": "RZZ",
+   "args": [
+    "0"
+   ],
+   "used": true,
+   "unitary": "numeric",
+   "samples": 8
+  },
+  {
+   "kind": "gate",
+   "name": "RZZ",
+   "args": [
+    "1"
+   ],
+   "used": true,
+   "unitary": "numeric",
+   "samples": 8
+  },
+  {
+   "kind": "gate",
+   "name": "RZZ",
+   "args": [
+    "2"
+   ],
+   "used": false,
+   "unitary": "numeric",
+   "samples": 8
+  },
+  {
+   "kind": "gate",
+   "name": "RZZ",
+   "args": [
+    "3"
+   ],
+   "used": false,
+   "unitary": "numeric",
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "PF",
+   "args": [],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.5410882845584606e-16,
+   "max": 0.857935093163486,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "Post",
+   "args": [],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": 0.14206490683651402,
+   "max": 1.000000000000001,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "Pre",
+   "args": [],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.625187263002263e-16,
+   "max": 0.8579350931634859,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "S",
+   "args": [
+    "0"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.625187263002263e-16,
+   "max": 0.8579350931634859,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "S",
+   "args": [
+    "1"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.1065011883305074e-16,
+   "max": 0.8579350931634857,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "S",
+   "args": [
+    "2"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.5410882845584606e-16,
+   "max": 0.857935093163486,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "S",
+   "args": [
+    "3"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.7455298725379848e-16,
+   "max": 0.8579350931634865,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.625187263002263e-16,
+   "max": 0.8579350931634859,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.3007254768424763e-16,
+   "max": 0.8579350931634855,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "0",
+    "2"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.2052129954525294e-16,
+   "max": 0.8579350931634863,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "0",
+    "3"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.17784581367305e-16,
+   "max": 0.8579350931634855,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "0",
+    "4"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.17784581367305e-16,
+   "max": 0.8579350931634855,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.1065011883305074e-16,
+   "max": 0.8579350931634857,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.9058162925342345e-16,
+   "max": 0.8579350931634858,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "1",
+    "2"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.1526883121418538e-16,
+   "max": 0.8579350931634863,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "1",
+    "3"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -3.0840109497087717e-16,
+   "max": 0.8579350931634859,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "1",
+    "4"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -3.0840109497087717e-16,
+   "max": 0.8579350931634859,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "2",
+    "0"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.5410882845584606e-16,
+   "max": 0.857935093163486,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "2",
+    "1"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.4085474254743304e-16,
+   "max": 0.8579350931634864,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "2",
+    "2"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.436330517242193e-16,
+   "max": 0.8579350931634866,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "2",
+    "3"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.640514553652174e-16,
+   "max": 0.8579350931634864,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SX",
+   "args": [
+    "2",
+    "4"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.640514553652174e-16,
+   "max": 0.8579350931634864,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "0",
+    "0"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.17784581367305e-16,
+   "max": 0.8579350931634855,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "0",
+    "1"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.4049987679450588e-16,
+   "max": 0.8579350931634856,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "0",
+    "2"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.1065011883305074e-16,
+   "max": 0.8579350931634857,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "0",
+    "3"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.1065011883305074e-16,
+   "max": 0.8579350931634857,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "0",
+    "4"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.1065011883305074e-16,
+   "max": 0.8579350931634857,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "1",
+    "0"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -3.0840109497087717e-16,
+   "max": 0.8579350931634859,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "1",
+    "1"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.9516473822882108e-16,
+   "max": 0.8579350931634862,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "1",
+    "2"
+   ],
+   "used": true,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.5410882845584606e-16,
+   "max": 0.857935093163486,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "1",
+    "3"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.5410882845584606e-16,
+   "max": 0.857935093163486,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "1",
+    "4"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.5410882845584606e-16,
+   "max": 0.857935093163486,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "2",
+    "0"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.640514553652174e-16,
+   "max": 0.8579350931634864,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "2",
+    "1"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -2.7972140681491604e-16,
+   "max": 0.8579350931634864,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "2",
+    "2"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.7455298725379848e-16,
+   "max": 0.8579350931634865,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "2",
+    "3"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.7455298725379848e-16,
+   "max": 0.8579350931634865,
+   "samples": 8
+  },
+  {
+   "kind": "predicate",
+   "name": "SZ",
+   "args": [
+    "2",
+    "4"
+   ],
+   "used": false,
+   "lower": "numeric",
+   "upper": "numeric",
+   "min": -1.7455298725379848e-16,
+   "max": 0.8579350931634865,
+   "samples": 8
+  }
+ ],
+ "seconds": 0.08
+}

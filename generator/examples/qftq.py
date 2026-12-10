@@ -122,7 +122,8 @@ ctx = Context(
         'In': lambda *x: proj(tensor([ket(b) for b in x])),
         'Out': lambda *x: proj(fourier(x)),
         'Stage': lambda s, *x: proj(stage(s, x)),
-        'Lad': lambda s, r, *x: proj(ladder(s, r, x)),
+        # stage s has a ladder for s < N; the family is 0 at s = N, the value of s when the stage loop ends
+        'Lad': lambda s, r, *x: proj(ladder(s, r, x)) if s < N else sp.zeros(2 ** N),
         'Rev': lambda s, *x: proj(rev(s, x)),
     },
     params=[],

@@ -164,12 +164,14 @@ preds = {
     'Mid': lambda S, c, i: proj(sel_mid(S, c, i)),
     'Unprep': lambda S, c: proj(unprep_st(S, c)),
 }
+# The counters end their loops at c = NA and i = NS. No gate is applied there, and the gate families are the identity
+# at these values.
 gates = {
     'X': LET['x'],
-    'G': lambda S, c: givens(S['ang'][c]),
+    'G': lambda S, c: givens(S['ang'][c]) if c < NA else np.eye(4, dtype=complex),
     'GI': lambda S, j: givens(-S['ang'][j]),
-    'SGN': lambda S, c: np.diag([1, S['sg'][c]]).astype(complex),
-    'CP': lambda S, c, i: control(LET[STR[c][i]]),
+    'SGN': lambda S, c: np.diag([1, S['sg'][c]]).astype(complex) if c < NA else np.eye(2, dtype=complex),
+    'CP': lambda S, c, i: control(LET[STR[c][i]]) if c < NA and i < NS else np.eye(4, dtype=complex),
 }
 
 ctx = Context(qubits=QUBITS, cvars={'c': (0, NA), 'i': (0, NS)}, gates=gates, meas={}, preds=preds,

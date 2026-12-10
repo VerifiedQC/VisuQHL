@@ -1,0 +1,102 @@
+{
+ "example": "parh",
+ "numeric_context": false,
+ "status_counts": {
+  "rule": 10,
+  "checked": 5
+ },
+ "matrix_notes": [],
+ "normalized": [],
+ "params": [],
+ "cvars": {
+  "i": [
+   0,
+   3
+  ]
+ },
+ "references": 6,
+ "not_enumerated": [],
+ "instances": [
+  {
+   "kind": "gate",
+   "name": "H",
+   "args": [],
+   "used": true,
+   "unitary": "proved"
+  },
+  {
+   "kind": "predicate",
+   "name": "J",
+   "args": [
+    "0"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "J",
+   "args": [
+    "1"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "J",
+   "args": [
+    "2"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "J",
+   "args": [
+    "3"
+   ],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "J",
+   "args": [
+    "4"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "P0",
+   "args": [],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Pplus",
+   "args": [],
+   "used": true,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  }
+ ],
+ "seconds": 0.01
+}
