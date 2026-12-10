@@ -191,7 +191,7 @@ cd generator
 PY=generator/.venv/bin/python
 $PY measurements/table1.py --out ~/qhl-results/table1         # Table 1, about 2 minutes
 $PY measurements/identical.py --out ~/qhl-results/identical   # data files and whole-script times, about 1 minute
-$PY measurements/table2.py --out ~/qhl-results/table2 --table1 ~/qhl-results/table1   # Table 2, about 45 minutes
+$PY measurements/table2.py --out ~/qhl-results/table2 --table1 ~/qhl-results/table1   # Table 2, about 50 minutes
 $PY measurements/counts.py                                    # the count columns of Table 1
 $PY measurements/premises.py --out ~/qhl-results/premises     # the conditions of the soundness proposition, under a minute
 ```
@@ -201,3 +201,5 @@ the median. Table 2 spends most of its time on its four largest entries, and `--
 table scripts write `tables.txt` with the rows as they appear in the paper.
 
 `measurements/results/` holds the raw results behind the tables of the paper, measured on an Apple M4 Pro.
+The column n = 7 of Table 2 comes from a later run of the same code, whose logs are the files ending in `-n7`
+in `measurements/results/table2/`.

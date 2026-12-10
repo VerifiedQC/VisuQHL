@@ -1,0 +1,15 @@
+{
+ "commit": "db8f9ea2b510fa08715f176558b28fa5009039b6",
+ "uncommitted_changes": "",
+ "interpreter": "generator/.venv/bin/python",
+ "versions": {
+  "python": "3.14.7",
+  "sympy": "1.14.0",
+  "numpy": "2.5.5",
+  "z3": "5.1.0"
+ },
+ "machine": "Apple M4 Pro",
+ "started": "2026-12-10 13:55:19",
+ "what": "table2 ['parh_n7', 'cluster_n7']",
+ "waited_for_quiet_s": 880
+}

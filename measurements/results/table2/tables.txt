@@ -7,6 +7,8 @@ cluster_n5   5    10     2     4    19   11  {'checked': 11}    yes  0    0.021 
 cluster_n6   6    10     2     4    19   11  {'checked': 11}    yes  0    0.025     3.876     4.146    3    0.6%  whole script 4.3 s (generate 4.2, simulate 0.01, states 0.1, Γ 0.0), Γ rows 12 agree 12
 qpe_n4       5    25     5    10    55   33  {'checked': 33}    yes  0    0.752    20.560    21.467    3    0.6%  whole script 21.4 s (generate 21.3, simulate 0.01, states 0.0, Γ 0.0), Γ rows 27 agree 24
 qftq_n4      4    15     3     6    37   23  {'checked': 23}    yes  0    0.568    21.294    21.940    3    1.0%  generate only, 21.9 s
+parh_n7      7     5     1     2    10    5  {'checked': 5}     yes  0    0.015    20.502    22.690    3    1.5%  generate only, 22.5 s
+cluster_n7   7    10     2     4    19   11  {'checked': 11}    yes  0    0.030    34.643    36.808    3    1.1%  generate only, 37.5 s
 qftq_n5      5    15     3     6    37   23  {'checked': 23}    yes  0    1.558   322.694   324.404    1       -  generate only, 326.0 s
 parh_n8      8     5     1     2    10    5  {'checked': 5}     yes  0    0.017   176.004   191.908    1       -  generate only, 191.9 s
 cluster_n8   8    10     2     4    19   11  {'checked': 11}    yes  0    0.035   252.770   263.354    1       -  generate only, 265.5 s
@@ -15,7 +17,7 @@ qpe_n5       6    25     5    10    55   33  {'checked': 33}    yes  0    1.985 
 counts per example over its sizes (rules, VC, annotations, all checked, matrix notes): {'parh': [(10, 5, 2, True, 0)], 'cluster': [(19, 11, 4, True, 0)], 'qpe': [(55, 33, 10, True, 0)], 'qftq': [(37, 23, 6, True, 0)]}
 
 Table 2 rows (n = 3 from Table 1):
-Parallel Hadamard      & 0.05 & 0.10 & 0.41 & 2.80 & 192 \\
-Cluster state          & 0.07 & 0.15 & 0.68 & 4.15 & 263 \\
-QFT                    & 1.64 & 21.9 & 324 & -- & -- \\
-QPE ($n + 1$ qubits)   & 1.73 & 21.5 & 394 & -- & -- \\
+Parallel Hadamard      & 0.05 & 0.10 & 0.41 & 2.80 & 22.7 & 192 \\
+Cluster state          & 0.07 & 0.15 & 0.68 & 4.15 & 36.8 & 263 \\
+QFT                    & 1.64 & 21.9 & 324 & -- & -- & -- \\
+QPE ($n + 1$ qubits)   & 1.73 & 21.5 & 394 & -- & -- & -- \\

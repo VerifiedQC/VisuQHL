@@ -1,0 +1,11 @@
+start 2026-12-10 13:55:19 table2 ['parh_n7', 'cluster_n7'] waited 880 s for a quiet machine load 2.33 2.08 2.50
+copy of the project: <temporary directory>/qhl-measure-9d7rhnke
+warmup parh_n7 rc 0 process 22.73 generate 22.481 vc {'checked': 5} phases {'generate': 22.481} gamma None 13:55:42
+parh_n7 0 rc 0 22.68 [(22.508, 0.015, 20.388, {'checked': 5})]
+parh_n7 1 rc 0 22.87 [(22.69, 0.015, 20.502, {'checked': 5})]
+parh_n7 2 rc 0 23.06 [(22.839, 0.015, 20.669, {'checked': 5})]
+warmup cluster_n7 rc 0 process 37.69 generate 37.463 vc {'checked': 11} phases {'generate': 37.463} gamma None 13:57:29
+cluster_n7 0 rc 0 37.21 [(36.951, 0.03, 34.746, {'checked': 11})]
+cluster_n7 1 rc 0 36.76 [(36.564, 0.029, 34.457, {'checked': 11})]
+cluster_n7 2 rc 0 37.07 [(36.808, 0.031, 34.643, {'checked': 11})]
+done 2026-12-10 13:59:20 load 2.72 2.39 2.53

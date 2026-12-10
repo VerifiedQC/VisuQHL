@@ -3,9 +3,9 @@
 usage: python measurements/table2.py --out DIR [--python PY] [--skip-long] [--no-wait] [--keep-copy] [cell ...]
        python measurements/table2.py --summarize DIR [--table1 DIR1]
 
-Cells: parh_n4, parh_n5, parh_n6, cluster_n4, cluster_n5, cluster_n6, qpe_n4, qftq_n4, then the four long cells
-qftq_n5, parh_n8, cluster_n8, qpe_n5 (3 to 7 minutes per run each, about 50 minutes for the four with their warm-ups;
---skip-long leaves them out). With cell names, only those run.
+Cells: parh_n4, parh_n5, parh_n6, cluster_n4, cluster_n5, cluster_n6, qpe_n4, qftq_n4, parh_n7, cluster_n7, then the four
+long cells qftq_n5, parh_n8, cluster_n8, qpe_n5 (3 to 7 minutes per run each, about 50 minutes for the four with their
+warm-ups; --skip-long leaves them out). With cell names, only those run.
 
 Protocol:
 1. Wait until the machine is quiet (common.wait_quiet) and log the load every 10 s into DIR/load.log.
@@ -13,8 +13,8 @@ Protocol:
    generator/examples/<name>_n<k>.py into the copy; each differs from <name>.py only in the line 'N = 3'.
 3. For each cell, one process at a time: a warm-up, unrecorded for the median. For the cells of parh and cluster up to
    n = 6 and for qpe_n4 the warm-up is the whole script under table2_full.py (which also times the simulation and
-   the session types); for qftq and the long cells it is one table2_runner.py run (generate only), because the whole
-   script would spend most of its time in the simulation.
+   the session types); for qftq_n4, the cells with n = 7 and the long cells it is one table2_runner.py run (generate
+   only), because the whole script would spend most of its time in the simulation.
 4. Recorded runs of table2_runner.py (generate only), each in a fresh process: three, or one when the warm-up's
    generate took more than 180 s. A run is killed after 900 s; a cell whose warm-up is killed is given up.
 5. summary.json and tables.txt: medians, counts per cell (constant across the sizes: qftq 37 rule applications,
@@ -36,12 +36,12 @@ import common  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FULL = ['parh_n4', 'parh_n5', 'parh_n6', 'cluster_n4', 'cluster_n5', 'cluster_n6', 'qpe_n4']  # warm-up: whole script
-RUNNER = ['qftq_n4']  # warm-up: generate only
+RUNNER = ['qftq_n4', 'parh_n7', 'cluster_n7']  # warm-up: generate only
 LONG = ['qftq_n5', 'parh_n8', 'cluster_n8', 'qpe_n5']  # warm-up: generate only; one recorded run each
 CELLS = FULL + RUNNER + LONG
 ONE_RUN_ABOVE = 180
 SERIES = {'parh': 'Parallel Hadamard', 'cluster': 'Cluster state', 'qftq': 'QFT', 'qpe': 'QPE ($n + 1$ qubits)'}
-SIZES = [3, 4, 5, 6, 8]
+SIZES = [3, 4, 5, 6, 7, 8]
 TIMES = ('wall', 'z3', 'sympy_numpy')
 
 

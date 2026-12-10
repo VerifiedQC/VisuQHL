@@ -836,5 +836,151 @@
   "matrix_notes": [],
   "annot": 10,
   "all_checked": true
+ },
+ "parh_n7": {
+  "name": "parh_n7",
+  "gave_up": null,
+  "n_runs": 3,
+  "warmup": {
+   "process_rc": 0,
+   "process_wall": 22.731830374803394,
+   "warmup_runner": {
+    "wall": 22.480713750235736,
+    "z3": 0.02287133177742362,
+    "sympy_numpy": 20.368154456838965,
+    "quantum_incl_z3": 20.382223622873425,
+    "numeric_context": false,
+    "qubits": 7,
+    "lines": 5,
+    "loops": 1,
+    "invariants": 1,
+    "bound_functions": 1,
+    "asserts": 0,
+    "rule_applications": 10,
+    "rule_holes": 0,
+    "vc": 5,
+    "vc_status": {
+     "checked": 5
+    },
+    "vc_not_checked": [],
+    "matrix_notes": []
+   },
+   "phases": {
+    "generate": 22.480713750235736
+   },
+   "vc_status": {
+    "checked": 5
+   }
+  },
+  "wall": 22.690408250316978,
+  "z3": 0.01491862814873457,
+  "sympy_numpy": 20.502427748870105,
+  "runs_wall": [
+   22.508038874715567,
+   22.690408250316978,
+   22.838650249876082
+  ],
+  "runs_z3": [
+   0.01491862814873457,
+   0.015263128094375134,
+   0.014553454238921404
+  ],
+  "runs_quantum": [
+   20.387722580228,
+   20.502427748870105,
+   20.66930571338162
+  ],
+  "runs_agree": true,
+  "warmup_generate": 22.480713750235736,
+  "spread": 0.01457053445285176,
+  "qubits": 7,
+  "lines": 5,
+  "loops": 1,
+  "invariants": 1,
+  "bound_functions": 1,
+  "asserts": 0,
+  "rule_applications": 10,
+  "rule_holes": 0,
+  "vc": 5,
+  "vc_status": {
+   "checked": 5
+  },
+  "vc_not_checked": [],
+  "matrix_notes": [],
+  "annot": 2,
+  "all_checked": true
+ },
+ "cluster_n7": {
+  "name": "cluster_n7",
+  "gave_up": null,
+  "n_runs": 3,
+  "warmup": {
+   "process_rc": 0,
+   "process_wall": 37.68542820913717,
+   "warmup_runner": {
+    "wall": 37.46291937539354,
+    "z3": 0.0307724941521883,
+    "sympy_numpy": 35.32038513477892,
+    "quantum_incl_z3": 35.346634418237954,
+    "numeric_context": false,
+    "qubits": 7,
+    "lines": 10,
+    "loops": 2,
+    "invariants": 2,
+    "bound_functions": 2,
+    "asserts": 0,
+    "rule_applications": 19,
+    "rule_holes": 0,
+    "vc": 11,
+    "vc_status": {
+     "checked": 11
+    },
+    "vc_not_checked": [],
+    "matrix_notes": []
+   },
+   "phases": {
+    "generate": 37.46291937539354
+   },
+   "vc_status": {
+    "checked": 11
+   }
+  },
+  "wall": 36.80848925001919,
+  "z3": 0.029834710992872715,
+  "sympy_numpy": 34.64297633245587,
+  "runs_wall": [
+   36.95139583433047,
+   36.56397987483069,
+   36.80848925001919
+  ],
+  "runs_z3": [
+   0.029834710992872715,
+   0.029473164584487677,
+   0.030635250732302666
+  ],
+  "runs_quantum": [
+   34.746221497654915,
+   34.45704849623144,
+   34.64297633245587
+  ],
+  "runs_agree": true,
+  "warmup_generate": 37.46291937539354,
+  "spread": 0.010525179582032815,
+  "qubits": 7,
+  "lines": 10,
+  "loops": 2,
+  "invariants": 2,
+  "bound_functions": 2,
+  "asserts": 0,
+  "rule_applications": 19,
+  "rule_holes": 0,
+  "vc": 11,
+  "vc_status": {
+   "checked": 11
+  },
+  "vc_not_checked": [],
+  "matrix_notes": [],
+  "annot": 4,
+  "all_checked": true
  }
 }
