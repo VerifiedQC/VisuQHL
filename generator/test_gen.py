@@ -238,7 +238,7 @@ def premise_parts(root):
 
 def changing_inner(guard, outer_phi, inner_phi):
     """i := i + j puts j into the postcondition 2 ∸ (i + j) < z of the inner loop, and the inner loop assigns j."""
-    ctx = Context(qubits=['q'], cvars={'i': (0, 3), 'j': (0, 1)}, gates={}, meas={}, preds={'A': 2 * sp.eye(2)},
+    ctx = Context(qubits=['q'], cvars={'i': (0, 3), 'j': (0, 1)}, gates={}, meas={}, preds={'A': sp.eye(2) / 2},
                   params=[])
     prog = parse_program(f'i := 0; while {guard} do j := 0; while j < 1 do j := j + 1 od; i := i + j od')
     outer, inner = loops(prog)
@@ -424,8 +424,10 @@ def test_matrix_projector_proved():
     assert (c.hermitian, c.psd) == ('proved', 'proved'), c
     c0, c1 = sp.symbols('c0 c1')
     psi = sp.Matrix([c0, c1])
-    c = Q.classify_matrix(psi * psi.H)  # c·P with c = |c0|² + |c1|² ≥ 0
-    assert (c.hermitian, c.psd) == ('proved', 'proved'), c
+    c = Q.classify_matrix(psi * psi.H, normalized=((c0, c1),))  # c·P with c = |c0|² + |c1|², 1 for a state
+    assert (c.hermitian, c.psd, c.upper) == ('proved', 'proved', 'proved'), c
+    c = Q.classify_matrix(psi * psi.H)  # without the declaration c0 and c1 are any numbers, and c can exceed 1
+    assert c.upper == 'illegal' and 'not at most I' in c.detail, c
     # the projector rule proves |+><+| ≤ I exactly, with no note
     gen, prog, root, printed = generate_with({'Plus': plus * plus.H, 'I': sp.eye(2)}, 'Plus', 'I')
     assert statuses(root) == ['checked'], statuses(root)
@@ -434,10 +436,11 @@ def test_matrix_projector_proved():
 
 def test_matrix_unknown_is_noted():
     c0 = sp.Symbol('c0')
-    D = sp.diag(c0 * sp.conjugate(c0), 1)  # positive, but neither a projector multiple nor a constant
+    n = c0 * sp.conjugate(c0)
+    D = sp.diag(n / (1 + n), 1)  # between 0 and I, but neither a projector multiple nor a constant
     c = Q.classify_matrix(D)
-    assert (c.hermitian, c.psd) == ('proved', 'numeric'), c
-    gen, prog, root, printed = generate_with({'D': D, 'Two': 2 * sp.eye(2)}, 'D', 'Two')
+    assert (c.hermitian, c.psd, c.upper) == ('proved', 'numeric', 'numeric'), c
+    gen, prog, root, printed = generate_with({'D': D, 'One': sp.eye(2)}, 'D', 'One')
     notes = payload(gen, root, prog, 'skip', 't')['matrixNotes']
     assert len(notes) == 1 and notes[0].startswith('Predicate D:') and 'numeric' in notes[0], notes
     assert printed.count('warning:') == 1 and 'D' in printed, printed
@@ -466,7 +469,7 @@ def test_matrix_classified_once_per_content():
 
     plus = sp.Matrix([1, 1]) / sp.sqrt(2)
     c0 = sp.Symbol('c0')
-    D = sp.diag(c0 * sp.conjugate(c0), 1)  # legal, but only on numeric evidence: a warning and a note in every run
+    D = sp.diag(c0 * sp.conjugate(c0) / (1 + c0 * sp.conjugate(c0)), 1)  # legal, but only on numeric evidence: a warning and a note in every run
     Q.classify_matrix = counting
     try:
         ctx = Context(qubits=['q'], cvars={}, gates={}, meas={}, params=[],
@@ -593,7 +596,7 @@ def test_gate_tested_is_noted():
 
 def test_projector_rule_marks():
     c0 = sp.Symbol('c0')
-    numeric_b = sp.diag(1, c0 * sp.conjugate(c0))  # positive, but only on numeric evidence; B·P0 = P0
+    numeric_b = sp.diag(1, c0 * sp.conjugate(c0) / (1 + c0 * sp.conjugate(c0)))  # an effect, but only on numeric evidence; B·P0 = P0
     gen, prog, root, printed = generate_with({'A': P0, 'B': numeric_b}, 'A', 'B')
     (ent,) = find(root, lambda n: n.get('entail'))
     assert ent['status'] == 'tested', (ent['status'], ent['note'])

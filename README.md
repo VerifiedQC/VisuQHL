@@ -45,6 +45,21 @@ data files of all examples are already in the repository, so the viewer also wor
 The marks are ✓ for checked exactly, ≈ for tested on random samples, ✗ for fails with a counterexample and ? for a
 hole.
 
+## What the marks guarantee
+
+A derivation is a proof in QHL+ when every verification condition has the mark ✓ and the bar at the bottom of the
+viewer has no Notes line. The generator stops with an error when a named predicate is not a Hermitian matrix between
+0 and I, when a gate is not unitary or when a measurement is not complete. Where it can only test one of these
+properties on samples, the Notes line lists the matrix.
+
+Two points are left to the author of a program.
+
+- A gate or predicate with arguments, such as `U(k)`, is checked at the values of `k` that the derivation uses. QHL+
+  asks for a legal matrix at every value in the declared range of `k`. `measurements/premises.py` checks this for
+  the examples.
+- With numeric (NumPy) matrices the Γ column chooses its rules on random samples of the gate matrices. The Notes line
+  says so, and the soundness proof of the session analysis covers exact matrices.
+
 ## Examples
 
 | Script | Program | Qubits | Rule applications | Verification conditions |
@@ -109,7 +124,8 @@ A qubit is a name or an array element `q[e]`. A gate can take classical paramete
 
 `Context` takes the qubits, the domain of each classical variable (`'bit'`, `'nat'`, `'int'` or a range) and the
 SymPy matrices of the gates, measurements and predicates. `params` lists the symbols these matrices contain, and
-`normalized=[(c0, c1)]` declares that `c0` and `c1` are the amplitudes of one state. Each loop gets a loop
+`normalized=[(c0, c1)]` declares that `c0` and `c1` are the amplitudes of one state. A predicate such as
+`|ψ⟩⟨ψ|` is at most I for a state, so the amplitudes of `ψ` need this declaration. Each loop gets a loop
 invariant and a bound function. The following script is a complete example.
 
 ```python

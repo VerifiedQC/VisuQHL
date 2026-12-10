@@ -6107,15 +6107,15 @@
   "checked": 41
  },
  "matrixNotes": [
-  "Predicate BA: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for BA(0, 0), BA(0, 1), BA(0, 2).",
-  "Predicate BJ: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for BJ(0), BJ(1).",
-  "Predicate Mid: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for Mid(0, 0, 0), Mid(0, 0, 1), Mid(0, 0, 2), Mid(0, 1, 0) and 32 more.",
-  "Predicate Post: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples.",
-  "Predicate Pre: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples.",
-  "Predicate Prep: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for Prep(0, 0), Prep(0, 1), Prep(0, 2), Prep(0, 3) and 8 more.",
-  "Predicate Q: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for Q(0), Q(1), Q(2).",
-  "Predicate Sel: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for Sel(0, 0), Sel(0, 1), Sel(0, 2), Sel(0, 3) and 10 more.",
-  "Predicate Unprep: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for Unprep(0, 0), Unprep(0, 1), Unprep(0, 2), Unprep(0, 3) and 8 more.",
+  "Predicate BA: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for BA(0, 0), BA(0, 1), BA(0, 2).",
+  "Predicate BJ: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for BJ(0), BJ(1).",
+  "Predicate Mid: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for Mid(0, 0, 0), Mid(0, 0, 1), Mid(0, 0, 2), Mid(0, 1, 0) and 32 more.",
+  "Predicate Post: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples.",
+  "Predicate Pre: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples.",
+  "Predicate Prep: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for Prep(0, 0), Prep(0, 1), Prep(0, 2), Prep(0, 3) and 8 more.",
+  "Predicate Q: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for Q(0), Q(1), Q(2).",
+  "Predicate Sel: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for Sel(0, 0), Sel(0, 1), Sel(0, 2), Sel(0, 3) and 10 more.",
+  "Predicate Unprep: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for Unprep(0, 0), Unprep(0, 1), Unprep(0, 2), Unprep(0, 3) and 8 more.",
   "Gate CNOT: unitary only tested in floating point (numeric evidence).",
   "Gate CP: unitary only tested on random samples (numeric evidence), 3 samples, for CP(0, 0), CP(0, 1), CP(1, 0), CP(1, 1) and 8 more.",
   "Gate G: unitary only tested on random samples (numeric evidence), 3 samples, for G(0), G(1), G(2), G(3) and 1 more.",
@@ -6123,7 +6123,8 @@
   "Gate PH: unitary only tested on random samples (numeric evidence), 3 samples, for PH(0), PH(1).",
   "Gate SGN: unitary only tested on random samples (numeric evidence), 3 samples, for SGN(0), SGN(1), SGN(2), SGN(3) and 2 more.",
   "Gate X: unitary only tested in floating point (numeric evidence).",
-  "Gate Z: unitary only tested in floating point (numeric evidence)."
+  "Gate Z: unitary only tested in floating point (numeric evidence).",
+  "Γ column: the rule for each gate is chosen on random samples of its matrix, so the sessions and types are tested, not proved."
  ],
  "statesNote": "not simulated: 8 qubits",
  "types": {

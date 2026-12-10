@@ -1,5 +1,5 @@
 {
- "commit": "46b3ca5ea7a00d6ca59f315b042892bc8e1cb0d3",
+ "commit": "57381f6f94da33c85bfd1f9edf73e24bf95763ff",
  "uncommitted_changes": "",
  "interpreter": "generator/.venv/bin/python",
  "versions": {
@@ -9,7 +9,7 @@
   "z3": "5.1.0"
  },
  "machine": "Apple M4 Pro",
- "started": "2026-12-10 01:24:22",
+ "started": "2026-12-10 02:57:47",
  "what": "table2 ['parh_n4', 'parh_n5', 'parh_n6', 'cluster_n4', 'cluster_n5', 'cluster_n6', 'qpe_n4', 'qftq_n4', 'qftq_n5', 'parh_n8', 'cluster_n8', 'qpe_n5']",
- "waited_for_quiet_s": 40
+ "waited_for_quiet_s": 80
 }

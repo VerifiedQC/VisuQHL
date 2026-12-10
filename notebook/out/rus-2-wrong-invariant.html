@@ -1612,15 +1612,17 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
      Only what no pane shows for the selected node: how a verification condition was checked (or its counterexample,
      or why it is a hole) and the substitution. The triple is in the tree and the steps, the states and sessions are
      in the Γ column. With nothing to show, the bar is hidden. */
-  /* G.matrixNotes: one line per named predicate, gate or measurement whose legality the generator did not prove
-     exactly (qhlgen matrix_notes). Shown with the whole program selected, as one line that opens the list. */
+  /* G.matrixNotes: what the marks of the derivation assume and the generator did not prove exactly, one line each:
+     a named predicate, gate or measurement whose legality rests on numeric evidence (qhlgen matrix_notes), and a Γ
+     column whose rules were chosen on random samples (qhlgen payload). Shown at every selection, as one line that
+     opens the list. README, "What the marks guarantee", says what a derivation without this line still assumes. */
   const MATRIX_NOTES = G.matrixNotes || [];
   let notesOpen = false;
   function notesHTML() {
-    if (!MATRIX_NOTES.length || selected !== ROOT) return '';
+    if (!MATRIX_NOTES.length) return '';
     const k = MATRIX_NOTES.length;
     return `<div><span class="sl">Notes</span><button type="button" class="link" data-mnotes aria-expanded="${notesOpen}" ` +
-      `title="${notesOpen ? 'Hide' : 'List'} the matrices whose legality rests on numeric evidence">matrices: ${k} note${k > 1 ? 's' : ''} ${notesOpen ? '▾' : '▸'}</button>` +
+      `title="${notesOpen ? 'Hide' : 'List'} what is tested on samples and not proved">tested, not proved: ${k} note${k > 1 ? 's' : ''} ${notesOpen ? '▾' : '▸'}</button>` +
       (notesOpen ? `<ul class="note" style="margin:0 0 0 46px;padding-left:14px">${MATRIX_NOTES.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '') + '</div>';
   }
   function renderStatus() {

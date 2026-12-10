@@ -1268,8 +1268,8 @@ class Context:
 
     def note_np(self, name, args, a, constant=False):
         """Numeric context: check one evaluation `a` (a numpy array, on one of the samples the checks draw) of a named
-        predicate for Hermiticity and positivity, up to `samples` evaluations per argument tuple. This is numeric
-        evidence only; a sample that refutes either property stops generation. Every evaluation, also beyond those
+        predicate for Hermiticity, positivity and A ≤ I, up to `samples` evaluations per argument tuple. This is numeric
+        evidence only; a sample that refutes either property, or A ≤ I, stops generation. Every evaluation, also beyond those
         samples, must have the size 2^n × 2^n of the program's n qubits and finite entries (check_size, check_finite)."""
         key = ('predicate', name, tuple(args))
         self.check_size('predicate', name, args, [a])
@@ -1283,15 +1283,21 @@ class Context:
             prop, why, _ = found
             why += where
             self._record_legality(key, Legality('illegal', 'unknown', why) if prop == 'hermitian' else Legality('numeric', 'illegal', why))
+        above = None if found is not None else _np_above_identity(a)
+        if above:
+            self._record_legality(key, Legality('numeric', 'numeric', above + where, upper='illegal'))
         if leg is None:
-            leg = Legality('numeric', 'numeric', how='in floating point' if constant else 'on random samples')
+            leg = Legality('numeric', 'numeric', how='in floating point' if constant else 'on random samples', upper='numeric')
             self._record_legality(key, leg)
         if found is not None and found[0] == 'undecided':  # not evidence: the property stays unknown, with the reason
             _, why, prop = found
-            leg.psd = 'unknown'
+            leg.psd = leg.upper = 'unknown'
             if prop == 'hermitian':
                 leg.hermitian = 'unknown'
             leg.detail = why + where
+            self._record_legality(key, leg)
+        elif above is None and leg.upper != 'unknown':  # the eigenvalues could not be computed: no evidence for A ≤ I
+            leg.upper, leg.detail = 'unknown', 'the eigenvalues could not be computed in floating point' + where
             self._record_legality(key, leg)
         leg.samples = self.samples if constant else leg.samples + 1
 
@@ -1726,29 +1732,32 @@ def _inexact(m):
 
 @dataclass
 class Legality:
-    """What is known about a predicate matrix A. Each of `hermitian` (A = A†) and `psd` (A ≥ 0) is
-    'proved' (exactly, by SymPy), 'numeric' (held in floating point, on the constant matrix or on random values of its
-    symbols, so evidence only), 'unknown' (could not be tested) or 'illegal' (refuted; `detail` says where)."""
+    """What is known about a predicate matrix A, which QHL+ asks to be an effect, 0 ≤ A ≤ I. Each of `hermitian`
+    (A = A†), `psd` (A ≥ 0) and `upper` (A ≤ I) is 'proved' (exactly, by SymPy), 'numeric' (held in floating point, on
+    the constant matrix or on random values of its symbols, so evidence only), 'unknown' (could not be tested) or
+    'illegal' (refuted; `detail` says where)."""
     hermitian: str
     psd: str
     detail: str = ''
     how: str = 'on random samples'  # for 'numeric': 'in floating point' (a constant matrix) or 'on random samples'
     samples: int = 0
     inexact: bool = False  # floating-point entries (_inexact): never proved, and every VC that evaluates it is tested
+    upper: str = 'unknown'
 
     @property
     def status(self):
         """'proved' legal, 'illegal', or 'unknown'."""
-        if 'illegal' in (self.hermitian, self.psd):
+        if 'illegal' in (self.hermitian, self.psd, self.upper):
             return 'illegal'
-        return 'proved' if (self.hermitian, self.psd) == ('proved', 'proved') else 'unknown'
+        return 'proved' if (self.hermitian, self.psd, self.upper) == ('proved', 'proved', 'proved') else 'unknown'
 
     def verdict(self):
         why = self.detail if self.status == 'unknown' else ''  # the detail of an unknown legality is why it is unknown
-        if self.hermitian == self.psd:
-            return f'Hermitian and positive semidefinite {_evidence(self.psd, self.how, why, self.inexact)}'
+        if self.hermitian == self.psd == self.upper:
+            return f'Hermitian, positive semidefinite and at most I {_evidence(self.psd, self.how, why, self.inexact)}'
         return (f'Hermitian {_evidence(self.hermitian, self.how, why, self.inexact)}; '
-                f'positive semidefinite {_evidence(self.psd, self.how, why, self.inexact)}')
+                f'positive semidefinite {_evidence(self.psd, self.how, why, self.inexact)}; '
+                f'at most I {_evidence(self.upper, self.how, why, self.inexact)}')
 
 
 @dataclass
@@ -1858,6 +1867,23 @@ def _pins(phi):
         if isinstance(p, Bin) and p.op == '=' and isinstance(p.l, Var) and isinstance(p.r, Num):
             out.setdefault(p.l.name, p.r.value)
     return out
+
+
+def _np_above_identity(a, tol=LEGAL_TOL):
+    """'' if the Hermitian numpy matrix a (already passed by _np_legality) is at most I up to the relative tolerance;
+    otherwise what is wrong, 'not at most I: it has the eigenvalue …'. None when the eigenvalues cannot be computed
+    with finite numbers, which decides nothing."""
+    import numpy as np
+    with np.errstate(all='ignore'):
+        h = (a + a.conj().T) / 2
+        try:
+            ev = np.linalg.eigvalsh(h) if np.isfinite(h).all() else None
+        except np.linalg.LinAlgError:
+            ev = None
+    if ev is None or not np.isfinite(ev).all():
+        return None
+    high = float(ev.max())
+    return f'not at most I: it has the eigenvalue {high:.4g}' if high > 1 + tol * max(1.0, float(np.abs(a).max())) else ''
 
 
 def _np_legality(a, tol=LEGAL_TOL):
@@ -2036,7 +2062,7 @@ def _projector_multiple(m, pts):
     """A = c·P with P an orthogonal projector and c ≥ 0, for every value of the symbols, given A = A†: then
     tr(A)·A² = tr(A²)·A, and tr(A) ≥ 0. Where tr(A) > 0, A² = c·A with c = tr(A²)/tr(A) ≥ 0, so A = c·P; where
     tr(A) = 0, tr(A²)·A = 0 and tr(A²) = ‖A‖², so A = 0. The identity is first tested on the floating-point points,
-    so the symbolic work is only done when it can succeed."""
+    so the symbolic work is only done when it can succeed. Returns False, or the pair (tr(A), tr(A²))."""
     import numpy as np
     for _, a in pts:
         with np.errstate(all='ignore'):
@@ -2049,17 +2075,35 @@ def _projector_multiple(m, pts):
         if gap > 1e-8 * scale:
             return False
     t1, m2 = m.trace(), m * m
-    return _zero_matrix(t1 * m2 - m2.trace() * m) and _nonneg(t1)
+    t2 = m2.trace()
+    return (t1, t2) if _zero_matrix(t1 * m2 - t2 * m) and _nonneg(t1) else False
+
+
+def _factor_at_most_one(t1, t2, normalized=()):
+    """For A = c·P with the traces t1 = tr(A) and t2 = tr(A²) of _projector_multiple, so c = t2/t1 where A ≠ 0: is
+    c ≤ 1, that is A ≤ I? Proved when t1 − t2 ≥ 0 for every value of the symbols, or when t2 = s·t1 for the squared norm
+    s = Σ|x|² of a group of `normalized`: then c = s, which is 1 for the amplitudes of a state. Returns '' when neither
+    is shown, otherwise how it is proved."""
+    if _nonneg(t1 - t2):
+        return 'c ≤ 1 (SymPy)'
+    for g in normalized:
+        s = sum(x * sp.conjugate(x) for x in g)
+        if _simplify(sp.expand(t2 - s * t1)) == 0:
+            return f'c = {" + ".join(f"|{x}|²" for x in g)}, which is 1 for the amplitudes of a state (SymPy)'
+    return ''
 
 
 def classify_matrix(m, samples=12, seed=0, normalized=()):
-    """Is the predicate matrix m legal, that is, Hermitian and positive semidefinite? Returns a Legality.
+    """Is the predicate matrix m legal, that is, Hermitian with 0 ≤ m ≤ I? Returns a Legality.
 
     Hermitian: refuted when an entry differs from the conjugate of its mirror image on a floating-point point (beyond
     a relative tolerance); proved when SymPy simplifies m − m† to 0; otherwise numeric evidence. Positive
     semidefinite: refuted when a floating-point point has an eigenvalue below −tolerance; proved, for a Hermitian m,
     when m is c times an orthogonal projector with c ≥ 0 (_projector_multiple: for a constant m, or one with symbols up
     to EXACT_PSD_DIM), or for a constant m when SymPy's pivoted Cholesky test decides it; otherwise numeric evidence.
+    At most I: refuted when a floating-point point has an eigenvalue above 1 + tolerance; proved for m = c·P when c ≤ 1
+    for every value of the symbols, or when c is the squared norm of a group of `normalized`, the amplitudes of a state
+    (_factor_at_most_one); proved for another constant m when SymPy's test decides I − m ≥ 0; otherwise numeric evidence.
     The floating-point points are the constant matrix itself, or `samples` random values of its symbols.
     A numpy array (numeric context) is tested in floating point only. A matrix with a non-finite entry (nan, inf; in
     SymPy nan, oo, -oo or zoo) is illegal: every comparison with it would pass or decide nothing.
@@ -2078,7 +2122,11 @@ def classify_matrix(m, samples=12, seed=0, normalized=()):
                             inexact=loose)
         if found is not None:
             return Legality('illegal', 'unknown', found[1]) if found[0] == 'hermitian' else Legality('numeric', 'illegal', found[1])
-        return Legality('numeric', 'numeric', how='in floating point', inexact=loose)
+        above = _np_above_identity(a)
+        if above:
+            return Legality('numeric', 'numeric', above, upper='illegal')
+        return Legality('numeric', 'numeric', '' if above == '' else 'the eigenvalues could not be computed in floating point',
+                        how='in floating point', inexact=loose, upper='numeric' if above == '' else 'unknown')
     if m.rows != m.cols:
         return Legality('illegal', 'unknown', f'not square: {m.rows}×{m.cols}')
     bad = _sp_nonfinite(m)
@@ -2108,16 +2156,31 @@ def classify_matrix(m, samples=12, seed=0, normalized=()):
     pts = decided
     loose = _inexact(m)  # floating-point entries: SymPy's arithmetic on them rounds, so it proves nothing here
     herm = 'proved' if not loose and _zero_matrix(m - m.H) else 'numeric' if pts else 'unknown'
+    for vals, a in pts:  # A ≤ I on the points that passed the two tests above
+        above = _np_above_identity(a)
+        if above:
+            free = [str(x) for x in syms if not x.is_real and not any(x in g for g in normalized)]
+            state = (f' (if {", ".join(free)} {"are" if len(free) > 1 else "is"} among the amplitudes of a state, declare '
+                     f'the amplitudes with normalized= in the Context)') if free else ''
+            return Legality(herm, 'numeric', f'{above}{_point(syms, vals)}{state}', upper='illegal')
+    upper = 'numeric' if pts else 'unknown'
     if herm == 'proved':
-        if (not syms or m.rows <= EXACT_PSD_DIM) and _projector_multiple(m, pts):
-            return Legality('proved', 'proved', 'c·P with P an orthogonal projector and c ≥ 0 (SymPy)')
+        traces = (not syms or m.rows <= EXACT_PSD_DIM) and _projector_multiple(m, pts)
+        if traces:
+            if _factor_at_most_one(*traces, normalized):
+                return Legality('proved', 'proved', 'c·P with P an orthogonal projector and 0 ≤ c ≤ 1 (SymPy)', upper='proved')
+            return Legality('proved', 'proved', how=how, samples=len(pts) if syms else 0, upper=upper)
         if not syms:
             r = m.is_positive_semidefinite  # m = m† here; SymPy would otherwise test (m + m†)/2 instead
-            if r is True:
-                return Legality('proved', 'proved', 'SymPy (pivoted Cholesky)')
             if r is False:
                 return Legality('proved', 'illegal', 'not positive semidefinite (SymPy)')
-    return Legality(herm, 'numeric' if pts else 'unknown', how=how, samples=len(pts) if syms else 0, inexact=loose)
+            if r is True:
+                top = _exact_psd(sp.eye(m.rows) - m)
+                if top is False:
+                    return Legality('proved', 'proved', 'not at most I (SymPy)', upper='illegal')
+                return Legality('proved', 'proved', 'SymPy (pivoted Cholesky)' if top else '', how=how,
+                                upper='proved' if top else upper)
+    return Legality(herm, 'numeric' if pts else 'unknown', how=how, samples=len(pts) if syms else 0, inexact=loose, upper=upper)
 
 
 def _unreal_hint(syms):
@@ -3314,8 +3377,15 @@ def index_nodes(node, acc=None):
     return acc
 
 
+# The note of a Γ column in a numeric context: sessions.Typer chooses the rule of a gate on samples of its matrix there.
+SAMPLED_SESSIONS = ('Γ column: the rule for each gate is chosen on random samples of its matrix, so the sessions and types '
+                    'are tested, not proved.')
+
+
 def payload(gen, root, prog, source, title, extra=None):
-    """Everything the viewer needs: the derivation, the program, its source lines and the definitions."""
+    """Everything the viewer needs: the derivation, the program, its source lines and the definitions. matrixNotes
+    lists what the marks assume and the generator did not prove: the matrix notes, and in a numeric context the note
+    that the Γ column (extra['types']) rests on samples."""
     nodes = index_nodes(root)
     data = {
         'title': title,
@@ -3330,6 +3400,8 @@ def payload(gen, root, prog, source, title, extra=None):
         'matrixNotes': gen.ctx.matrix_notes(),  # predicates, gates and measurements whose legality rests on numeric evidence
     }
     data.update(extra or {})
+    if data.get('types') and gen.ctx.sampler is not None:
+        data['matrixNotes'] = data['matrixNotes'] + [SAMPLED_SESSIONS]
     return data
 
 

@@ -1892,14 +1892,15 @@
   "checked": 12
  },
  "matrixNotes": [
-  "Predicate PF: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples.",
-  "Predicate Post: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples.",
-  "Predicate Pre: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples.",
-  "Predicate S: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples, for S(0), S(1), S(2).",
-  "Predicate SX: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples, for SX(0, 0), SX(0, 1), SX(0, 2), SX(0, 3) and 4 more.",
-  "Predicate SZ: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 8 samples, for SZ(0, 0), SZ(0, 1), SZ(0, 2), SZ(1, 0) and 2 more.",
+  "Predicate PF: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 8 samples.",
+  "Predicate Post: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 8 samples.",
+  "Predicate Pre: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 8 samples.",
+  "Predicate S: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 8 samples, for S(0), S(1), S(2).",
+  "Predicate SX: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 8 samples, for SX(0, 0), SX(0, 1), SX(0, 2), SX(0, 3) and 4 more.",
+  "Predicate SZ: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 8 samples, for SZ(0, 0), SZ(0, 1), SZ(0, 2), SZ(1, 0) and 2 more.",
   "Gate RX: unitary only tested on random samples (numeric evidence), 8 samples, for RX(0), RX(1), RX(2).",
-  "Gate RZZ: unitary only tested on random samples (numeric evidence), 8 samples, for RZZ(0), RZZ(1)."
+  "Gate RZZ: unitary only tested on random samples (numeric evidence), 8 samples, for RZZ(0), RZZ(1).",
+  "Γ column: the rule for each gate is chosen on random samples of its matrix, so the sessions and types are tested, not proved."
  ],
  "states": {
   "pre": {

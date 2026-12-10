@@ -1,43 +1,43 @@
-start 2026-12-10 01:24:22 table2 ['parh_n4', 'parh_n5', 'parh_n6', 'cluster_n4', 'cluster_n5', 'cluster_n6', 'qpe_n4', 'qftq_n4', 'qftq_n5', 'parh_n8', 'cluster_n8', 'qpe_n5'] waited 40 s for a quiet machine load 0.90 1.42 1.77
-copy of the project: <temporary directory>/qhl-measure-t6t0l25e
-warmup parh_n4 rc 0 process 0.35 generate 0.096 vc {'checked': 5} phases {'generate': 0.096, 'simulate': 0.001, 'states_payload': 0.006, 'session_types': 0.003, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 01:24:22
-parh_n4 0 rc 0 0.24 [(0.096, 0.009, 0.058, {'checked': 5})]
+start 2026-12-10 02:57:46 table2 ['parh_n4', 'parh_n5', 'parh_n6', 'cluster_n4', 'cluster_n5', 'cluster_n6', 'qpe_n4', 'qftq_n4', 'qftq_n5', 'parh_n8', 'cluster_n8', 'qpe_n5'] waited 80 s for a quiet machine load 1.13 1.59 2.04
+copy of the project: <temporary directory>/qhl-measure-73mg90rn
+warmup parh_n4 rc 0 process 0.35 generate 0.111 vc {'checked': 5} phases {'generate': 0.111, 'simulate': 0.0, 'states_payload': 0.006, 'session_types': 0.003, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 02:57:47
+parh_n4 0 rc 0 0.24 [(0.095, 0.009, 0.058, {'checked': 5})]
 parh_n4 1 rc 0 0.24 [(0.096, 0.009, 0.058, {'checked': 5})]
 parh_n4 2 rc 0 0.24 [(0.095, 0.009, 0.058, {'checked': 5})]
-warmup parh_n5 rc 0 process 0.63 generate 0.413 vc {'checked': 5} phases {'generate': 0.413, 'simulate': 0.001, 'states_payload': 0.01, 'session_types': 0.004, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 01:24:24
-parh_n5 0 rc 0 0.57 [(0.415, 0.01, 0.341, {'checked': 5})]
-parh_n5 1 rc 0 0.57 [(0.413, 0.01, 0.337, {'checked': 5})]
-parh_n5 2 rc 0 0.57 [(0.414, 0.01, 0.339, {'checked': 5})]
-warmup parh_n6 rc 0 process 3.05 generate 2.785 vc {'checked': 5} phases {'generate': 2.785, 'simulate': 0.004, 'states_payload': 0.017, 'session_types': 0.006, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 01:24:29
-parh_n6 0 rc 0 2.98 [(2.809, 0.012, 2.488, {'checked': 5})]
-parh_n6 1 rc 0 2.99 [(2.825, 0.012, 2.503, {'checked': 5})]
-parh_n6 2 rc 0 2.99 [(2.823, 0.012, 2.501, {'checked': 5})]
-warmup cluster_n4 rc 0 process 0.35 generate 0.154 vc {'checked': 11} phases {'generate': 0.154, 'simulate': 0.001, 'states_payload': 0.027, 'session_types': 0.004, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 01:24:38
-cluster_n4 0 rc 0 0.29 [(0.157, 0.018, 0.101, {'checked': 11})]
-cluster_n4 1 rc 0 0.29 [(0.155, 0.018, 0.099, {'checked': 11})]
-cluster_n4 2 rc 0 0.3 [(0.156, 0.018, 0.1, {'checked': 11})]
-warmup cluster_n5 rc 0 process 1.22 generate 0.691 vc {'checked': 11} phases {'generate': 0.691, 'simulate': 0.003, 'states_payload': 0.334, 'session_types': 0.005, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 01:24:40
-cluster_n5 0 rc 0 0.85 [(0.693, 0.021, 0.605, {'checked': 11})]
-cluster_n5 1 rc 0 0.85 [(0.688, 0.021, 0.601, {'checked': 11})]
-cluster_n5 2 rc 0 0.84 [(0.688, 0.022, 0.6, {'checked': 11})]
-warmup cluster_n6 rc 0 process 4.52 generate 4.166 vc {'checked': 11} phases {'generate': 4.166, 'simulate': 0.008, 'states_payload': 0.108, 'session_types': 0.008, 'export_js': 0.002} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 01:24:47
-cluster_n6 0 rc 0 4.3 [(4.154, 0.025, 3.881, {'checked': 11})]
-cluster_n6 1 rc 0 4.36 [(4.173, 0.024, 3.901, {'checked': 11})]
-cluster_n6 2 rc 0 4.36 [(4.171, 0.025, 3.9, {'checked': 11})]
-warmup qpe_n4 rc 0 process 21.57 generate 21.285 vc {'checked': 33} phases {'generate': 21.285, 'simulate': 0.006, 'states_payload': 0.034, 'session_types': 0.019, 'export_js': 0.003} gamma {'rows': 27, 'checked_rows': 24, 'agree': 24, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 01:25:22
-qpe_n4 0 rc 0 21.62 [(21.446, 0.759, 20.543, {'checked': 33})]
-qpe_n4 1 rc 0 21.83 [(21.65, 0.764, 20.743, {'checked': 33})]
-qpe_n4 2 rc 0 21.64 [(21.488, 0.752, 20.592, {'checked': 33})]
-warmup qftq_n4 rc 0 process 22.21 generate 22.033 vc {'checked': 23} phases {'generate': 22.033} gamma None 01:26:49
-qftq_n4 0 rc 0 22.26 [(22.076, 0.571, 21.431, {'checked': 23})]
-qftq_n4 1 rc 0 22.09 [(21.943, 0.569, 21.303, {'checked': 23})]
-qftq_n4 2 rc 0 22.23 [(22.078, 0.574, 21.431, {'checked': 23})]
-warmup qftq_n5 rc 0 process 321.65 generate 321.494 vc {'checked': 23} phases {'generate': 321.494} gamma None 01:33:17
-qftq_n5 0 rc 0 320.68 [(320.425, 1.517, 318.765, {'checked': 23})]
-warmup parh_n8 rc 0 process 189.51 generate 189.159 vc {'checked': 5} phases {'generate': 189.159} gamma None 01:41:47
-parh_n8 0 rc 0 190.68 [(190.317, 0.016, 174.345, {'checked': 5})]
-warmup cluster_n8 rc 0 process 262.43 generate 262.164 vc {'checked': 11} phases {'generate': 262.164} gamma None 01:49:20
-cluster_n8 0 rc 0 262.68 [(262.399, 0.033, 251.95, {'checked': 11})]
-warmup qpe_n5 rc 0 process 393.4 generate 393.139 vc {'checked': 33} phases {'generate': 393.139} gamma None 02:00:17
-qpe_n5 0 rc 0 392.69 [(392.421, 1.982, 390.107, {'checked': 33})]
-done 2026-12-10 02:06:49 load 1.16 1.97 2.20
+warmup parh_n5 rc 0 process 0.63 generate 0.409 vc {'checked': 5} phases {'generate': 0.409, 'simulate': 0.001, 'states_payload': 0.01, 'session_types': 0.004, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 02:57:48
+parh_n5 0 rc 0 0.57 [(0.411, 0.01, 0.336, {'checked': 5})]
+parh_n5 1 rc 0 0.57 [(0.415, 0.01, 0.34, {'checked': 5})]
+parh_n5 2 rc 0 0.57 [(0.41, 0.01, 0.335, {'checked': 5})]
+warmup parh_n6 rc 0 process 3.04 generate 2.789 vc {'checked': 5} phases {'generate': 2.789, 'simulate': 0.004, 'states_payload': 0.017, 'session_types': 0.006, 'export_js': 0.001} gamma {'rows': 7, 'checked_rows': 7, 'agree': 7, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 02:57:53
+parh_n6 0 rc 0 2.98 [(2.789, 0.012, 2.469, {'checked': 5})]
+parh_n6 1 rc 0 2.98 [(2.803, 0.012, 2.481, {'checked': 5})]
+parh_n6 2 rc 0 2.99 [(2.811, 0.012, 2.483, {'checked': 5})]
+warmup cluster_n4 rc 0 process 0.41 generate 0.155 vc {'checked': 11} phases {'generate': 0.155, 'simulate': 0.001, 'states_payload': 0.026, 'session_types': 0.004, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 02:58:03
+cluster_n4 0 rc 0 0.3 [(0.154, 0.018, 0.099, {'checked': 11})]
+cluster_n4 1 rc 0 0.3 [(0.154, 0.017, 0.099, {'checked': 11})]
+cluster_n4 2 rc 0 0.3 [(0.154, 0.017, 0.098, {'checked': 11})]
+warmup cluster_n5 rc 0 process 1.23 generate 0.681 vc {'checked': 11} phases {'generate': 0.681, 'simulate': 0.003, 'states_payload': 0.332, 'session_types': 0.005, 'export_js': 0.001} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 02:58:05
+cluster_n5 0 rc 0 0.85 [(0.683, 0.021, 0.597, {'checked': 11})]
+cluster_n5 1 rc 0 0.84 [(0.681, 0.021, 0.595, {'checked': 11})]
+cluster_n5 2 rc 0 0.84 [(0.682, 0.021, 0.594, {'checked': 11})]
+warmup cluster_n6 rc 0 process 4.48 generate 4.151 vc {'checked': 11} phases {'generate': 4.151, 'simulate': 0.008, 'states_payload': 0.106, 'session_types': 0.007, 'export_js': 0.002} gamma {'rows': 12, 'checked_rows': 12, 'agree': 12, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 02:58:12
+cluster_n6 0 rc 0 4.31 [(4.143, 0.024, 3.87, {'checked': 11})]
+cluster_n6 1 rc 0 4.3 [(4.146, 0.025, 3.876, {'checked': 11})]
+cluster_n6 2 rc 0 4.36 [(4.167, 0.025, 3.893, {'checked': 11})]
+warmup qpe_n4 rc 0 process 21.61 generate 21.32 vc {'checked': 33} phases {'generate': 21.32, 'simulate': 0.006, 'states_payload': 0.033, 'session_types': 0.019, 'export_js': 0.003} gamma {'rows': 27, 'checked_rows': 24, 'agree': 24, 'conservative': 0, 'input_checked': 'the input state of the simulation', 'conservative_rows': {}} 02:58:46
+qpe_n4 0 rc 0 21.52 [(21.362, 0.752, 20.469, {'checked': 33})]
+qpe_n4 1 rc 0 21.73 [(21.491, 0.756, 20.577, {'checked': 33})]
+qpe_n4 2 rc 0 21.72 [(21.467, 0.752, 20.56, {'checked': 33})]
+warmup qftq_n4 rc 0 process 22.04 generate 21.873 vc {'checked': 23} phases {'generate': 21.873} gamma None 03:00:13
+qftq_n4 0 rc 0 22.13 [(21.854, 0.568, 21.201, {'checked': 23})]
+qftq_n4 1 rc 0 22.31 [(22.064, 0.568, 21.412, {'checked': 23})]
+qftq_n4 2 rc 0 22.08 [(21.94, 0.574, 21.294, {'checked': 23})]
+warmup qftq_n5 rc 0 process 326.15 generate 325.98 vc {'checked': 23} phases {'generate': 325.98} gamma None 03:06:46
+qftq_n5 0 rc 0 324.66 [(324.404, 1.558, 322.694, {'checked': 23})]
+warmup parh_n8 rc 0 process 192.26 generate 191.921 vc {'checked': 5} phases {'generate': 191.921} gamma None 03:15:23
+parh_n8 0 rc 0 192.23 [(191.908, 0.017, 176.004, {'checked': 5})]
+warmup cluster_n8 rc 0 process 265.74 generate 265.478 vc {'checked': 11} phases {'generate': 265.478} gamma None 03:23:01
+cluster_n8 0 rc 0 263.59 [(263.354, 0.035, 252.77, {'checked': 11})]
+warmup qpe_n5 rc 0 process 395.32 generate 395.077 vc {'checked': 33} phases {'generate': 395.077} gamma None 03:34:00
+qpe_n5 0 rc 0 394.44 [(394.169, 1.985, 391.85, {'checked': 33})]
+done 2026-12-10 03:40:34 load 1.77 2.06 1.78

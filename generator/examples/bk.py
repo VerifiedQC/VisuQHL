@@ -85,7 +85,8 @@ for f in itertools.product([0, 1], repeat=NQ):
     BETA[int(''.join(map(str, bk_vec(f))), 2), int(''.join(map(str, f)), 2)] = 1
 
 CNOT = sp.Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]])  # control first
-ctx = Context(qubits=QUBITS, cvars={'l': (0, X), 'k': (0, NQ)}, gates={'CNOT': CNOT}, meas={}, preds={}, params=list(amp))
+ctx = Context(qubits=QUBITS, cvars={'l': (0, X), 'k': (0, NQ)}, gates={'CNOT': CNOT}, meas={}, preds={}, params=list(amp),
+              normalized=[amp])  # ψ is a state: every sample has Σ|c_i|² = 1, so each predicate |v⟩⟨v| is at most I
 
 
 # ---- the state families: N_l = atOp l, L_{l,k} = midOp l k, products of the block operators rungOp

@@ -1958,10 +1958,10 @@
   "checked": 33
  },
  "matrixNotes": [
-  "Predicate Ac: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence), 12 samples, for Ac(0, 0), Ac(0, 1), Ac(0, 2), Ac(0, 3) and 6 more.",
-  "Predicate J: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence), 12 samples, for J(0), J(1), J(2).",
-  "Predicate Post: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence), 12 samples.",
-  "Predicate Pre: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence), 12 samples."
+  "Predicate Ac: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence); at most I only tested on random samples (numeric evidence), 12 samples, for Ac(0, 0), Ac(0, 1), Ac(0, 2), Ac(0, 3) and 6 more.",
+  "Predicate J: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence); at most I only tested on random samples (numeric evidence), 12 samples, for J(0), J(1), J(2).",
+  "Predicate Post: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence); at most I only tested on random samples (numeric evidence), 12 samples.",
+  "Predicate Pre: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence); at most I only tested on random samples (numeric evidence), 12 samples."
  ],
  "states": {
   "pre": {

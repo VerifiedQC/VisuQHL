@@ -2151,17 +2151,18 @@
   "checked": 10
  },
  "matrixNotes": [
-  "Predicate Mid: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for Mid(0, 0), Mid(0, 1), Mid(0, 2), Mid(1, 0) and 14 more.",
-  "Predicate Post: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples.",
-  "Predicate Pre: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples.",
-  "Predicate Prep: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for Prep(0), Prep(1), Prep(2), Prep(3) and 2 more.",
-  "Predicate Sel: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for Sel(0), Sel(1), Sel(2), Sel(3) and 3 more.",
-  "Predicate Unprep: Hermitian and positive semidefinite only tested on random samples (numeric evidence), 3 samples, for Unprep(0), Unprep(1), Unprep(2), Unprep(3) and 2 more.",
+  "Predicate Mid: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for Mid(0, 0), Mid(0, 1), Mid(0, 2), Mid(1, 0) and 14 more.",
+  "Predicate Post: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples.",
+  "Predicate Pre: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples.",
+  "Predicate Prep: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for Prep(0), Prep(1), Prep(2), Prep(3) and 2 more.",
+  "Predicate Sel: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for Sel(0), Sel(1), Sel(2), Sel(3) and 3 more.",
+  "Predicate Unprep: Hermitian, positive semidefinite and at most I only tested on random samples (numeric evidence), 3 samples, for Unprep(0), Unprep(1), Unprep(2), Unprep(3) and 2 more.",
   "Gate CP: unitary only tested on random samples (numeric evidence), 3 samples, for CP(0, 0), CP(0, 1), CP(1, 0), CP(1, 1) and 8 more.",
   "Gate G: unitary only tested on random samples (numeric evidence), 3 samples, for G(0), G(1), G(2), G(3) and 1 more.",
   "Gate GI: unitary only tested on random samples (numeric evidence), 3 samples, for GI(0), GI(1), GI(2), GI(3) and 1 more.",
   "Gate SGN: unitary only tested on random samples (numeric evidence), 3 samples, for SGN(0), SGN(1), SGN(2), SGN(3) and 2 more.",
-  "Gate X: unitary only tested in floating point (numeric evidence)."
+  "Gate X: unitary only tested in floating point (numeric evidence).",
+  "Γ column: the rule for each gate is chosen on random samples of its matrix, so the sessions and types are tested, not proved."
  ],
  "statesNote": "not simulated: 8 qubits",
  "types": {

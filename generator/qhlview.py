@@ -120,8 +120,8 @@ def _plain(s):
 def failures(p):
     """What is missing or fails, one line each, with the generator's note (counterexample, reason). With nothing
     missing or failing: 'everything is checked' only when every verification condition is checked (proved exactly) and
-    the payload has no matrix notes; otherwise how many conditions are only tested and how many matrix notes there are
-    (legality only tested numerically, or not checked)."""
+    the payload has no notes; otherwise how many conditions are only tested and how many notes there are (the legality
+    of a matrix or the Γ column only tested on samples, or not checked)."""
     out = []
     for n in _nodes(p['tree']):
         if n['status'] in ('fails', 'hole'):
@@ -139,6 +139,6 @@ def failures(p):
     if tested:
         lines[0] += (f'; {tested} verification condition{"s are" if tested != 1 else " is"} tested, not proved')
     if notes:
-        lines.append(f'{notes} matrix note{"s" if notes != 1 else ""} (legality only tested numerically, or not checked): '
+        lines.append(f'{notes} note{"s" if notes != 1 else ""} (tested on samples or not checked, so not proved): '
                      f'see matrixNotes')
     return '\n'.join(lines)

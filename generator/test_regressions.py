@@ -486,7 +486,7 @@ class FailuresTextTests(unittest.TestCase):
         self.assertEqual(qhlview.failures(self.data(['checked', 'tested', 'tested'])),
                          'no failure and no hole; 2 verification conditions are tested, not proved')
         self.assertEqual(qhlview.failures(self.data(['checked'], ['Gate U: unitary only tested in floating point.'])),
-                         'no failure and no hole\n1 matrix note (legality only tested numerically, or not checked): '
+                         'no failure and no hole\n1 note (tested on samples or not checked, so not proved): '
                          'see matrixNotes')
 
     def test_rus_example_is_everything_checked(self):
@@ -791,18 +791,16 @@ class EffectBoundTests(unittest.TestCase):
         self.assertEqual(len(bound), 1)
         return root, bound[0]
 
-    def test_invariant_two_identity_fails(self):
+    def test_invariant_above_identity_is_rejected(self):
+        # Before 2026-12-10 the invariant 2I reached the premise A ≤ I of Rule-Loop-par, which then failed. A named
+        # predicate above I now stops generation (UpperBoundTests), so no such invariant reaches the premise.
         two = (q.TRUE, q.QName('Two'))
-        root, bound = self.partial('while true do skip od', two, two, (q.FALSE, q.QName('Two')), preds={'Two': 2 * sp.eye(2)})
-        self.assertEqual((bound['status'], bound['rule'], bound['lhs']), ('fails', 'Conseq', two))
-        self.assertEqual(q.summarize(root), {'rule': 3, 'fails': 1, 'checked': 1})  # before: {'rule': 3, 'checked': 1}
-
-    def test_legal_specification_with_case_invariant_fails(self):
+        with self.assertRaisesRegex(q.IllegalMatrixError, r'^predicate Two is not at most I: it has the eigenvalue 2$'):
+            self.partial('while true do skip od', two, two, (q.FALSE, q.QName('Two')), preds={'Two': 2 * sp.eye(2)})
         inv = (q.TRUE, q.QCase(q.parse_expr('m = 0'), q.QName('Two'), q.QName('Zero')))
         ctx = dict(cvars={'m': 'bit'}, meas={'Coin': COIN}, preds={'Two': 2 * sp.eye(2), 'Zero': sp.zeros(2, 2)})
-        root, bound = self.partial('m := Coin[q]; while m = 0 do skip od', inv, TRIVIAL, (q.TRUE, q.QName('Zero')), **ctx)
-        self.assertEqual(bound['status'], 'fails')
-        self.assertIn('not positive for m=0', bound['note'])
+        with self.assertRaisesRegex(q.IllegalMatrixError, 'predicate Two is not at most I'):
+            self.partial('m := Coin[q]; while m = 0 do skip od', inv, TRIVIAL, (q.TRUE, q.QName('Zero')), **ctx)
 
     def test_projector_invariant_is_checked(self):
         inv = (q.TRUE, q.QName('P0'))
@@ -811,21 +809,18 @@ class EffectBoundTests(unittest.TestCase):
         self.assertIn('c times a projector', bound['note'])
         self.assertEqual(q.summarize(root), {'rule': 3, 'checked': 2})
 
-    def test_bound_needed_only_under_the_classical_part(self):
-        a = q.QCase(q.parse_expr('x = 0'), q.QName('P0'), q.QName('Two'))  # 2I where x = 1, which φ excludes
+    def test_predicate_above_identity_is_rejected_where_the_classical_part_excludes_it(self):
+        # 2I stands where x = 1, which φ excludes. QHL+ asks every predicate symbol for an effect, so it is rejected too.
+        a = q.QCase(q.parse_expr('x = 0'), q.QName('P0'), q.QName('Two'))
         preds = {'P0': P0, 'Two': 2 * sp.eye(2)}
         inv = (q.parse_expr('x = 0'), a)
-        _, bound = self.partial('while x = 0 do skip od', inv, inv, (q.FALSE, a), cvars={'x': 'bit'}, preds=preds)
-        self.assertEqual(bound['status'], 'checked')
-        inv = (q.TRUE, a)
-        _, bound = self.partial('while x = 0 do skip od', inv, inv, (q.TRUE, a), cvars={'x': 'bit'}, preds=preds)
-        self.assertEqual(bound['status'], 'fails')
-        self.assertIn('x=1', bound['note'])
+        with self.assertRaisesRegex(q.IllegalMatrixError, 'predicate Two is not at most I'):
+            self.partial('while x = 0 do skip od', inv, inv, (q.FALSE, a), cvars={'x': 'bit'}, preds=preds)
 
     def test_loop_tot_and_holes_unchanged(self):
-        ctx = context(cvars={'i': (0, 2)}, preds={'Two': 2 * sp.eye(2)})
-        prog = with_loop('i := 0; while i < 2 do i := i + 1 od', (q.TRUE, q.QName('Two')), q.parse_expr('2 - i'))
-        root = q.Generator(ctx).generate(prog, (q.TRUE, q.QName('Two')), (q.TRUE, q.QName('Two')))
+        ctx = context(cvars={'i': (0, 2)}, preds={'Half': sp.eye(2) / 2})
+        prog = with_loop('i := 0; while i < 2 do i := i + 1 od', (q.TRUE, q.QName('Half')), q.parse_expr('2 - i'))
+        root = q.Generator(ctx).generate(prog, (q.TRUE, q.QName('Half')), (q.TRUE, q.QName('Half')))
         (loop,) = [n for n in q.index_nodes(root).values() if n['rule'].startswith('Loop')]
         self.assertEqual((loop['rule'], [k['rule'] for k in loop['kids']]), ('Loop-tot', ['Conseq', 'Conseq', 'arith']))
         prog = with_loop('i := 0; while i < 2 do i := i + 1 od', None, None)  # no invariant: a hole, as before
@@ -896,7 +891,7 @@ class FloatEntryTests(unittest.TestCase):
         ctx = context(gates={'X': X}, preds={'P': sp.diag(0.5, 0), 'Q': sp.diag(0, 0.5)})
         root = derive(ctx, 'X[q]', (q.TRUE, q.QName('Q')), (q.TRUE, q.QName('P')))
         self.assertEqual(q.summarize(root), {'rule': 2, 'tested': 1})  # before: checked, equal (SymPy)
-        self.assertIn('Predicate P: Hermitian and positive semidefinite only tested in floating point (numeric evidence: '
+        self.assertIn('Predicate P: Hermitian, positive semidefinite and at most I only tested in floating point (numeric evidence: '
                       'its entries are floating-point numbers).', ctx.matrix_notes())
 
     def test_projector_rule_with_float_entries_is_tested(self):
@@ -961,7 +956,8 @@ class ZeroSampleTests(unittest.TestCase):
 
     def test_exact_fallback(self):
         c0 = sp.Symbol('c0')
-        preds = {'A': sp.diag(sp.Rational(1, 2), 0), 'B': sp.diag(1, c0 * sp.conjugate(c0))}  # SymPy cannot decide A ≤ B
+        n = c0 * sp.conjugate(c0)
+        preds = {'A': sp.diag(sp.Rational(1, 2), 0), 'B': sp.diag(1, n / (1 + n))}  # SymPy cannot decide A ≤ B
         statuses = []
         for samples in (0, 12):
             ctx = context(preds=preds, samples=samples)
@@ -1071,9 +1067,10 @@ class ReviewOfDecember6Tests(unittest.TestCase):
                              (sp.diag(1, 1 - 2 * t), sp.diag(1, 1 - t), 'checked')):
             root = derive(context(preds={'A': a, 'B': b}), 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
             self.assertEqual(root['kids'][0]['status'], status)
-        # 10^10 |w⟩⟨w| ≥ 0, where rounding gave a negative eigenvalue below the tolerance: before, the mark was fails.
+        # B − A = (1 − t)|w⟩⟨w| ≥ 0 has the eigenvalue 0, which rounding can make negative. (Before 2026-12-10 this case
+        # was B − A = 10^10 |w⟩⟨w|; such a B is above I and is now rejected.)
         w = sp.Matrix([1, sp.sqrt(2) * sp.I]) / sp.sqrt(3)
-        ctx = context(preds={'A': sp.diag(1, 0), 'B': sp.diag(1, 0) + 10 ** 10 * w * w.H})
+        ctx = context(preds={'A': t * sp.diag(1, 0), 'B': t * sp.diag(1, 0) + (1 - t) * w * w.H})
         root = derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
         self.assertEqual(root['kids'][0]['status'], 'checked')
 
@@ -1113,10 +1110,12 @@ class NormalizedStateTests(unittest.TestCase):
         # |ψ⟩⟨ψ| ≤ I holds for a state |ψ⟩ and fails for a vector longer than 1.
         psi = sp.Matrix([self.c0, self.c1])
         kw = dict(preds={'A': psi * psi.H, 'B': sp.eye(2)}, params=[self.c0, self.c1])
-        root = derive(context(**kw), 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
-        self.assertEqual(root['kids'][0]['status'], 'fails')
-        root = derive(context(normalized=[(self.c0, self.c1)], **kw), 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
+        with self.assertRaisesRegex(q.IllegalMatrixError, r'predicate A is not at most I: .*declare the amplitudes with normalized='):
+            derive(context(**kw), 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))  # before 2026-12-10: a failed VC
+        ctx = context(normalized=[(self.c0, self.c1)], **kw)
+        root = derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
         self.assertEqual(root['kids'][0]['status'], 'tested')
+        self.assertEqual(ctx.legal[('predicate', 'A', ())].status, 'proved')  # c·P with c = |c0|² + |c1|², 1 for a state
 
     def test_a_predicate_that_needs_the_norm_is_legal(self):
         # I − |ψ⟩⟨ψ| is positive semidefinite exactly when |ψ⟩ is no longer than 1.
@@ -1160,6 +1159,81 @@ class SessionAnalysisTests(unittest.TestCase):
         self.assertEqual(out['rows']['post']['gamma'], [[['a'], 'Nor', None]])
         self.assertEqual(len(sessions.RULES), 13)
         self.assertIn('rule-T-Seq', sessions.defs())
+
+
+class UpperBoundTests(unittest.TestCase):
+    """A named predicate is an effect, 0 ≤ A ≤ I, as QHL+ asks (review of 2026-12-10). Before, {I} skip {2I} gave one
+    checked verification condition and no matrix note, because only A = A† and A ≥ 0 were checked."""
+
+    c0, c1 = sp.symbols('c0 c1')
+
+    def test_postcondition_two_identity_is_rejected(self):
+        ctx = context(preds={'A': sp.eye(2), 'B': 2 * sp.eye(2)})
+        with self.assertRaisesRegex(q.IllegalMatrixError, r'^predicate B is not at most I: it has the eigenvalue 2$'):
+            derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
+
+    def test_effects_are_proved(self):
+        w = sp.Matrix([1, sp.sqrt(2) * sp.I]) / sp.sqrt(3)
+        for m in (sp.eye(2), sp.zeros(2, 2), sp.eye(2) / 2, P0, w * w.H, sp.diag(1, sp.Rational(1, 2)), sp.diag(sp.Rational(1, 3), sp.Rational(1, 2))):
+            with self.subTest(m=m):
+                leg = q.classify_matrix(m)
+                self.assertEqual((leg.status, leg.upper), ('proved', 'proved'))
+        ctx = context(preds={'A': sp.eye(2) / 2, 'B': sp.eye(2)})
+        root = derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
+        self.assertEqual((q.summarize(root), ctx.matrix_notes()), ({'rule': 2, 'checked': 1}, []))
+
+    def test_constants_above_identity_are_refuted(self):
+        for m in (sp.diag(1, sp.Rational(3, 2)), (1 + sp.Rational(1, 10 ** 6)) * P0, sp.Matrix([[1, 1], [1, 1]])):
+            with self.subTest(m=m):
+                leg = q.classify_matrix(m)
+                self.assertEqual((leg.status, leg.upper), ('illegal', 'illegal'))
+                self.assertIn('not at most I', leg.detail)
+
+    def test_state_projector_needs_the_declared_norm(self):
+        psi = sp.Matrix([self.c0, self.c1])
+        leg = q.classify_matrix(psi * psi.H, normalized=((self.c0, self.c1),))
+        self.assertEqual((leg.status, leg.upper), ('proved', 'proved'))
+        leg = q.classify_matrix(sp.kronecker_product(psi * psi.H, sp.eye(2)), normalized=((self.c0, self.c1),))  # rank 2
+        self.assertEqual((leg.status, leg.upper), ('proved', 'proved'))
+        leg = q.classify_matrix(psi * psi.H)
+        self.assertEqual(leg.upper, 'illegal')
+        self.assertIn('declare the amplitudes with normalized=', leg.detail)
+
+    def test_unproved_bound_is_a_matrix_note(self):
+        t = sp.Symbol('t', real=True)
+        ctx = context(preds={'A': sp.cos(t) ** 2 * P0, 'B': sp.eye(2)}, params=[t])  # at most I, which SymPy is not asked to see
+        root = derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
+        self.assertNotIn('fails', q.summarize(root))
+        self.assertEqual(ctx.matrix_notes(), ['Predicate A: Hermitian proved; positive semidefinite proved; at most I only '
+                                              'tested on random samples (numeric evidence), 12 samples.'])
+
+    def test_scaled_projector_above_identity_is_refuted_on_a_sample(self):
+        t = sp.Symbol('t', real=True)
+        leg = q.classify_matrix((1 + t ** 2) * P0)
+        self.assertEqual(leg.upper, 'illegal')
+        self.assertRegex(leg.detail, r'^not at most I: it has the eigenvalue .* at t=')
+
+    def test_numeric_context(self):
+        sampler = lambda rng: {}  # noqa: E731
+        ctx = context(preds={'A': lambda S: np.eye(2), 'B': lambda S: 2 * np.eye(2)}, sampler=sampler)
+        with self.assertRaisesRegex(q.IllegalMatrixError, 'predicate B is not at most I: it has the eigenvalue 2'):
+            derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
+        ctx = context(preds={'A': lambda S: np.eye(2) / 2, 'B': lambda S: np.eye(2)}, sampler=sampler)
+        derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
+        self.assertEqual(ctx.legal[('predicate', 'B', ())].upper, 'numeric')
+        self.assertTrue(all('at most I only tested' in n for n in ctx.matrix_notes()), ctx.matrix_notes())
+
+    def test_sampled_gamma_column_is_noted(self):
+        # The payload of a numeric context with a Γ column says that the rules were chosen on samples.
+        prog = q.parse_program('skip')
+        for sampler, expect in ((None, False), (lambda rng: {}, True)):
+            preds = {'A': sp.eye(2)} if sampler is None else {'A': lambda S: np.eye(2)}
+            ctx = context(preds=preds, sampler=sampler)
+            gen = q.Generator(ctx)
+            root = gen.generate(prog, (q.TRUE, q.QName('A')), (q.TRUE, q.QName('A')))
+            for extra in ({}, {'types': {'rows': []}}):
+                notes = q.payload(gen, root, prog, 'skip', 't', extra)['matrixNotes']
+                self.assertEqual(q.SAMPLED_SESSIONS in notes, expect and bool(extra))
 
 
 if __name__ == '__main__':
