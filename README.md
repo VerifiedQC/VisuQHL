@@ -195,6 +195,7 @@ $PY measurements/identical.py --out ~/qhl-results/identical   # data files and w
 $PY measurements/table2.py --out ~/qhl-results/table2 --table1 ~/qhl-results/table1   # Table 2, about 50 minutes
 $PY measurements/counts.py                                    # the count columns of Table 1
 $PY measurements/premises.py --out ~/qhl-results/premises     # the conditions of the soundness proposition, under a minute
+$PY measurements/mutations.py --out ~/qhl-results/mutations   # mutants of the 70 annotations, each run once, about 30 minutes
 ```
 
 Each script runs the examples in a temporary copy of the code, once as a warm-up and then three times, and reports

@@ -1,0 +1,15 @@
+{
+ "commit": "ba2b1713d32f1f67737fda3c162e597260f3bce2",
+ "uncommitted_changes": "M app/app.js\n M app/styles.css",
+ "interpreter": "generator/.venv/bin/python",
+ "versions": {
+  "python": "3.14.7",
+  "sympy": "1.14.0",
+  "numpy": "2.5.5",
+  "z3": "5.1.0"
+ },
+ "machine": "Apple M4 Pro",
+ "started": "2026-12-10 17:06:50",
+ "what": "mutations ['qft', 'rus', 'bell', 'parh', 'cluster', 'qftq', 'iqft', 'qpe', 'trotter', 'bk', 'hubbardlcu', 'hubbardqsp', 'tgate', 'qftloop'] limit 120 s jobs 1",
+ "waited_for_quiet_s": 65
+}

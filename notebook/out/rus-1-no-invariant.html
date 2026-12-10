@@ -256,6 +256,7 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
 .concl { padding: 2px 6px; white-space: nowrap; }
 .j { white-space: nowrap; }
 #auto .alab .cpart { fill: #185fa5; }
+#auto .alab.halo, #auto .alab.halo .cpart { fill: none; }  /* the halo layer drawn under all labels */
 
 /* small buttons in a header: Run (Program pane), Export (page header) and the buttons of the LaTeX dialog */
 .xbtn { padding: 1px 8px; font-size: 12px; color: var(--ink); border: 1px solid #c8c8c2; background: #fff; border-radius: 5px; cursor: pointer; white-space: nowrap; }
@@ -1131,6 +1132,8 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
     if (cur) lines.push(cur);
     return [c].concat(lines);
   }
+  const labW = (p) => (p ? Math.max(...labelLines(p).map((l) => tw(plain(l), LBL))) : 0);
+  const labH = (p) => (p ? labelLines(p).length * LINE : 0);
   function label(cx, yBottom, p, cls, anchor) {
     if (!p) return;
     const lines = labelLines(p);
@@ -1152,11 +1155,14 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
       l.yy = yb;
       placed.push({ x0: l.x0, x1: l.x1, yb, h: l.h });
     });
-    return LABELS.map((l) => {
+    /* all white halos first, then all text: a halo never covers a sub- or superscript of the line above */
+    const text = (l, halo) => {
       const first = l.yy - (l.lines.length - 1) * LINE;
       const spans = l.lines.map((ln, k) => `<tspan x="${l.cx}" y="${first + k * LINE}"${k === 0 ? ' class="cpart"' : ''}>${svgMath(ln)}</tspan>`).join('');
-      return `<text class="alab halo ${l.cls}" text-anchor="${l.a}"><title>${xmlEsc(l.full)}</title>${spans}</text>`;
-    }).join('');
+      return halo ? `<text class="alab halo ${l.cls}" text-anchor="${l.a}" aria-hidden="true">${spans}</text>`
+        : `<text class="alab ${l.cls}" text-anchor="${l.a}"><title>${xmlEsc(l.full)}</title>${spans}</text>`;
+    };
+    return LABELS.map((l) => text(l, true)).join('') + LABELS.map((l) => text(l, false)).join('');
   }
 
   /* A block: width w (to its exit on the main line), height h, main-line y, and draw(x, y0, out). */
@@ -1199,10 +1205,13 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
     /* without a derivation (a loop with no invariant) the routes are still drawn, just without assertions */
     const outs = s.outcomes && s.outcomes.length ? s.outcomes
       : Array.from({ length: (G.outcomes && G.outcomes[s.meas]) || 2 }, (_, i) => ({ m: i, assertion: null }));
-    const lane = Math.max(48, ...outs.map((o) => (o.assertion ? Math.max(...labelLines(o.assertion).map((l) => tw(plain(l), LBL))) : 0) + 22));
+    const lane = Math.max(48, ...outs.map((o) => labW(o.assertion) + 22));
     const L = hh + 14;
+    /* the labels over the upper route and under the lower one belong to the block, so a region around it
+       leaves room for them (ltop: how far the upper label reaches above the block's top) */
+    const below = Math.max(L + 13, L + 5 + Math.max(...outs.slice(1).map((o) => labH(o.assertion))));
     return {
-      w: 2 * hw + lane + 14, h: 2 * L + 26, y: L + 13, top: L + 13, diamond: hh, routes: true,
+      w: 2 * hw + lane + 14, h: L + 13 + below, y: L + 13, top: L + 13, ltop: Math.min(0, 8 - labH(outs[0].assertion)), diamond: hh, routes: true,
       draw(x, y0, out) {
         const cx = x + hw;
         const cy = y0 + L + 13;
@@ -1215,7 +1224,7 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
           const ly = up ? cy - L : cy + L;
           const k = `m${Math.min(i, 1)}`;
           out.push(`<g class="el" data-node="${s.node}"><path class="edge ${k}" d="M${cx} ${up ? cy - hh : cy + hh} V${ly} H${xj} V${up ? cy - 6 : cy + 6}" marker-end="url(#ar-${k})"/></g>`);
-          label(cx + 10, up ? ly - 5 : ly + 14 + LINE, o.assertion, k, 'start');
+          label(cx + 10, up ? ly - 5 : ly + 1.5 + labH(o.assertion), o.assertion, k, 'start');
         });
         out.push(`<g class="el" data-node="${s.node}"><circle class="dot" cx="${xj}" cy="${cy}" r="4.5"/></g>`);
         out.push(`<path class="edge" d="M${xj + 4} ${cy} H${x + 2 * hw + lane + 14}"/>`);
@@ -1232,17 +1241,16 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
     const blocks = items.map((t) => layout(t));
     const top = Math.max(...blocks.map((b) => b.y), 15);
     const bottom = Math.max(...blocks.map((b) => b.h - b.y));
-    const labW = (p) => (p ? Math.max(...labelLines(p).map((l) => tw(plain(l), LBL))) : 0);
     const gaps = blocks.slice(0, -1).map((b, i) => {
       const lw = labW(postOf(items[i]));
       return b.routes ? Math.max(GAP, lw + 14) : roomy && lw > 2 * GAP ? lw + 14 : GAP;
     });
     const half = (b2) => (b2.box ? 15 : b2.diamond || 15);
-    /* the highest point of the labels over the gaps, relative to the top of this block */
+    /* the highest point of the labels over the gaps and inside the blocks, relative to the top of this block */
     const ltop = Math.min(0, ...blocks.slice(0, -1).map((b, i) => {
       const p = postOf(items[i]);
-      return p ? top - Math.max(half(b), half(blocks[i + 1])) - 6 - labelLines(p).length * LINE : 0;
-    }));
+      return p ? top - Math.max(half(b), half(blocks[i + 1])) - 6 - labH(p) : 0;
+    }), ...blocks.map((b) => top - b.y + (b.ltop || 0)));
     /* A loop's body hangs below the main line and can reach further right than its guard: the next block
        starts after the body (full), while the main line leaves the loop at its guard (w). */
     const reach = (b) => Math.max(b.w, b.full || 0);
@@ -1280,24 +1288,33 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
     const hw = tw(plain(s.condText)) / 2 + 22;
     const hh = 26;
     const headX = 8;
-    const gx = headX + 22 + hw;
     const first = body.first || body;
     const dropIn = first.box;
+    /* The body's precondition sits left of the yes edge: inside the region, over the first command, when the
+       edge drops into it, else left of the region. The guard moves right when the label needs the room. */
+    const pre = bodyPrem ? N[bodyPrem].pre : null;
+    const gx = headX + Math.max(22 + hw, pre ? labW(pre) + (dropIn ? 26 : 16) : 0);
     const bodyX = dropIn ? Math.max(headX + 26, gx - first.w + 20) : gx + 18;
-    const bodyTop = Math.max(hh + 48, 2 * hh + 5 - (body.ltop || 0));  // the body's labels stay below the guard
+    /* The region keeps 12-14px around the body and reaches further up and left where a label inside it
+       does, so that no label crosses its frame. It starts 6px below the guard. */
+    const rTop = Math.min(-12, (body.ltop || 0) - 3, dropIn && pre ? body.y - 24 - labH(pre) : 0);
+    const rLeft = Math.min(bodyX - 14, dropIn && pre ? gx - 14 - labW(pre) : Infinity);
+    const bodyTop = 2 * hh + 10 - rTop;
     const backY = bodyTop + body.h + 22;
     const bodyW = Math.max(body.w, body.full || 0);  // a nested loop's body can reach past its guard
+    const below = loop ? 5 + labH(loop.pre) : 10;  // room for the label under the back edge
     return {
-      w: gx + hw, full: Math.max(gx + hw, bodyX + bodyW + 34), h: backY + 10, y: hh + 4, top: hh + 4,
+      w: gx + hw, full: Math.max(gx + hw, bodyX + bodyW + 34), h: backY + below, y: hh + 4, top: hh + 4,
       draw(x, y0, out) {
         const cy = y0 + hh + 4;
         const bx = x + bodyX;
         const by = y0 + bodyTop;
         const ly = by + body.y;
         if (bodyPrem) {
+          const r = { x: x + rLeft, y: by + rTop, w: bodyX + bodyW + 14 - rLeft, h: body.h + 10 - rTop };
           out.push(`<g class="el${onCls(bodyPrem)}" data-node="${bodyPrem}"><rect class="region ${lvl(bodyPrem)}${regionCls(bodyPrem)}" ` +
-            `x="${bx - 14}" y="${by - 12}" width="${bodyW + 28}" height="${body.h + 22}" rx="10"/></g>`);
-          BOUNDS[bodyPrem] = { x: bx - 18, y: by - 16, w: bodyW + 36, h: body.h + 30 };
+            `x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10"/></g>`);
+          BOUNDS[bodyPrem] = { x: r.x - 4, y: r.y - 4, w: r.w + 8, h: r.h + 8 };
         }
         out.push(`<g class="el${onCls(loopId)}" data-node="${loopId}"><circle class="dot" cx="${x + headX}" cy="${cy}" r="4.5"/></g>`);
         out.push(`<path class="edge" d="M${x + headX + 4} ${cy} H${x + gx - hw - 2}" marker-end="url(#ar-flow)"/>`);
@@ -1309,7 +1326,7 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
           ? `<path class="edge" d="M${x + gx} ${cy + hh} V${entryY - 2}" marker-end="url(#ar-flow)"/>`
           : `<path class="edge" d="M${x + gx} ${cy + hh} V${ly} H${bx - 2}" marker-end="url(#ar-flow)"/>`);
         out.push(`<text class="side" x="${x + gx + 6}" y="${cy + hh + 13}">yes</text>`);
-        if (bodyPrem) label(x + gx - 8, (dropIn ? entryY : ly) - 6, N[bodyPrem].pre, '', 'end');
+        if (bodyPrem) label(x + gx - 8, (dropIn ? entryY : ly) - 6, pre, '', 'end');
         body.draw(bx, by, out);
         const last = body.last || body;
         const lastX = (last.drawnX != null ? last.drawnX : bx) + last.w;
@@ -1319,9 +1336,9 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
         } else {
           out.push(`<path class="edge" d="M${lastX} ${ly} H${lastX + 12} V${y0 + backY} H${x + headX} V${cy + 6}" marker-end="url(#ar-flow)"/>`);
         }
-        if (loop) label(x + headX + 16, y0 + backY + 14 + LINE, loop.pre, '', 'start');
+        if (loop) label(x + headX + 16, y0 + backY + 1.5 + labH(loop.pre), loop.pre, '', 'start');
         out.push(`<text class="side" x="${x + gx + hw + 5}" y="${cy + 14}">no</text>`);
-        if (loopId) BOUNDS[loopId] = { x: x - 6, y: y0 - 6, w: Math.max(gx + hw + 60, bodyX + bodyW + 34), h: backY + 14 };
+        if (loopId) BOUNDS[loopId] = { x: x - 6, y: y0 - 6, w: Math.max(gx + hw + 60, bodyX + bodyW + 34), h: backY + below + 10 };
         ext(x + bodyX + bodyW + 30, y0 + backY + 8);
       },
     };
@@ -1338,8 +1355,6 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
     const prem = s.node && N[s.node] ? kidsOf(s.node).map((k) => k.id) : [];
     const lab1 = branchLabel(prem[0]);
     const lab0 = branchLabel(prem[1]);
-    const lw = (p) => (p ? Math.max(...labelLines(p).map((l) => tw(plain(l), LBL))) : 0);
-    const lh = (p) => (p ? labelLines(p).length * LINE : 0);
     const b1 = layout(s.s1);
     const b0 = layout(s.s0);
     const cond = svgMath(s.condText);
@@ -1350,11 +1365,11 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
     const f0 = b0.first || b0;
     const drop1 = !!f1.box;
     const drop0 = !!f0.box;
-    const lead = Math.max(34, drop1 ? 0 : lw(lab1) - hw + 26, drop0 ? 0 : lw(lab0) - hw + 26);
+    const lead = Math.max(34, drop1 ? 0 : labW(lab1) - hw + 26, drop0 ? 0 : labW(lab0) - hw + 26);
     const inner = Math.max(b1.w, b0.w);
     /* heights, from the top of the block: then-label, then-route, then-region, main line, else-region,
        else-route, else-label */
-    const ra = lh(lab1) + 8;
+    const ra = labH(lab1) + 8;
     const t1 = drop1 ? ra + 6 + RP : Math.max(RP, ra - b1.y);
     const y1 = t1 + b1.y;
     const ya = drop1 ? ra : y1;
@@ -1362,7 +1377,7 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
     const t0 = drop0 ? ym + 12 + RP : Math.max(ym + 12 + RP, ym + hh + 18 - b0.y);
     const y0m = t0 + b0.y;
     const yb = drop0 ? t0 + b0.h + RP + 6 : y0m;
-    const h = Math.max(t0 + b0.h + RP, yb + 6 + lh(lab0)) + 4;
+    const h = Math.max(t0 + b0.h + RP, yb + 6 + labH(lab0)) + 4;
     const xsOff = 2 * hw + lead;
     const xjOff = xsOff + inner + RP + 14;
     const w = xjOff + 14;
@@ -1394,7 +1409,7 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
         out.push(`<text class="side" x="${cx + 5}" y="${cy - hh - 5}">yes</text>`);
         out.push(`<text class="side" x="${cx + 5}" y="${cy + hh + 13}">no</text>`);
         if (lab1) label(cx + 10, y0 + ya - 5, lab1, '', 'start');
-        if (lab0) label(cx + 10, y0 + yb + 4 + lh(lab0), lab0, '', 'start');
+        if (lab0) label(cx + 10, y0 + yb + 4 + labH(lab0), lab0, '', 'start');
         const end = (blk) => (blk.last && blk.last.drawnX != null ? blk.last.drawnX + blk.last.w : xs + blk.w);
         out.push(`<path class="edge" d="M${end(b1)} ${y0 + y1} H${xj} V${cy - 6}" marker-end="url(#ar-flow)"/>`);
         out.push(`<path class="edge" d="M${end(b0)} ${y0 + y0m} H${xj} V${cy + 6}" marker-end="url(#ar-flow)"/>`);

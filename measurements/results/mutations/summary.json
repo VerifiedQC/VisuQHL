@@ -1,0 +1,2263 @@
+{
+ "annotations": 70,
+ "mutants_generated": 500,
+ "mutants_run": 467,
+ "skipped": {
+  "not applicable": 18,
+  "unchanged": 10,
+  "duplicate": 5
+ },
+ "outcomes": {
+  "fails": 300,
+  "hole only": 41,
+  "still a proof": 108,
+  "tested only": 0,
+  "error": 14,
+  "timeout": 4
+ },
+ "still_a_proof_total_correctness": 90,
+ "still_a_proof_partial_correctness": 18,
+ "not_still_a_proof": 359,
+ "with_counterexample": 300,
+ "by_kind": {
+  "loop invariant": {
+   "fails": 182,
+   "hole only": 29,
+   "still a proof": 83,
+   "tested only": 0,
+   "error": 14,
+   "timeout": 2
+  },
+  "bound function": {
+   "fails": 96,
+   "hole only": 12,
+   "still a proof": 18,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 2
+  },
+  "intermediate assertion": {
+   "fails": 22,
+   "hole only": 0,
+   "still a proof": 7,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  }
+ },
+ "by_operator": {
+  "assert-next": {
+   "fails": 5,
+   "hole only": 0,
+   "still a proof": 1,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "assert-previous": {
+   "fails": 6,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "assert-shift-argument+1": {
+   "fails": 5,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "assert-true-I": {
+   "fails": 6,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "assert-missing": {
+   "fails": 0,
+   "hole only": 0,
+   "still a proof": 6,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "inv-quantum-I": {
+   "fails": 30,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 2
+  },
+  "inv-quantum-swap": {
+   "fails": 32,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "inv-missing": {
+   "fails": 3,
+   "hole only": 29,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "bound-constant-0": {
+   "fails": 32,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "bound-counter": {
+   "fails": 32,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "bound-minus-1": {
+   "fails": 32,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "bound-missing": {
+   "fails": 0,
+   "hole only": 12,
+   "still a proof": 18,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 2
+  },
+  "inv-shift-counter-quantum+1": {
+   "fails": 31,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "inv-shift-counter-quantum-1": {
+   "fails": 27,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 4,
+   "timeout": 0
+  },
+  "inv-drop-conjunct-k": {
+   "fails": 16,
+   "hole only": 0,
+   "still a proof": 39,
+   "tested only": 0,
+   "error": 4,
+   "timeout": 0
+  },
+  "inv-weaken-conjunct-k": {
+   "fails": 16,
+   "hole only": 0,
+   "still a proof": 39,
+   "tested only": 0,
+   "error": 4,
+   "timeout": 0
+  },
+  "inv-shift-counter-classical": {
+   "fails": 17,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "inv-classical-true": {
+   "fails": 10,
+   "hole only": 0,
+   "still a proof": 5,
+   "tested only": 0,
+   "error": 2,
+   "timeout": 0
+  }
+ },
+ "by_example": {
+  "qft": {
+   "fails": 20,
+   "hole only": 0,
+   "still a proof": 5,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "rus": {
+   "fails": 5,
+   "hole only": 1,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 1
+  },
+  "bell": {
+   "fails": 0,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "parh": {
+   "fails": 7,
+   "hole only": 1,
+   "still a proof": 1,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "cluster": {
+   "fails": 14,
+   "hole only": 2,
+   "still a proof": 2,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "qftq": {
+   "fails": 21,
+   "hole only": 4,
+   "still a proof": 4,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "iqft": {
+   "fails": 21,
+   "hole only": 4,
+   "still a proof": 2,
+   "tested only": 0,
+   "error": 2,
+   "timeout": 0
+  },
+  "qpe": {
+   "fails": 39,
+   "hole only": 6,
+   "still a proof": 4,
+   "tested only": 0,
+   "error": 2,
+   "timeout": 0
+  },
+  "trotter": {
+   "fails": 35,
+   "hole only": 4,
+   "still a proof": 18,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "bk": {
+   "fails": 15,
+   "hole only": 3,
+   "still a proof": 11,
+   "tested only": 0,
+   "error": 2,
+   "timeout": 3
+  },
+  "hubbardlcu": {
+   "fails": 38,
+   "hole only": 5,
+   "still a proof": 18,
+   "tested only": 0,
+   "error": 3,
+   "timeout": 0
+  },
+  "hubbardqsp": {
+   "fails": 77,
+   "hole only": 10,
+   "still a proof": 37,
+   "tested only": 0,
+   "error": 5,
+   "timeout": 0
+  },
+  "tgate": {
+   "fails": 0,
+   "hole only": 0,
+   "still a proof": 0,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  },
+  "qftloop": {
+   "fails": 8,
+   "hole only": 1,
+   "still a proof": 6,
+   "tested only": 0,
+   "error": 0,
+   "timeout": 0
+  }
+ },
+ "classical_relation_of_proofs": {
+  "weaker": 2,
+  "equivalent": 81
+ },
+ "error_classes": {
+  "HoleError, raised by the generator": 4,
+  "HoleError, raised in the example script": 2,
+  "ValueError, raised by the generator": 6,
+  "ValueError, raised in the example script": 2
+ },
+ "hole_causes": {
+  "no loop invariant given": 29,
+  "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing": 12
+ },
+ "still_a_proof": [
+  {
+   "id": "qft:4:intermediate-assertion:1:assert-missing",
+   "before": "(true, P1(j1, j2, j3))",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 5
+   }
+  },
+  {
+   "id": "qft:9:intermediate-assertion:2:assert-missing",
+   "before": "(true, Q1(j1, j2, j3))",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 5
+   }
+  },
+  {
+   "id": "qft:14:intermediate-assertion:3:assert-missing",
+   "before": "(true, Q1P2(j1, j2, j3))",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 5
+   }
+  },
+  {
+   "id": "qft:19:intermediate-assertion:4:assert-missing",
+   "before": "(true, Q1Q2(j1, j2, j3))",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 5
+   }
+  },
+  {
+   "id": "qft:24:intermediate-assertion:5:assert-missing",
+   "before": "(true, Bs(j1, j2, j3))",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 5
+   }
+  },
+  {
+   "id": "parh:10:bound-function:1:bound-missing",
+   "before": "3 ∸ i",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 4
+   }
+  },
+  {
+   "id": "cluster:10:bound-function:1:bound-missing",
+   "before": "3 ∸ c",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 10
+   }
+  },
+  {
+   "id": "cluster:21:bound-function:2:bound-missing",
+   "before": "2 ∸ c",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 9
+   }
+  },
+  {
+   "id": "qftq:10:bound-function:1:bound-missing",
+   "before": "3 ∸ s",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 16
+   }
+  },
+  {
+   "id": "qftq:11:loop-invariant:2:inv-drop-conjunct-1",
+   "before": "(s < 3, Lad(s, r, x0, x1, x2))",
+   "after": "(true, Lad(s, r, x0, x1, x2))",
+   "classical_relation": "weaker",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 23
+   }
+  },
+  {
+   "id": "qftq:12:loop-invariant:2:inv-weaken-conjunct-1",
+   "before": "(s < 3, Lad(s, r, x0, x1, x2))",
+   "after": "(s ≤ 3, Lad(s, r, x0, x1, x2))",
+   "classical_relation": "weaker",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 23
+   }
+  },
+  {
+   "id": "qftq:34:bound-function:3:bound-missing",
+   "before": "1 ∸ s",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 21
+   }
+  },
+  {
+   "id": "iqft:10:bound-function:1:bound-missing",
+   "before": "1 ∸ s",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 21
+   }
+  },
+  {
+   "id": "iqft:21:bound-function:2:bound-missing",
+   "before": "3 ∸ s",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 16
+   }
+  },
+  {
+   "id": "qpe:12:bound-function:1:bound-missing",
+   "before": "3 ∸ c",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 32
+   }
+  },
+  {
+   "id": "qpe:25:bound-function:2:bound-missing",
+   "before": "3 ∸ c",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 31
+   }
+  },
+  {
+   "id": "qpe:36:bound-function:3:bound-missing",
+   "before": "1 ∸ s",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 31
+   }
+  },
+  {
+   "id": "qpe:47:bound-function:4:bound-missing",
+   "before": "3 ∸ s",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 26
+   }
+  },
+  {
+   "id": "trotter:0:loop-invariant:1:inv-drop-conjunct-1",
+   "before": "(0 ≤ i ∧ i ≤ 2, S(i))",
+   "after": "(i ≤ 2, S(i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:1:loop-invariant:1:inv-drop-conjunct-2",
+   "before": "(0 ≤ i ∧ i ≤ 2, S(i))",
+   "after": "(0 ≤ i, S(i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:2:loop-invariant:1:inv-weaken-conjunct-1",
+   "before": "(0 ≤ i ∧ i ≤ 2, S(i))",
+   "after": "(-1 ≤ i ∧ i ≤ 2, S(i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:3:loop-invariant:1:inv-weaken-conjunct-2",
+   "before": "(0 ≤ i ∧ i ≤ 2, S(i))",
+   "after": "(0 ≤ i ∧ i ≤ 3, S(i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:5:loop-invariant:1:inv-classical-true",
+   "before": "(0 ≤ i ∧ i ≤ 2, S(i))",
+   "after": "(true, S(i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:14:bound-function:1:bound-missing",
+   "before": "2 − i",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "tested": 11,
+    "checked": 4
+   }
+  },
+  {
+   "id": "trotter:15:loop-invariant:2:inv-drop-conjunct-1",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 3, SX(i, j))",
+   "after": "(i < 2 ∧ 0 ≤ j ∧ j ≤ 3, SX(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:17:loop-invariant:2:inv-drop-conjunct-3",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 3, SX(i, j))",
+   "after": "(0 ≤ i ∧ i < 2 ∧ j ≤ 3, SX(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:18:loop-invariant:2:inv-drop-conjunct-4",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 3, SX(i, j))",
+   "after": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j, SX(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:19:loop-invariant:2:inv-weaken-conjunct-1",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 3, SX(i, j))",
+   "after": "(-1 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 3, SX(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:21:loop-invariant:2:inv-weaken-conjunct-3",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 3, SX(i, j))",
+   "after": "(0 ≤ i ∧ i < 2 ∧ -1 ≤ j ∧ j ≤ 3, SX(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:22:loop-invariant:2:inv-weaken-conjunct-4",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 3, SX(i, j))",
+   "after": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 4, SX(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:34:loop-invariant:3:inv-drop-conjunct-1",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 2, SZ(i, j))",
+   "after": "(i < 2 ∧ 0 ≤ j ∧ j ≤ 2, SZ(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:36:loop-invariant:3:inv-drop-conjunct-3",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 2, SZ(i, j))",
+   "after": "(0 ≤ i ∧ i < 2 ∧ j ≤ 2, SZ(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:38:loop-invariant:3:inv-weaken-conjunct-1",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 2, SZ(i, j))",
+   "after": "(-1 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 2, SZ(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:40:loop-invariant:3:inv-weaken-conjunct-3",
+   "before": "(0 ≤ i ∧ i < 2 ∧ 0 ≤ j ∧ j ≤ 2, SZ(i, j))",
+   "after": "(0 ≤ i ∧ i < 2 ∧ -1 ≤ j ∧ j ≤ 2, SZ(i, j))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 14,
+    "checked": 12
+   }
+  },
+  {
+   "id": "trotter:53:intermediate-assertion:1:assert-next",
+   "before": "(true, PF)",
+   "after": "(true, Post)",
+   "classical_relation": null,
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 13,
+    "checked": 13
+   }
+  },
+  {
+   "id": "trotter:57:intermediate-assertion:1:assert-missing",
+   "before": "(true, PF)",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 13,
+    "checked": 12
+   }
+  },
+  {
+   "id": "bk:0:loop-invariant:1:inv-drop-conjunct-1",
+   "before": "(0 ≤ l ∧ l ≤ 2, J(l))",
+   "after": "(l ≤ 2, J(l))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:1:loop-invariant:1:inv-drop-conjunct-2",
+   "before": "(0 ≤ l ∧ l ≤ 2, J(l))",
+   "after": "(0 ≤ l, J(l))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:2:loop-invariant:1:inv-weaken-conjunct-1",
+   "before": "(0 ≤ l ∧ l ≤ 2, J(l))",
+   "after": "(-1 ≤ l ∧ l ≤ 2, J(l))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:3:loop-invariant:1:inv-weaken-conjunct-2",
+   "before": "(0 ≤ l ∧ l ≤ 2, J(l))",
+   "after": "(0 ≤ l ∧ l ≤ 3, J(l))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:5:loop-invariant:1:inv-classical-true",
+   "before": "(0 ≤ l ∧ l ≤ 2, J(l))",
+   "after": "(true, J(l))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:15:loop-invariant:2:inv-drop-conjunct-1",
+   "before": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k))",
+   "after": "(l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:17:loop-invariant:2:inv-drop-conjunct-3",
+   "before": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k))",
+   "after": "(0 ≤ l ∧ l < 2 ∧ k ≤ 4, Ac(l, k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:18:loop-invariant:2:inv-drop-conjunct-4",
+   "before": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k))",
+   "after": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k, Ac(l, k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:19:loop-invariant:2:inv-weaken-conjunct-1",
+   "before": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k))",
+   "after": "(-1 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:21:loop-invariant:2:inv-weaken-conjunct-3",
+   "before": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k))",
+   "after": "(0 ≤ l ∧ l < 2 ∧ -1 ≤ k ∧ k ≤ 4, Ac(l, k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "bk:22:loop-invariant:2:inv-weaken-conjunct-4",
+   "before": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k))",
+   "after": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 5, Ac(l, k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 33
+   }
+  },
+  {
+   "id": "hubbardlcu:0:loop-invariant:1:inv-drop-conjunct-1",
+   "before": "(0 ≤ c ∧ c ≤ 5, Prep(c))",
+   "after": "(c ≤ 5, Prep(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:2:loop-invariant:1:inv-weaken-conjunct-1",
+   "before": "(0 ≤ c ∧ c ≤ 5, Prep(c))",
+   "after": "(-1 ≤ c ∧ c ≤ 5, Prep(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:14:bound-function:1:bound-missing",
+   "before": "5 − c",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "tested": 15,
+    "checked": 8
+   }
+  },
+  {
+   "id": "hubbardlcu:15:loop-invariant:2:inv-drop-conjunct-1",
+   "before": "(0 ≤ c ∧ c ≤ 6, Sel(c))",
+   "after": "(c ≤ 6, Sel(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:16:loop-invariant:2:inv-drop-conjunct-2",
+   "before": "(0 ≤ c ∧ c ≤ 6, Sel(c))",
+   "after": "(0 ≤ c, Sel(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:17:loop-invariant:2:inv-weaken-conjunct-1",
+   "before": "(0 ≤ c ∧ c ≤ 6, Sel(c))",
+   "after": "(-1 ≤ c ∧ c ≤ 6, Sel(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:18:loop-invariant:2:inv-weaken-conjunct-2",
+   "before": "(0 ≤ c ∧ c ≤ 6, Sel(c))",
+   "after": "(0 ≤ c ∧ c ≤ 7, Sel(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:20:loop-invariant:2:inv-classical-true",
+   "before": "(0 ≤ c ∧ c ≤ 6, Sel(c))",
+   "after": "(true, Sel(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:29:bound-function:2:bound-missing",
+   "before": "6 − c",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "tested": 13,
+    "checked": 7
+   }
+  },
+  {
+   "id": "hubbardlcu:30:loop-invariant:3:inv-drop-conjunct-1",
+   "before": "(0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "after": "(c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:32:loop-invariant:3:inv-drop-conjunct-3",
+   "before": "(0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "after": "(0 ≤ c ∧ c < 6 ∧ i ≤ 2, Mid(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:33:loop-invariant:3:inv-drop-conjunct-4",
+   "before": "(0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "after": "(0 ≤ c ∧ c < 6 ∧ 0 ≤ i, Mid(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:34:loop-invariant:3:inv-weaken-conjunct-1",
+   "before": "(0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "after": "(-1 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:36:loop-invariant:3:inv-weaken-conjunct-3",
+   "before": "(0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "after": "(0 ≤ c ∧ c < 6 ∧ -1 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:37:loop-invariant:3:inv-weaken-conjunct-4",
+   "before": "(0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "after": "(0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 3, Mid(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:49:loop-invariant:4:inv-drop-conjunct-1",
+   "before": "(0 ≤ c ∧ c ≤ 5, Unprep(c))",
+   "after": "(c ≤ 5, Unprep(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:51:loop-invariant:4:inv-weaken-conjunct-1",
+   "before": "(0 ≤ c ∧ c ≤ 5, Unprep(c))",
+   "after": "(-1 ≤ c ∧ c ≤ 5, Unprep(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 15,
+    "checked": 10
+   }
+  },
+  {
+   "id": "hubbardlcu:63:bound-function:4:bound-missing",
+   "before": "5 − c",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "tested": 15,
+    "checked": 8
+   }
+  },
+  {
+   "id": "hubbardqsp:0:loop-invariant:1:inv-drop-conjunct-1",
+   "before": "(0 ≤ c ∧ c ≤ 1, BJ(c))",
+   "after": "(c ≤ 1, BJ(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:2:loop-invariant:1:inv-weaken-conjunct-1",
+   "before": "(0 ≤ c ∧ c ≤ 1, BJ(c))",
+   "after": "(-1 ≤ c ∧ c ≤ 1, BJ(c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:14:bound-function:1:bound-missing",
+   "before": "1 − c",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "tested": 39,
+    "checked": 31
+   }
+  },
+  {
+   "id": "hubbardqsp:15:loop-invariant:2:inv-drop-conjunct-1",
+   "before": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i))",
+   "after": "(c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:17:loop-invariant:2:inv-drop-conjunct-3",
+   "before": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i))",
+   "after": "(0 ≤ c ∧ c < 1 ∧ i ≤ 2, BA(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:18:loop-invariant:2:inv-drop-conjunct-4",
+   "before": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i))",
+   "after": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i, BA(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:19:loop-invariant:2:inv-weaken-conjunct-1",
+   "before": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i))",
+   "after": "(-1 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:21:loop-invariant:2:inv-weaken-conjunct-3",
+   "before": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i))",
+   "after": "(0 ≤ c ∧ c < 1 ∧ -1 ≤ i ∧ i ≤ 2, BA(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:22:loop-invariant:2:inv-weaken-conjunct-4",
+   "before": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i))",
+   "after": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 3, BA(c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:34:loop-invariant:3:inv-drop-conjunct-1",
+   "before": "(0 ≤ k ∧ k ≤ 2, Q(k))",
+   "after": "(k ≤ 2, Q(k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:35:loop-invariant:3:inv-drop-conjunct-2",
+   "before": "(0 ≤ k ∧ k ≤ 2, Q(k))",
+   "after": "(0 ≤ k, Q(k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:36:loop-invariant:3:inv-weaken-conjunct-1",
+   "before": "(0 ≤ k ∧ k ≤ 2, Q(k))",
+   "after": "(-1 ≤ k ∧ k ≤ 2, Q(k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:37:loop-invariant:3:inv-weaken-conjunct-2",
+   "before": "(0 ≤ k ∧ k ≤ 2, Q(k))",
+   "after": "(0 ≤ k ∧ k ≤ 3, Q(k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:39:loop-invariant:3:inv-classical-true",
+   "before": "(0 ≤ k ∧ k ≤ 2, Q(k))",
+   "after": "(true, Q(k))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:48:bound-function:3:bound-missing",
+   "before": "2 − k",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "tested": 33,
+    "checked": 27
+   }
+  },
+  {
+   "id": "hubbardqsp:49:loop-invariant:4:inv-drop-conjunct-1",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Prep(k, c))",
+   "after": "(k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Prep(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:51:loop-invariant:4:inv-drop-conjunct-3",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Prep(k, c))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ c ≤ 5, Prep(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:53:loop-invariant:4:inv-weaken-conjunct-1",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Prep(k, c))",
+   "after": "(-1 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Prep(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:55:loop-invariant:4:inv-weaken-conjunct-3",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Prep(k, c))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ -1 ≤ c ∧ c ≤ 5, Prep(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:68:loop-invariant:5:inv-drop-conjunct-1",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6, Sel(k, c))",
+   "after": "(k < 2 ∧ 0 ≤ c ∧ c ≤ 6, Sel(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:70:loop-invariant:5:inv-drop-conjunct-3",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6, Sel(k, c))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ c ≤ 6, Sel(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:71:loop-invariant:5:inv-drop-conjunct-4",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6, Sel(k, c))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c, Sel(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:72:loop-invariant:5:inv-weaken-conjunct-1",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6, Sel(k, c))",
+   "after": "(-1 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6, Sel(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:74:loop-invariant:5:inv-weaken-conjunct-3",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6, Sel(k, c))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ -1 ≤ c ∧ c ≤ 6, Sel(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:75:loop-invariant:5:inv-weaken-conjunct-4",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6, Sel(k, c))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 7, Sel(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:87:loop-invariant:6:inv-drop-conjunct-1",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "after": "(k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:89:loop-invariant:6:inv-drop-conjunct-3",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:91:loop-invariant:6:inv-drop-conjunct-5",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ i ≤ 2, Mid(k, c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:92:loop-invariant:6:inv-drop-conjunct-6",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i, Mid(k, c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:93:loop-invariant:6:inv-weaken-conjunct-1",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "after": "(-1 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:95:loop-invariant:6:inv-weaken-conjunct-3",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ -1 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:97:loop-invariant:6:inv-weaken-conjunct-5",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ -1 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:98:loop-invariant:6:inv-weaken-conjunct-6",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c < 6 ∧ 0 ≤ i ∧ i ≤ 3, Mid(k, c, i))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:110:loop-invariant:7:inv-drop-conjunct-1",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Unprep(k, c))",
+   "after": "(k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Unprep(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:112:loop-invariant:7:inv-drop-conjunct-3",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Unprep(k, c))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ c ≤ 5, Unprep(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:114:loop-invariant:7:inv-weaken-conjunct-1",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Unprep(k, c))",
+   "after": "(-1 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Unprep(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "hubbardqsp:116:loop-invariant:7:inv-weaken-conjunct-3",
+   "before": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 5, Unprep(k, c))",
+   "after": "(0 ≤ k ∧ k < 2 ∧ -1 ≤ c ∧ c ≤ 5, Unprep(k, c))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "tested": 44,
+    "checked": 41
+   }
+  },
+  {
+   "id": "qftloop:0:loop-invariant:1:inv-drop-conjunct-1",
+   "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
+   "after": "(l ≤ 3, Inv(l, j1, j2, j3))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 7
+   }
+  },
+  {
+   "id": "qftloop:1:loop-invariant:1:inv-drop-conjunct-2",
+   "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
+   "after": "(1 ≤ l, Inv(l, j1, j2, j3))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 7
+   }
+  },
+  {
+   "id": "qftloop:2:loop-invariant:1:inv-weaken-conjunct-1",
+   "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
+   "after": "(0 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 7
+   }
+  },
+  {
+   "id": "qftloop:3:loop-invariant:1:inv-weaken-conjunct-2",
+   "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
+   "after": "(1 ≤ l ∧ l ≤ 4, Inv(l, j1, j2, j3))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 7
+   }
+  },
+  {
+   "id": "qftloop:5:loop-invariant:1:inv-classical-true",
+   "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
+   "after": "(true, Inv(l, j1, j2, j3))",
+   "classical_relation": "equivalent",
+   "partial_correctness": false,
+   "vc_status": {
+    "checked": 7
+   }
+  },
+  {
+   "id": "qftloop:14:bound-function:1:bound-missing",
+   "before": "3 − l",
+   "after": "(none)",
+   "classical_relation": null,
+   "partial_correctness": true,
+   "vc_status": {
+    "checked": 5
+   }
+  }
+ ],
+ "hole_only": [
+  {
+   "id": "rus:6:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "parh:6:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "cluster:6:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1,
+    "checked": 6
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "cluster:17:loop-invariant:2:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 4,
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qftq:6:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1,
+    "checked": 6
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qftq:19:loop-invariant:2:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 9,
+    "hole": 2
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qftq:23:bound-function:2:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 17
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "qftq:30:loop-invariant:3:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 16,
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "iqft:6:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1,
+    "checked": 16
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "iqft:17:loop-invariant:2:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 6,
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "iqft:30:loop-invariant:3:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 9,
+    "hole": 2
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "iqft:34:bound-function:3:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 17
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "qpe:8:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1,
+    "checked": 28
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qpe:21:loop-invariant:2:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 26,
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qpe:32:loop-invariant:3:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 26,
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qpe:43:loop-invariant:4:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 16,
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qpe:56:loop-invariant:5:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 19,
+    "hole": 2
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qpe:60:bound-function:5:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 27
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "trotter:10:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1,
+    "tested": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "trotter:29:loop-invariant:2:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 8,
+    "hole": 2,
+    "checked": 8
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "trotter:33:bound-function:2:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 12,
+    "checked": 10
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "trotter:52:bound-function:3:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 12,
+    "checked": 8
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "bk:10:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "bk:29:loop-invariant:2:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 3,
+    "hole": 2
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "bk:33:bound-function:2:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 19
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "hubbardlcu:10:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1,
+    "tested": 11,
+    "checked": 7
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardlcu:25:loop-invariant:2:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 6,
+    "checked": 6,
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardlcu:44:loop-invariant:3:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 8,
+    "checked": 7,
+    "hole": 2
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardlcu:48:bound-function:3:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 13,
+    "checked": 8
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "hubbardlcu:59:loop-invariant:4:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 11,
+    "checked": 7,
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardqsp:10:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1,
+    "tested": 28,
+    "checked": 24
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardqsp:29:loop-invariant:2:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 30,
+    "hole": 2,
+    "checked": 25
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardqsp:33:bound-function:2:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 38,
+    "checked": 33
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "hubbardqsp:44:loop-invariant:3:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 15,
+    "checked": 17,
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardqsp:63:loop-invariant:4:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 37,
+    "checked": 34,
+    "hole": 2
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardqsp:67:bound-function:4:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 42,
+    "checked": 37
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "hubbardqsp:86:bound-function:5:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 38,
+    "checked": 35
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "hubbardqsp:105:loop-invariant:6:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 31,
+    "checked": 34,
+    "hole": 4
+   },
+   "rule_holes": 4,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardqsp:109:bound-function:6:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 40,
+    "checked": 37
+   },
+   "rule_holes": 4,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "hubbardqsp:128:bound-function:7:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 42,
+    "checked": 37
+   },
+   "rule_holes": 2,
+   "hole_causes": [
+    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
+   "id": "qftloop:10:loop-invariant:1:inv-missing",
+   "after": "(none)",
+   "vc_status": {
+    "hole": 1
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no loop invariant given",
+    "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "id": "iqft:22:loop-invariant:3:inv-drop-conjunct-1",
+   "after": "(true, Lad(2 − s, s − r, x0, x1, x2))",
+   "error_class": "HoleError",
+   "raised_in": "generator/qhlgen.py:embed",
+   "last_project_frame": "generator/qhlgen.py:embed",
+   "message": "q[-1] is not a qubit of this program"
+  },
+  {
+   "id": "iqft:23:loop-invariant:3:inv-weaken-conjunct-1",
+   "after": "(s ≤ 3, Lad(2 − s, s − r, x0, x1, x2))",
+   "error_class": "HoleError",
+   "raised_in": "generator/qhlgen.py:embed",
+   "last_project_frame": "generator/qhlgen.py:embed",
+   "message": "q[-1] is not a qubit of this program"
+  },
+  {
+   "id": "qpe:48:loop-invariant:5:inv-drop-conjunct-1",
+   "after": "(true, Lad(2 − s, s − r, x0, x1, x2))",
+   "error_class": "HoleError",
+   "raised_in": "generator/qhlgen.py:embed",
+   "last_project_frame": "generator/qhlgen.py:embed",
+   "message": "q[-1] is not a qubit of this program"
+  },
+  {
+   "id": "qpe:49:loop-invariant:5:inv-weaken-conjunct-1",
+   "after": "(s ≤ 3, Lad(2 − s, s − r, x0, x1, x2))",
+   "error_class": "HoleError",
+   "raised_in": "generator/qhlgen.py:embed",
+   "last_project_frame": "generator/qhlgen.py:embed",
+   "message": "q[-1] is not a qubit of this program"
+  },
+  {
+   "id": "bk:8:loop-invariant:1:inv-shift-counter-quantum-1",
+   "after": "(0 ≤ l ∧ l ≤ 2, J(l − 1))",
+   "error_class": "HoleError",
+   "raised_in": "generator/qhlgen.py:embed",
+   "last_project_frame": "generator/qhlgen.py:embed",
+   "message": "q[0.75], q[1.0] is not a qubit of this program"
+  },
+  {
+   "id": "bk:27:loop-invariant:2:inv-shift-counter-quantum-1",
+   "after": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k − 1))",
+   "error_class": "HoleError",
+   "raised_in": "generator/qhlgen.py:embed",
+   "last_project_frame": "generator/qhlgen.py:embed",
+   "message": "q[-4], q[-3] is not a qubit of this program"
+  },
+  {
+   "id": "hubbardlcu:31:loop-invariant:3:inv-drop-conjunct-2",
+   "after": "(0 ≤ c ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "error_class": "ValueError",
+   "raised_in": "generator/qhlgen.py:gate",
+   "last_project_frame": "generator/qhlgen.py:gate",
+   "message": "list.index(x): x not in list"
+  },
+  {
+   "id": "hubbardlcu:35:loop-invariant:3:inv-weaken-conjunct-2",
+   "after": "(0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
+   "error_class": "ValueError",
+   "raised_in": "generator/qhlgen.py:gate",
+   "last_project_frame": "generator/qhlgen.py:gate",
+   "message": "list.index(x): x not in list"
+  },
+  {
+   "id": "hubbardlcu:39:loop-invariant:3:inv-classical-true",
+   "after": "(true, Mid(c, i))",
+   "error_class": "ValueError",
+   "raised_in": "generator/qhlgen.py:gate",
+   "last_project_frame": "generator/qhlgen.py:gate",
+   "message": "list.index(x): x not in list"
+  },
+  {
+   "id": "hubbardqsp:8:loop-invariant:1:inv-shift-counter-quantum-1",
+   "after": "(0 ≤ c ∧ c ≤ 1, BJ(c − 1))",
+   "error_class": "ValueError",
+   "raised_in": "generator/examples/hubbardlcu.py:on",
+   "last_project_frame": "generator/examples/hubbardlcu.py:on",
+   "message": "list.index(x): x not in list"
+  },
+  {
+   "id": "hubbardqsp:27:loop-invariant:2:inv-shift-counter-quantum-1",
+   "after": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i − 1))",
+   "error_class": "ValueError",
+   "raised_in": "generator/examples/hubbardlcu.py:on",
+   "last_project_frame": "generator/examples/hubbardlcu.py:on",
+   "message": "list.index(x): x not in list"
+  },
+  {
+   "id": "hubbardqsp:90:loop-invariant:6:inv-drop-conjunct-4",
+   "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "error_class": "ValueError",
+   "raised_in": "generator/qhlgen.py:gate",
+   "last_project_frame": "generator/qhlgen.py:gate",
+   "message": "list.index(x): x not in list"
+  },
+  {
+   "id": "hubbardqsp:96:loop-invariant:6:inv-weaken-conjunct-4",
+   "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
+   "error_class": "ValueError",
+   "raised_in": "generator/qhlgen.py:gate",
+   "last_project_frame": "generator/qhlgen.py:gate",
+   "message": "list.index(x): x not in list"
+  },
+  {
+   "id": "hubbardqsp:100:loop-invariant:6:inv-classical-true",
+   "after": "(true, Mid(k, c, i))",
+   "error_class": "ValueError",
+   "raised_in": "generator/qhlgen.py:gate",
+   "last_project_frame": "generator/qhlgen.py:gate",
+   "message": "list.index(x): x not in list"
+  }
+ ],
+ "timeouts": [
+  {
+   "id": "rus:10:bound-function:1:bound-missing",
+   "after": "(none)"
+  },
+  {
+   "id": "bk:6:loop-invariant:1:inv-quantum-I",
+   "after": "(0 ≤ l ∧ l ≤ 2, I)"
+  },
+  {
+   "id": "bk:14:bound-function:1:bound-missing",
+   "after": "(none)"
+  },
+  {
+   "id": "bk:25:loop-invariant:2:inv-quantum-I",
+   "after": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, I)"
+  }
+ ],
+ "tested_only": [],
+ "time": {
+  "generate_total_s": 1322.5001556263305,
+  "generate_median_s": 1.851294624619186,
+  "generate_max_s": 10.236219000071287,
+  "process_total_s": 1872.0700166141614
+ },
+ "sanity": {
+  "base_equals_table1": {
+   "qft": true,
+   "rus": true,
+   "bell": true,
+   "parh": true,
+   "cluster": true,
+   "qftq": true,
+   "iqft": true,
+   "qpe": true,
+   "trotter": true,
+   "bk": true,
+   "hubbardlcu": true,
+   "hubbardqsp": true,
+   "tgate": true,
+   "qftloop": true
+  },
+  "base_totals": {
+   "rule_applications": 488,
+   "vc": 285,
+   "checked": 212,
+   "tested": 73
+  },
+  "table1_totals": {
+   "rule_applications": 488,
+   "vc": 285,
+   "checked": 212,
+   "tested": 73
+  },
+  "base_totals_equal": true,
+  "broken_versions": {
+   "rus-noinv": {
+    "known": {
+     "hole": 1
+    },
+    "script": {
+     "rule_applications": 4,
+     "vc": 1,
+     "vc_status": {
+      "hole": 1
+     }
+    },
+    "script_matches_known": true,
+    "mutant": "rus:6:loop-invariant:1:inv-missing",
+    "mutant_marks": {
+     "rule_applications": 4,
+     "vc": 1,
+     "vc_status": {
+      "hole": 1
+     }
+    },
+    "mutant_matches_script": true
+   },
+   "rus-wronginv": {
+    "known": {
+     "fails": 2,
+     "checked": 2
+    },
+    "script": {
+     "rule_applications": 15,
+     "vc": 4,
+     "vc_status": {
+      "fails": 2,
+      "checked": 2
+     }
+    },
+    "script_matches_known": true,
+    "mutant": "rus:5:loop-invariant:1:inv-quantum-swap",
+    "mutant_marks": {
+     "rule_applications": 15,
+     "vc": 4,
+     "vc_status": {
+      "fails": 2,
+      "checked": 2
+     }
+    },
+    "mutant_matches_script": true
+   },
+   "qft-wrongassert": {
+    "known": {
+     "checked": 4,
+     "fails": 2
+    },
+    "script": {
+     "rule_applications": 14,
+     "vc": 6,
+     "vc_status": {
+      "checked": 4,
+      "fails": 2
+     }
+    },
+    "script_matches_known": true,
+    "mutant": "qft:10:intermediate-assertion:3:assert-next",
+    "mutant_marks": {
+     "rule_applications": 14,
+     "vc": 6,
+     "vc_status": {
+      "checked": 4,
+      "fails": 2
+     }
+    },
+    "mutant_matches_script": true
+   },
+   "qftloop-loose": {
+    "known": {
+     "checked": 5,
+     "fails": 2
+    },
+    "script": {
+     "rule_applications": 10,
+     "vc": 7,
+     "vc_status": {
+      "checked": 5,
+      "fails": 2
+     }
+    },
+    "script_matches_known": true,
+    "mutant": null
+   }
+  }
+ },
+ "limit_s": 120
+}

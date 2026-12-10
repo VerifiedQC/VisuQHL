@@ -249,6 +249,7 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
 .concl { padding: 2px 6px; white-space: nowrap; }
 .j { white-space: nowrap; }
 #auto .alab .cpart { fill: #185fa5; }
+#auto .alab.halo, #auto .alab.halo .cpart { fill: none; }  /* the halo layer drawn under all labels */
 
 /* small buttons in a header: Run (Program pane), Export (page header) and the buttons of the LaTeX dialog */
 .xbtn { padding: 1px 8px; font-size: 12px; color: var(--ink); border: 1px solid #c8c8c2; background: #fff; border-radius: 5px; cursor: pointer; white-space: nowrap; }

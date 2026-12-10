@@ -1,0 +1,102 @@
+annotations 70, mutants generated 500, run 467, not run 33 (duplicate 5, not applicable 18, unchanged 10); time limit 120 s per mutant
+
+columns: run = mutants run; hole = hole only; proof = still a proof, total correctness; part. = still a proof, partial
+correctness only (Rule-Loop-par); tested = tested only (exact example); t/o = timeout
+                                    run  fails  hole  proof part. tested error   t/o
+all                                 467    300    41     90    18      0    14     4
+
+by annotation kind
+loop invariant                      310    182    29     83     0      0    14     2
+bound function                      128     96    12      0    18      0     0     2
+intermediate assertion               29     22     0      7     0      0     0     0
+
+by operator
+assert-next                           6      5     0      1     0      0     0     0
+assert-previous                       6      6     0      0     0      0     0     0
+assert-shift-argument+1               5      5     0      0     0      0     0     0
+assert-true-I                         6      6     0      0     0      0     0     0
+assert-missing                        6      0     0      6     0      0     0     0
+inv-quantum-I                        32     30     0      0     0      0     0     2
+inv-quantum-swap                     32     32     0      0     0      0     0     0
+inv-missing                          32      3    29      0     0      0     0     0
+bound-constant-0                     32     32     0      0     0      0     0     0
+bound-counter                        32     32     0      0     0      0     0     0
+bound-minus-1                        32     32     0      0     0      0     0     0
+bound-missing                        32      0    12      0    18      0     0     2
+inv-shift-counter-quantum+1          31     31     0      0     0      0     0     0
+inv-shift-counter-quantum-1          31     27     0      0     0      0     4     0
+inv-drop-conjunct-k                  59     16     0     39     0      0     4     0
+inv-weaken-conjunct-k                59     16     0     39     0      0     4     0
+inv-shift-counter-classical          17     17     0      0     0      0     0     0
+inv-classical-true                   17     10     0      5     0      0     2     0
+
+by example
+qft                                  25     20     0      5     0      0     0     0
+rus                                   7      5     1      0     0      0     0     1
+bell                                  0      0     0      0     0      0     0     0
+parh                                  9      7     1      0     1      0     0     0
+cluster                              18     14     2      0     2      0     0     0
+qftq                                 29     21     4      2     2      0     0     0
+iqft                                 29     21     4      0     2      0     2     0
+qpe                                  51     39     6      0     4      0     2     0
+trotter (numeric)                    57     35     4     17     1      0     0     0
+bk                                   34     15     3     11     0      0     2     3
+hubbardlcu (numeric)                 64     38     5     15     3      0     3     0
+hubbardqsp (numeric)                129     77    10     35     2      0     5     0
+tgate                                 0      0     0      0     0      0     0     0
+qftloop                              15      8     1      5     1      0     0     0
+
+not still a proof: 359, of which with a counterexample (fails): 300 (83.6 %)
+
+still a proof: 108
+    81  classical part of an invariant changed, equivalent to the original under the declared ranges (Z3)
+    18  bound function removed from an outermost loop: Rule-Loop-par, partial correctness
+     6  assert-missing
+     2  classical part of an invariant changed, weaker than the original under the declared ranges (Z3)
+     1  assert-next
+        qft:4:intermediate-assertion:1:assert-missing: (true, P1(j1, j2, j3)) -> (none)
+        qft:9:intermediate-assertion:2:assert-missing: (true, Q1(j1, j2, j3)) -> (none)
+        qft:14:intermediate-assertion:3:assert-missing: (true, Q1P2(j1, j2, j3)) -> (none)
+        qft:19:intermediate-assertion:4:assert-missing: (true, Q1Q2(j1, j2, j3)) -> (none)
+        qft:24:intermediate-assertion:5:assert-missing: (true, Bs(j1, j2, j3)) -> (none)
+        qftq:11:loop-invariant:2:inv-drop-conjunct-1: (s < 3, Lad(s, r, x0, x1, x2)) -> (true, Lad(s, r, x0, x1, x2))
+        qftq:12:loop-invariant:2:inv-weaken-conjunct-1: (s < 3, Lad(s, r, x0, x1, x2)) -> (s ≤ 3, Lad(s, r, x0, x1, x2))
+        trotter:53:intermediate-assertion:1:assert-next: (true, PF) -> (true, Post)
+        trotter:57:intermediate-assertion:1:assert-missing: (true, PF) -> (none)
+hole only: 41
+    29  no loop invariant given
+    12  no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this 
+removed annotation with a failing condition besides the hole: 3
+        trotter:48:loop-invariant:3:inv-missing: {'tested': 8, 'checked': 3, 'hole': 2, 'fails': 1}; (0 ≤ i ∧ i ≤ 2 ∧ i < 2 ∧ 2 − i = z2, I) |= (0 ≤ i ∧ i < 2 ∧ 0 ≤ 0 ∧ 0 ≤ 3, c|A_0 W^i psi><.|)
+        hubbardqsp:82:loop-invariant:5:inv-missing: {'tested': 28, 'checked': 30, 'hole': 2, 'fails': 1}; (0 ≤ k ∧ k ≤ 2 ∧ k < 2 ∧ 2 − k = z3, I) |= (0 ≤ k ∧ k < 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5, phase(phi_k)†(X†(|prep_k,0><.|)X)phase(phi_k))
+        hubbardqsp:124:loop-invariant:7:inv-missing: {'tested': 38, 'checked': 32, 'hole': 2, 'fails': 1}; (0 ≤ k ∧ k ≤ 2 ∧ k < 2 ∧ 2 − k = z5, I) |= (0 ≤ k ∧ k < 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5, phase(phi_k)†(X†(|prep_k,0><.|)X)phase(phi_k))
+error: 14
+        iqft:22:loop-invariant:3:inv-drop-conjunct-1: (true, Lad(2 − s, s − r, x0, x1, x2)): HoleError (by the generator): q[-1] is not a qubit of this program
+        iqft:23:loop-invariant:3:inv-weaken-conjunct-1: (s ≤ 3, Lad(2 − s, s − r, x0, x1, x2)): HoleError (by the generator): q[-1] is not a qubit of this program
+        qpe:48:loop-invariant:5:inv-drop-conjunct-1: (true, Lad(2 − s, s − r, x0, x1, x2)): HoleError (by the generator): q[-1] is not a qubit of this program
+        qpe:49:loop-invariant:5:inv-weaken-conjunct-1: (s ≤ 3, Lad(2 − s, s − r, x0, x1, x2)): HoleError (by the generator): q[-1] is not a qubit of this program
+        bk:8:loop-invariant:1:inv-shift-counter-quantum-1: (0 ≤ l ∧ l ≤ 2, J(l − 1)): HoleError (in the example script): q[0.75], q[1.0] is not a qubit of this program
+        bk:27:loop-invariant:2:inv-shift-counter-quantum-1: (0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k − 1)): HoleError (in the example script): q[-4], q[-3] is not a qubit of this program
+        hubbardlcu:31:loop-invariant:3:inv-drop-conjunct-2: (0 ≤ c ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i)): ValueError (by the generator): list.index(x): x not in list
+        hubbardlcu:35:loop-invariant:3:inv-weaken-conjunct-2: (0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i)): ValueError (by the generator): list.index(x): x not in list
+        hubbardlcu:39:loop-invariant:3:inv-classical-true: (true, Mid(c, i)): ValueError (by the generator): list.index(x): x not in list
+        hubbardqsp:8:loop-invariant:1:inv-shift-counter-quantum-1: (0 ≤ c ∧ c ≤ 1, BJ(c − 1)): ValueError (in the example script): list.index(x): x not in list
+        hubbardqsp:27:loop-invariant:2:inv-shift-counter-quantum-1: (0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i − 1)): ValueError (in the example script): list.index(x): x not in list
+        hubbardqsp:90:loop-invariant:6:inv-drop-conjunct-4: (0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i)): ValueError (by the generator): list.index(x): x not in list
+        hubbardqsp:96:loop-invariant:6:inv-weaken-conjunct-4: (0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i)): ValueError (by the generator): list.index(x): x not in list
+        hubbardqsp:100:loop-invariant:6:inv-classical-true: (true, Mid(k, c, i)): ValueError (by the generator): list.index(x): x not in list
+timeout: 4
+        rus:10:bound-function:1:bound-missing: N ∸ k -> (none)
+        bk:6:loop-invariant:1:inv-quantum-I: (0 ≤ l ∧ l ≤ 2, J(l)) -> (0 ≤ l ∧ l ≤ 2, I)
+        bk:14:bound-function:1:bound-missing: 2 − l -> (none)
+        bk:25:loop-invariant:2:inv-quantum-I: (0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k)) -> (0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, I)
+
+time: generate total 1322.5 s, median 1.85 s, max 10.2 s (runs that finished); all processes 1872.1 s
+
+sanity checks
+  base marks equal to Table 1 for every example: True 
+  base totals {'rule_applications': 488, 'vc': 285, 'checked': 212, 'tested': 73}; Table 1 {'rule_applications': 488, 'vc': 285, 'checked': 212, 'tested': 73}; equal: True
+  rus-noinv: known {'hole': 1}; as the script derives it {'hole': 1} (matches: True); coinciding mutant rus:6:loop-invariant:1:inv-missing {'hole': 1} (same marks: True)
+  rus-wronginv: known {'fails': 2, 'checked': 2}; as the script derives it {'fails': 2, 'checked': 2} (matches: True); coinciding mutant rus:5:loop-invariant:1:inv-quantum-swap {'fails': 2, 'checked': 2} (same marks: True)
+  qft-wrongassert: known {'checked': 4, 'fails': 2}; as the script derives it {'checked': 4, 'fails': 2} (matches: True); coinciding mutant qft:10:intermediate-assertion:3:assert-next {'checked': 4, 'fails': 2} (same marks: True)
+  qftloop-loose: known {'checked': 5, 'fails': 2}; as the script derives it {'checked': 5, 'fails': 2} (matches: True); no coinciding mutant
