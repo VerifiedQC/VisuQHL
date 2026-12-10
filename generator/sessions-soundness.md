@@ -1,6 +1,6 @@
-# Soundness of the session analysis
+# Soundness of the locus analysis
 
-This note states what the Γ column guarantees and proves it. It is about `sessions.py` in this folder, and line numbers refer to that file. The analysis is `session_types` without a simulation: `Typer.run` from the declared input (lines 1063–1065). The comparison with a simulation (`check`) plays no part in the proof.
+This note states what the Γ column guarantees and proves it. It is about `sessions.py` in this folder, and line numbers refer to that file. Identifiers in the code keep the word "session" for a locus, as in `session_types` and `Lattice.session`. The analysis is `session_types` without a simulation: `Typer.run` from the declared input (lines 1063–1065). The comparison with a simulation (`check`) plays no part in the proof.
 
 ## 1. Definitions
 
@@ -45,17 +45,17 @@ The analysis records environments under rows (`Typer._record`, line 478). A conf
 
 ### Types and environments
 
-Indices are polynomials in the input bits (class `Ix`, line 224). A Nor index $b$ has integer coefficients; a Had index $r$ has real coefficients (SymPy numbers) and is a phase in turns. The types are $\mathrm{Nor}(b)$, $\mathrm{Nor}$, $\mathrm{Had}(r)$, $\mathrm{Had}$ and $\mathrm{CH}$. An environment $\Gamma$ is a partition of the qubits into sessions, each with a type. In the code it is a tuple of pairs (qubits, (name, index)), with index `None` for a type without index. A Nor or Had session has one qubit (`Lattice.canon`, lines 356–368).
+Indices are polynomials in the input bits (class `Ix`, line 224). A Nor index $b$ has integer coefficients; a Had index $r$ has real coefficients (SymPy numbers) and is a phase in turns. The types are $\mathrm{Nor}(b)$, $\mathrm{Nor}$, $\mathrm{Had}(r)$, $\mathrm{Had}$ and $\mathrm{EN}$. An environment $\Gamma$ is a partition of the qubits into loci, each with a type. In the code it is a tuple of pairs (qubits, (name, index)), with index `None` for a type without index. A Nor or Had locus has one qubit (`Lattice.canon`, lines 356–368).
 
-For a session $\kappa$ the type $\tau$ denotes a set $[\![\tau]\!]_\kappa$ of nonzero vectors on $\kappa$. In each line, $\lambda$ ranges over the nonzero complex numbers:
+For a locus $\kappa$ the type $\tau$ denotes a set $[\![\tau]\!]_\kappa$ of nonzero vectors on $\kappa$. In each line, $\lambda$ ranges over the nonzero complex numbers:
 
 $$[\![\mathrm{Nor}(b)]\!] = \{\lambda|b(\beta)\rangle\}, \qquad [\![\mathrm{Nor}]\!] = \{\lambda|0\rangle, \lambda|1\rangle\},$$
 $$[\![\mathrm{Had}(r)]\!] = \{\lambda(|0\rangle + e^{2\pi i r(\beta)}|1\rangle)\}, \qquad [\![\mathrm{Had}]\!] = \{\lambda(|0\rangle + e^{i\varphi}|1\rangle) : \varphi \in \mathbb{R}\},$$
-$$[\![\mathrm{CH}]\!]_\kappa = \mathbb{C}^{2^{|\kappa|}} \setminus \{0\}.$$
+$$[\![\mathrm{EN}]\!]_\kappa = \mathbb{C}^{2^{|\kappa|}} \setminus \{0\}.$$
 
-$[\![\mathrm{Nor}(b)]\!]$ is empty when $b(\beta) \notin \{0, 1\}$. Global phases are not tracked, since every set is closed under nonzero scalars. The relative phase of a Had qubit is its index. A vector $\psi$ satisfies $\Gamma$, written $\psi \models \Gamma$, when $\psi = \bigotimes_{(\kappa, \tau) \in \Gamma} \varphi_\kappa$ with $\varphi_\kappa \in [\![\tau]\!]_\kappa$. The tensor product places each factor on the qubits of its session.
+$[\![\mathrm{Nor}(b)]\!]$ is empty when $b(\beta) \notin \{0, 1\}$. Global phases are not tracked, since every set is closed under nonzero scalars. The relative phase of a Had qubit is its index. A vector $\psi$ satisfies $\Gamma$, written $\psi \models \Gamma$, when $\psi = \bigotimes_{(\kappa, \tau) \in \Gamma} \varphi_\kappa$ with $\varphi_\kappa \in [\![\tau]\!]_\kappa$. The tensor product places each factor on the qubits of its locus.
 
-The order $\Gamma \sqsubseteq \Gamma'$ holds when every session of $\Gamma'$ is a union of sessions of $\Gamma$, and a single-qubit session $\{q\}$ of $\Gamma'$ has a type at least the type of $q$ in $\Gamma$. Types are ordered by $\mathrm{Nor}(b) \sqsubseteq \mathrm{Nor} \sqsubseteq \mathrm{CH}$ and $\mathrm{Had}(r) \sqsubseteq \mathrm{Had} \sqsubseteq \mathrm{CH}$. This order is the subtyping of the module docstring, extended to partitions.
+The order $\Gamma \sqsubseteq \Gamma'$ holds when every locus of $\Gamma'$ is a union of loci of $\Gamma$, and a single-qubit locus $\{q\}$ of $\Gamma'$ has a type at least the type of $q$ in $\Gamma$. Types are ordered by $\mathrm{Nor}(b) \sqsubseteq \mathrm{Nor} \sqsubseteq \mathrm{EN}$ and $\mathrm{Had}(r) \sqsubseteq \mathrm{Had} \sqsubseteq \mathrm{EN}$. This order is the subtyping of the module docstring, extended to partitions.
 
 ### The analysis
 
@@ -71,10 +71,10 @@ This has the form of Qafny's type soundness (Li et al., Theorem 2): a state that
 
 Corollary. Let $c$ be reached at row $\ell$ and let $\Gamma = A[\ell][\mathrm{key}(c)]$.
 
-1. Two qubits in different sessions of $\Gamma$ are not entangled in $c$. The state of $c$ is a product of one state per session. A mixture of such configurations is separable, but it can be classically correlated. An example is the two branches of a measurement whose outcome variable has no range.
+1. Two qubits in different loci of $\Gamma$ are not entangled in $c$. The state of $c$ is a product of one state per locus. A mixture of such configurations is separable, but it can be classically correlated. An example is the two branches of a measurement whose outcome variable has no range.
 2. A qubit typed $\mathrm{Nor}(b)$ is in the state $|b(\beta)\rangle$, and a qubit typed $\mathrm{Had}(r)$ is in the state $(|0\rangle + e^{2\pi i r(\beta)}|1\rangle)/\sqrt 2$. Both hold up to a global phase. A qubit typed $\mathrm{Nor}$ is in a basis state. A qubit typed $\mathrm{Had}$ is in an equal superposition.
 
-Proof. Both follow from $\psi \models \Gamma$. The factor of a single-qubit session is the qubit's state up to a scalar.
+Proof. Both follow from $\psi \models \Gamma$. The factor of a single-qubit locus is the qubit's state up to a scalar.
 
 The viewer's row for a line $\ell$ shows $A[\ell][e]$ for the first key $e$ that reached $\ell$. A `fi`, `od` or `post` row shows the join over the keys of the first pass (`_row_envs` and `_row_gamma`, lines 991–1010). The corollary holds for the configurations with these keys.
 
@@ -82,11 +82,11 @@ The viewer's row for a line $\ell$ shows $A[\ell][e]$ for the first key $e$ that
 
 Lemma 1 (weakening). If $\psi \models \Gamma$ and $\Gamma \sqsubseteq \Gamma'$, then $\psi \models \Gamma'$.
 
-Proof. Group the factors of $\Gamma$ by the sessions of $\Gamma'$. A tensor product of nonzero vectors is nonzero, so it lies in $[\![\mathrm{CH}]\!]$. For a single-qubit session the denotations are nested: $[\![\mathrm{Nor}(b)]\!] \subseteq [\![\mathrm{Nor}]\!] \subseteq [\![\mathrm{CH}]\!]$, and likewise for Had.
+Proof. Group the factors of $\Gamma$ by the loci of $\Gamma'$. A tensor product of nonzero vectors is nonzero, so it lies in $[\![\mathrm{EN}]\!]$. For a single-qubit locus the denotations are nested: $[\![\mathrm{Nor}(b)]\!] \subseteq [\![\mathrm{Nor}]\!] \subseteq [\![\mathrm{EN}]\!]$, and likewise for Had.
 
 Lemma 2 (join). Let $\Gamma$ be `join(Γ1, Γ2)` (lines 377–398). Then $\Gamma_1 \sqsubseteq \Gamma$ and $\Gamma_2 \sqsubseteq \Gamma$.
 
-Proof. The union-find merges the sessions of both arguments, so each block is a union of sessions of each. A block of two or more qubits gets CH. A single-qubit block is a session in both arguments. Its type is `tjoin` of the two types (lines 339–344). `tjoin` returns $a$ when $a = b$ as SymPy expressions, the name without index when the names agree, and CH otherwise. Each result is at least both arguments. The cases `g1 is None` and `g1 == g2` return an argument.
+Proof. The union-find merges the loci of both arguments, so each block is a union of loci of each. A block of two or more qubits gets EN. A single-qubit block is a locus in both arguments. Its type is `tjoin` of the two types (lines 339–344). `tjoin` returns $a$ when $a = b$ as SymPy expressions, the name without index when the names agree, and EN otherwise. Each result is at least both arguments. The cases `g1 is None` and `g1 == g2` return an argument.
 
 Lemma 3 (evaluation). Let $c = (\sigma, W, \psi)$ and $e = \mathrm{key}(c)$.
 
@@ -107,13 +107,13 @@ Lemma 4 (keys). Let $c'$ be a successor of $c$ and $e = \mathrm{key}(c)$.
 
 Fix $\psi \models \Gamma$ and assume A1. Write $\mathrm{Bl}_i^v(V)$ for `block(V, i, v)` (line 161), the block of $V$ with position $i$ fixed to $v$.
 
-Lemma 5 (G-Ctrl). Consider the loop of `_gate` at lines 624–645. Let $R$ be the qubits at the positions `pos`, and let `branches` be pairs $(c_k, V_k)$. Before and after each pass the following holds. Every qubit of $\bar q$ outside $R$ is a single-qubit Nor session of $\Gamma$. Each $V_k$ is unitary. There is a $k^*$ with $U_{\bar q}\psi = (V_{k^*})_R\psi$. Either every $c_k$ is `None`, or $c_{k^*}(\beta) = 1$ and $c_k(\beta) = 0$ for every $k \ne k^*$.
+Lemma 5 (G-Ctrl). Consider the loop of `_gate` at lines 624–645. Let $R$ be the qubits at the positions `pos`, and let `branches` be pairs $(c_k, V_k)$. Before and after each pass the following holds. Every qubit of $\bar q$ outside $R$ is a single-qubit Nor locus of $\Gamma$. Each $V_k$ is unitary. There is a $k^*$ with $U_{\bar q}\psi = (V_{k^*})_R\psi$. Either every $c_k$ is `None`, or $c_{k^*}(\beta) = 1$ and $c_k(\beta) = 0$ for every $k \ne k^*$.
 
-Proof. At the start there is one pair $(1, U)$ and $R = \bar q$. In the exact case the condition is 1; in the numeric case it is `None` (line 622). A pass drops the qubit $p$ at position $i$ of $R$. Its type is $\mathrm{Nor}(b)$ or $\mathrm{Nor}$, so $p$ is a single-qubit session (`type_of`, line 373, gives CH for a qubit inside a larger session). Every $V_k$ is block-diagonal at $i$ (`is_control`, line 155): $V_k = |0\rangle\langle 0|_p \otimes \mathrm{Bl}_i^0 + |1\rangle\langle 1|_p \otimes \mathrm{Bl}_i^1$. A block of a block-diagonal unitary is unitary. Since $\psi \models \Gamma$, $\psi = \lambda|v_0\rangle_p \otimes \chi$ with $v_0 = b(\beta)$, or with some $v_0$ if there is no index. Then
+Proof. At the start there is one pair $(1, U)$ and $R = \bar q$. In the exact case the condition is 1; in the numeric case it is `None` (line 622). A pass drops the qubit $p$ at position $i$ of $R$. Its type is $\mathrm{Nor}(b)$ or $\mathrm{Nor}$, so $p$ is a single-qubit locus (`type_of`, line 373, gives EN for a qubit inside a larger locus). Every $V_k$ is block-diagonal at $i$ (`is_control`, line 155): $V_k = |0\rangle\langle 0|_p \otimes \mathrm{Bl}_i^0 + |1\rangle\langle 1|_p \otimes \mathrm{Bl}_i^1$. A block of a block-diagonal unitary is unitary. Since $\psi \models \Gamma$, $\psi = \lambda|v_0\rangle_p \otimes \chi$ with $v_0 = b(\beta)$, or with some $v_0$ if there is no index. Then
 $$(V_{k^*})_R\,\psi = \lambda|v_0\rangle_p \otimes (\mathrm{Bl}_i^{v_0}(V_{k^*}))_{R \setminus p}\,\chi = (\mathrm{Bl}_i^{v_0}(V_{k^*}))_{R \setminus p}\,\psi .$$
 The new pairs are $(c_k \cdot (1 - b), \mathrm{Bl}_i^0)$ and $(c_k \cdot b, \mathrm{Bl}_i^1)$. The products are taken by `Ix.bit`, which is exact on $\{0,1\}$ because $x^2 = x$ there. At $\beta$ the pair from $k^*$ and $v_0$ has the value 1 and every other pair has 0. A pair whose condition is the zero polynomial is dropped (line 637). It has the value 0, so it is never the pair from $k^*$. With $b$ unknown the conditions become `None`. In the numeric case the pairs hold blocks of the three samples. There $V_{k^*}$ stands for the block of the actual matrix that the same control values select. By A4 it has every property that all sample blocks have.
 
-The loop stops when one qubit is left or no qubit is a control, so $R$ is never empty (line 647 is not reached). The rules below change only sessions that meet $R$. Each dropped control keeps its session and its factor $\lambda|v_0\rangle$. The control's type, $\mathrm{Nor}(b)$, is therefore still right.
+The loop stops when one qubit is left or no qubit is a control, so $R$ is never empty (line 647 is not reached). The rules below change only loci that meet $R$. Each dropped control keeps its locus and its factor $\lambda|v_0\rangle$. The control's type, $\mathrm{Nor}(b)$, is therefore still right.
 
 Lemma 6 (one qubit, `_one`, lines 534–566). Let $V$ be a $2 \times 2$ unitary and $\varphi \in [\![t]\!]$. Then $V\varphi$ lies in the denotation of the type `_one(V, t)`.
 
@@ -122,54 +122,54 @@ Proof. In the numeric case `known` is false and no index is produced. The argume
 1. Assume `basis_map(V)` (line 167). Every column has exactly one entry not proved zero. If $V_{10}$ is proved zero, column 0 is $(u_0, 0)$, and the columns are orthonormal, so $V = \mathrm{diag}(u_0, u_1)$. Otherwise $V_{00}$ is proved zero, so column 0 is $(0, v_{10})$ and $V$ is anti-diagonal. The nonzero entries have modulus 1.
    - A diagonal $V$ maps $|b\rangle$ to $u_b|b\rangle$. It maps $|0\rangle + w|1\rangle$ to $u_0(|0\rangle + (u_1/u_0)w|1\rangle)$, which is $\mathrm{Had}(r + d)$ with $d = \arg(u_1/u_0)/2\pi$.
    - An anti-diagonal $V$ maps $|b\rangle$ to $v|1 - b\rangle$. It maps $|0\rangle + w|1\rangle$ with $|w| = 1$ to $v_{01}w(|0\rangle + (v_{10}/v_{01})\bar w|1\rangle)$, which is $\mathrm{Had}(d - r)$ with $d = \arg(v_{10}/v_{01})/2\pi$.
-   - `_turns` (line 206) returns $d$ only for an exact number. Otherwise the result is Had without index. CH stays CH (line 552).
+   - `_turns` (line 206) returns $d$ only for an exact number. Otherwise the result is Had without index. EN stays EN (line 552).
 2. Assume `hadamard_like(V)` (line 173): $|V_{jk}|^2 = 1/2$ is proved for all entries.
    - $V|b\rangle = V_{0b}(|0\rangle + (V_{1b}/V_{0b})|1\rangle)$, which is Had with phase $f_b = \arg(V_{1b}/V_{0b})/2\pi$. The code's $(1 - b)f_0 + b f_1$ equals $f_{b(\beta)}$ at $\beta$ (line 558). Unitarity is not needed here.
    - For $\mathrm{Had}(r)$, let $w = V_{01}/V_{00}$, so $|w| = 1$. Orthogonality of the columns gives $V_{00}\bar V_{01} + V_{10}\bar V_{11} = 0$. Hence $V_{11} = -wV_{10}$ and $V = D\,K\,\mathrm{diag}(1, w)$ with $D = \mathrm{diag}(V_{00}, V_{10})$ and $K = \begin{pmatrix}1 & 1\\ 1 & -1\end{pmatrix}$.
    - Then $V(|0\rangle + e^{2\pi i r}|1\rangle) = D K (|0\rangle + e^{2\pi i s}|1\rangle)$ with $s = r + d$ and $d = \arg w/2\pi$. Also $K(|0\rangle + e^{2\pi i s}|1\rangle) = (1 + e^{2\pi i s})|0\rangle + (1 - e^{2\pi i s})|1\rangle$. This is $2|0\rangle$ for $s \equiv 0$ and $2|1\rangle$ for $s \equiv \frac12 \pmod 1$.
-   - `half_bit(s)` (line 278) returns $b'$ only if $2s$ has integer coefficients. Then $2s(\beta)$ is an integer, and $b'(\beta) = 2s(\beta) \bmod 2$, because `from_table` interpolates exactly on $\{0,1\}$. So $s(\beta) \equiv b'(\beta)/2$, and $V\varphi = 2\lambda D|b'(\beta)\rangle$, which is $\mathrm{Nor}(b')$. In every other case the result is CH.
-3. Any other gate gives CH.
+   - `half_bit(s)` (line 278) returns $b'$ only if $2s$ has integer coefficients. Then $2s(\beta)$ is an integer, and $b'(\beta) = 2s(\beta) \bmod 2$, because `from_table` interpolates exactly on $\{0,1\}$. So $s(\beta) \equiv b'(\beta)/2$, and $V\varphi = 2\lambda D|b'(\beta)\rangle$, which is $\mathrm{Nor}(b')$. In every other case the result is EN.
+3. Any other gate gives EN.
 
 `Ix.phase` (line 258) changes rational coefficients by integers. The monomials are 0 or 1 at $\beta$, so the value changes by an integer, which is invisible mod 1.
 
 Lemma 7 (`_combine`, lines 568–582). Let $\varphi \in [\![t]\!]$, let $t_k$ be the type `_one(V_k, t)` for each branch, and let $k^*$ be as in Lemma 5. Then $V_{k^*}\varphi$ lies in the type that `_combine` returns for the pairs $(c_k, t_k)$.
 
-Proof. Assume the names differ or one is CH. The fold of `tjoin` is at least every $t_k$ (Lemma 2). Assume all names are equal and all conditions and indices are known. Then $\sum_k c_k i_k$ evaluates to $i_{k^*}(\beta)$ by Lemma 5, and `bit` and `phase` keep the value (mod 1 for a phase). Otherwise the index is kept only when all indices are equal, so it is $i_{k^*}$.
+Proof. Assume the names differ or one is EN. The fold of `tjoin` is at least every $t_k$ (Lemma 2). Assume all names are equal and all conditions and indices are known. Then $\sum_k c_k i_k$ evaluates to $i_{k^*}(\beta)$ by Lemma 5, and `bit` and `phase` keep the value (mod 1 for a phase). Otherwise the index is kept only when all indices are equal, so it is $i_{k^*}$.
 
 Lemma 8 (the rules after G-Ctrl). Let $\Gamma'$ be the result of `_gate` (lines 646–686). Then $U_{\bar q}\psi \models \Gamma'$.
 
 Proof. By Lemma 5, $U_{\bar q}\psi = (V_{k^*})_R\psi$. The rules are tried in this order.
 
-- G-One (lines 649–658), $R = \{q\}$. If $q$ lies in a session $\kappa$ of two or more qubits, then $\psi = \varphi_\kappa \otimes \chi$ and the result is $(V_{k^*}\varphi_\kappa) \otimes \chi$, which is nonzero. $\Gamma$ is unchanged. Otherwise $\psi = \varphi_q \otimes \chi$, and Lemmas 6 and 7 give the type of $V_{k^*}\varphi_q$.
+- G-One (lines 649–658), $R = \{q\}$. If $q$ lies in a locus $\kappa$ of two or more qubits, then $\psi = \varphi_\kappa \otimes \chi$ and the result is $(V_{k^*}\varphi_\kappa) \otimes \chi$, which is nonzero. $\Gamma$ is unchanged. Otherwise $\psi = \varphi_q \otimes \chi$, and Lemmas 6 and 7 give the type of $V_{k^*}\varphi_q$.
 - G-Perm (lines 659–666). Every $V_k$ is a permutation matrix with entries proved 0 or 1, induced by a permutation $\pi_k$ of positions (`qubit_permutation`, line 177). Output position $j$ holds input position $\pi_k(j)$. In $(V_{k^*})_R\psi$ qubit $R_j$ holds the state that $R_{\pi_{k^*}(j)}$ held, for every $j$. So it satisfies $\Gamma$ relabelled by $R_{\pi_{k^*}(j)} \mapsto R_j$ (`relabel`, line 416). The result joins the relabelled environments of all branches, which is at least that one by Lemma 2. Indices that differ between branches are dropped here and are not combined by $(1-b)i_0 + b\,i_1$.
-- G-Basis (lines 667–680). Every qubit of $R$ is a single-qubit Nor session, and every $V_k$ has one entry per column not proved zero. By unitarity that entry is nonzero, so $V_k|x\rangle = \mu_x|\pi_k(x)\rangle$ for a permutation $\pi_k$ of basis states. Each qubit of $R$ is again a basis state, and the product with the rest is kept. `_basis_outputs` (line 596) builds $o_j = \sum_a \pi_k(a)_j \prod_i (\mathrm{in}_i \text{ if } a_i = 1 \text{ else } 1 - \mathrm{in}_i)$. At $\beta$ exactly one product is 1, the one for $a = (\mathrm{in}_i(\beta))_i$, so $o_j(\beta)$ is the right bit. Lemma 7 combines the branches qubit by qubit.
-- G-Merge (lines 681–686). Let $K$ be the union of the sessions that meet $R$. Then $\psi = \varphi_K \otimes \chi$, and $(V_{k^*})_R$ acts inside $K$. The result is $(V_{k^*}\varphi_K) \otimes \chi \ne 0$, and `merge` makes $K$ one CH session.
+- G-Basis (lines 667–680). Every qubit of $R$ is a single-qubit Nor locus, and every $V_k$ has one entry per column not proved zero. By unitarity that entry is nonzero, so $V_k|x\rangle = \mu_x|\pi_k(x)\rangle$ for a permutation $\pi_k$ of basis states. Each qubit of $R$ is again a basis state, and the product with the rest is kept. `_basis_outputs` (line 596) builds $o_j = \sum_a \pi_k(a)_j \prod_i (\mathrm{in}_i \text{ if } a_i = 1 \text{ else } 1 - \mathrm{in}_i)$. At $\beta$ exactly one product is 1, the one for $a = (\mathrm{in}_i(\beta))_i$, so $o_j(\beta)$ is the right bit. Lemma 7 combines the branches qubit by qubit.
+- G-Merge (lines 681–686). Let $K$ be the union of the loci that meet $R$. Then $\psi = \varphi_K \otimes \chi$, and $(V_{k^*})_R$ acts inside $K$. The result is $(V_{k^*}\varphi_K) \otimes \chi \ne 0$, and `merge` makes $K$ one EN locus.
 
 Lemma 9 (gate statement, lines 707–723 and 747–755). If the table covers $c$ and $c'$ is the successor of a gate statement, then $c'$ is covered by the result of `run`.
 
-Proof. By Lemma 3, the true qubits and parameter values are among those enumerated. A tuple that fails Dist (line 709) has no successor. If `_values` gives `None`, the sessions of all of $\bar q$ merge (lines 713–717), and the G-Merge argument applies with any invertible matrix. The cache `_gates` returns the result of `_gate` for the same arguments. The final environment joins all cases (Lemma 2), and the key is unchanged (Lemma 4).
+Proof. By Lemma 3, the true qubits and parameter values are among those enumerated. A tuple that fails Dist (line 709) has no successor. If `_values` gives `None`, the loci of all of $\bar q$ merge (lines 713–717), and the G-Merge argument applies with any invertible matrix. The cache `_gates` returns the result of `_gate` for the same arguments. The final environment joins all cases (Lemma 2), and the key is unchanged (Lemma 4).
 
 ## 5. Measurement and reset
 
 Lemma 10 (T-Meas, lines 724–746). Let $c$ be covered by $(e, \Gamma)$ and let $c'$ be the outcome-$i$ successor. Then $c'$ is covered by the result of `run`.
 
-Proof. The key is right by Lemma 4. Let $\bar q$ be the measured qubits, $H$ the sessions of $\Gamma$ that meet $\bar q$, $K = \bigcup H$ and $L = K \setminus \bar q$. Then $\psi = \varphi_K \otimes \chi$ with $\varphi_K = \bigotimes_{\kappa \in H}\varphi_\kappa$.
+Proof. The key is right by Lemma 4. Let $\bar q$ be the measured qubits, $H$ the loci of $\Gamma$ that meet $\bar q$, $K = \bigcup H$ and $L = K \setminus \bar q$. Then $\psi = \varphi_K \otimes \chi$ with $\varphi_K = \bigotimes_{\kappa \in H}\varphi_\kappa$.
 
 First assume every operator passes `rank1_basis` (line 200): at most one row has an entry not proved zero. Then $M_i = |b_i\rangle\langle v_i|$ for a basis state $|b_i\rangle$ (or $M_i = 0$, which has no successor). So
 $$(M_i)_{\bar q}\psi = |b_i\rangle_{\bar q} \otimes \eta \otimes \chi, \qquad \eta = (\langle v_i|_{\bar q} \otimes I_L)\,\varphi_K .$$
-The vector is nonzero, so $\eta \neq 0$; for $L = \emptyset$, $\eta$ is a scalar. Each measured qubit is a basis state, which is Nor without index. $\eta$ is a state of $L$. It can be entangled across the parts of $L$ that came from different sessions, because $v_i$ can be entangled.
+The vector is nonzero, so $\eta \neq 0$; for $L = \emptyset$, $\eta$ is a scalar. Each measured qubit is a basis state, which is Nor without index. $\eta$ is a state of $L$. It can be entangled across the parts of $L$ that came from different loci, because $v_i$ can be entangled.
 
-The code isolates each measured qubit as Nor; what is left of its session becomes CH (`isolate`, line 406). If $L$ then meets two or more sessions, they merge into one CH session (lines 736–741). In both cases $L$ is one CH session or empty, the measured qubits are Nor, and the sessions outside $H$ are unchanged. So $(M_i)_{\bar q}\psi$ satisfies the result.
+The code isolates each measured qubit as Nor; what is left of its locus becomes EN (`isolate`, line 406). If $L$ then meets two or more loci, they merge into one EN locus (lines 736–741). In both cases $L$ is one EN locus or empty, the measured qubits are Nor, and the loci outside $H$ are unchanged. So $(M_i)_{\bar q}\psi$ satisfies the result.
 
-Any other measurement merges the sessions of $\bar q$ (line 744). Then $(M_i)_{\bar q}$ acts inside $K$, and $(M_i\varphi_K) \otimes \chi \ne 0$ satisfies the merged environment.
+Any other measurement merges the loci of $\bar q$ (line 744). Then $(M_i)_{\bar q}$ acts inside $K$, and $(M_i\varphi_K) \otimes \chi \ne 0$ satisfies the merged environment.
 
 Several possible tuples $\bar q$ (a subscript that the key does not fix) are joined (lines 747–755). The true tuple is among them by Lemma 3.
 
 Lemma 11 (T-Init, lines 692–706). The successors of $r := |0\rangle$ are covered.
 
-Proof. Let $q = [\![r]\!]\sigma$, which is among the enumerated qubits, and let $\kappa \ni q$ be its session. Then
+Proof. Let $q = [\![r]\!]\sigma$, which is among the enumerated qubits, and let $\kappa \ni q$ be its locus. Then
 $$(|0\rangle\langle n|)_q(\varphi_\kappa \otimes \chi) = |0\rangle_q \otimes \eta \otimes \chi, \qquad \eta = (\langle n|_q \otimes I)\varphi_\kappa \ne 0 .$$
-`isolate` gives $q$ the type $\mathrm{Nor}(0)$ ($\mathrm{Nor}$ in a numeric context) and makes $\kappa \setminus \{q\}$ one CH session. Several possible qubits are joined.
+`isolate` gives $q$ the type $\mathrm{Nor}(0)$ ($\mathrm{Nor}$ in a numeric context) and makes $\kappa \setminus \{q\}$ one EN locus. Several possible qubits are joined.
 
 ## 6. Induction over the program
 
@@ -213,7 +213,7 @@ A1. Every gate matrix is unitary at $\vartheta$ and at the parameter values that
 
 A2. Every variable declared `bit` or with a range $lo..hi$ holds a value in its domain. `Generator.generate` stops when `check_domains` finds a value outside. The analysis itself enumerates domains when it cannot evaluate an expression (lines 784–785 and 498–504), and it does not follow an assigned value outside the range of its variable (line 783).
 
-A3. In an exact context, `_is0` (line 124) returns true only for the literal 0, or when `sp.simplify` returns 0, after a 30-digit numeric filter when there are no symbols. Every property the rules use requires entries proved zero, proved equal to 1 (`qubit_permutation`), or with $|x|^2 - \frac12$ proved zero (`_abs2_is_half`). An entry that SymPy cannot prove zero counts as nonzero. Then the property is not claimed, and a later case applies, ending in G-Merge or CH. So an undecided case errs towards coarser sessions. The proof assumes that SymPy is right when it simplifies to 0 and that `sp.arg` returns an argument of its input (`_turns`). A simplification such as $\tan\theta\cos\theta - \sin\theta = 0$ holds only where the expression is defined, hence the restriction on $\vartheta$ in Section 1.
+A3. In an exact context, `_is0` (line 124) returns true only for the literal 0, or when `sp.simplify` returns 0, after a 30-digit numeric filter when there are no symbols. Every property the rules use requires entries proved zero, proved equal to 1 (`qubit_permutation`), or with $|x|^2 - \frac12$ proved zero (`_abs2_is_half`). An entry that SymPy cannot prove zero counts as nonzero. Then the property is not claimed, and a later case applies, ending in G-Merge or EN. So an undecided case errs towards coarser loci. The proof assumes that SymPy is right when it simplifies to 0 and that `sp.arg` returns an argument of its input (`_turns`). A simplification such as $\tan\theta\cos\theta - \sin\theta = 0$ holds only where the expression is defined, hence the restriction on $\vartheta$ in Section 1.
 
 A4. In a numeric context (`ctx.sampler` set: `examples/trotter.py`, `hubbardlcu.py`, `hubbardqsp.py`), the types carry no index (`_canon_type`, line 449). Each gate and measurement is evaluated at three samples (`_matrices` and `_matrices_op`, seed 5), and `_is0` is $|x| < 10^{-9}$. A property is used only when it holds for every sample. The theorem holds there under this assumption: for each sampled matrix, an entry that is below $10^{-9}$, within $10^{-9}$ of 1, or of squared modulus within $10^{-9}$ of $\frac12$ on the samples is exactly so at the actual parameter values. Then each sample block has exactly the properties of the block of the actual matrix that the same control values select. Without indices, `_one`, `qubit_permutation`, `basis_map` and `rank1_basis` give the same results for both. So Lemmas 5–11 hold with the actual block in place of $V_{k^*}$.
 

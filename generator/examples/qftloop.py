@@ -164,7 +164,7 @@ names = [(f'|{nm("phi", "φ" + SUB[1])}⟩', sym_phase(js[0])), (f'|{nm("chi", "
 sim = Simulator(ctx, names=names, inputs=jb)
 sim.run(prog, {'l': None, **jb}, tensor(sym_phase(js[0]), sym_ket(js[1]), sym_ket(js[2])))
 states, evo, probs = states_payload(sim, ctx, prog)
-# Γ: sessions and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
+# Γ: loci and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
 # the specification (in Qafny: the type environment σ of the triple). The simulation only checks them.
 types = session_types(ctx, prog, declare(ctx, ('Had', {'q[1]': jb['j1'] / 2}), ('Nor', {'q[2]': jb['j2'], 'q[3]': jb['j3']})), sim=sim)
 print('states:', states)

@@ -171,9 +171,9 @@
   })(G.program);
   const isQuantum = (s) => s && ['init', 'unitary', 'measure'].includes(s.kind);
 
-  /* ---------- sessions ----------
-     From the session type rules (generator/sessions.py, after Qafny): after each line the qubits are split into
-     sessions, groups of qubits that may be entangled, each with a type, Nor, Had or CH. The rules read only the
+  /* ---------- loci ----------
+     From the locus type rules (generator/sessions.py, after Qafny): after each line the qubits are split into
+     loci, groups of qubits that may be entangled, each with a type, Nor, Had or EN. The rules read only the
      program and the gate matrices. The computed states, where the example has them, are shown next to the types and
      are only used to check the rules. */
   const norm = (gs) => gs.map((g) => g.slice().sort((x, y) => QS.indexOf(x) - QS.indexOf(y)))
@@ -190,15 +190,15 @@
   const together = (gs, q1, q2) => gs.some((g) => g.includes(q1) && g.includes(q2));
   const CHECK = (TY && TY.check) || null;
   const coarseAt = (key) => (CHECK && CHECK.rows && CHECK.rows[key] ? CHECK.rows[key].coarse || [] : []);
-  /* "Γ" in the column header opens this: what a session is (the data's own definition), what an entry shows and
+  /* "Γ" in the column header opens this: what a locus is (the data's own definition), what an entry shows and
      where its states come from. How the rules compare with the states is a check made at generation, not shown. */
-  DEFS.gamma = !TY ? 'no session types for this example.'
-    : `the type environment after each line. ${DEFS.session || ''} Each entry is a session: its qubits, its type (` +
-      ['Nor', 'Had', 'CH'].map((t) => `<span class="nm" data-def="type-${t}">${t}</span>`).join(', ').replace(/, (?=[^,]*$)/, ' or ') +
+  DEFS.gamma = !TY ? 'no loci or types for this example.'
+    : `the type environment after each line. ${DEFS.session || ''} Each entry is a locus: its qubits, its type (` +
+      ['Nor', 'Had', 'EN'].map((t) => `<span class="nm" data-def="type-${t}">${t}</span>`).join(', ').replace(/, (?=[^,]*$)/, ' or ') +
       (G.states ? `) and, after ↦, the state it holds, ${esc(G.statesNote || 'computed by symbolic simulation')}.`
         : `). The states are not shown${G.statesNote ? ` (${esc(G.statesNote)})` : ''}.`);
 
-  /* ---------- Γ: sessions, types and the example states ---------- */
+  /* ---------- Γ: loci, types and the example states ---------- */
   const STATES = G.states || {};
   /* the keys of a state entry that are not groups of qubits: a branch's outcome, label and history, a pass's values */
   const NOT_QUBITS = ['m', 'label', 'path', 'env'];
@@ -213,7 +213,7 @@
     if (!st) return null;
     const key = g.join(',');
     if (st[key] != null) return fmtState(st[key]);
-    /* a session the states know by its parts (the rules merged qubits whose state factors): their product */
+    /* a locus the states know by its parts (the rules merged qubits whose state factors): their product */
     const parts = Object.keys(st).filter((k) => !NOT_QUBITS.includes(k) && k.split(',').every((q) => g.includes(q)));
     const covered = parts.flatMap((k) => k.split(','));
     if (parts.length && covered.length === g.length && g.every((q) => covered.includes(q))) {
@@ -221,7 +221,7 @@
     }
     return missing;
   }
-  /* one entry per session: its qubits, its type with the bit or phase the rules derived, e.g. Had(0.x₀x₁), and,
+  /* one entry per locus: its qubits, its type with the bit or phase the rules derived, e.g. Had(0.x₀x₁), and,
      where the example has states, the state it holds (↦) */
   function gammaOf(gm, st, coarse) {
     const cs = (coarse || []).map((c) => c.join(','));
@@ -239,7 +239,7 @@
     const coarse = coarseAt(key);
     if (!st || !st.branches) return gammaOf(gm, st, coarse);
     /* The data has one branch per outcome history that reaches the line (label: the outcomes in order, e.g. m=1, m=0).
-       Here histories whose sessions and states read the same share one row. A row is labelled by the last outcome of
+       Here histories whose loci and states read the same share one row. A row is labelled by the last outcome of
        its histories when they all end with the same one and no other row of the line ends with it (RUS's od: m=0 for
        every successful round, m=1 for the run that used up its rounds), else by its history's label or its histories'
        labels joined with " / ", so that no two rows of a line carry the same label.
@@ -325,8 +325,8 @@
     const n = g && g.length > 1 ? SESSION[g.join(',')] : undefined;
     return n == null ? '' : ` s${n % SESSION_COLOURS}`;
   }
-  /* what a line does to the sessions, as its rule says. merge: the session a gate rule formed, in its colour.
-     split: the qubits a measurement or reset took out of a session, in grey. On the selected line, a line without
+  /* what a line does to the loci, as its rule says. merge: the locus a gate rule formed, in its colour.
+     split: the qubits a measurement or reset took out of a locus, in grey. On the selected line, a line without
      either tag names the rules it used. Clicking a tag opens why the rules apply here and each rule's text. A row on
      which the rules keep together qubits whose computed state factors is tagged conservative. */
   function typesInfo(r, env) {
@@ -655,7 +655,7 @@
     }
   }
   /* The run row, shown in run mode only: the controls, then three labelled groups. Variables: the classical values.
-     State: the sessions of the current pass with their states. Probability: of the outcomes picked so far. */
+     State: the loci of the current pass with their states. Probability: of the outcomes picked so far. */
   function renderRunbar() {
     const bar = $('runbar');
     const tog = $('runToggle');
@@ -684,14 +684,14 @@
     const vars = Object.keys(run.env).map((v) => `${v} = ${val(run.env[v])}`).join(', ');
     const probs = Object.entries(run.probs).map(([p, c]) => (c === 1 ? p : `(${p})<sup>${c}</sup>`)).join('·') || '1';
     const row = ROWS[run.row];
-    const inf = typesInfo(row, run.env);  // a later pass through a loop has its own sessions
+    const inf = typesInfo(row, run.env);  // a later pass through a loop has its own loci
     const gm = inf && inf.gamma ? normGamma(inf.gamma) : row ? row.gamma : INIT_GAMMA;
     /* a pass that the rules type differently from the one the Γ column shows gets its own tag here */
     const first = row ? TROWS[row.key] : null;
     const passTag = inf && first && inf !== first && !sameTyping(inf, first)
       ? tagsHTML(inf, { at: `${row.key}@${Object.keys(inf.env || {}).map((x) => `${x}=${inf.env[x]}`).join(',')}`, rules: true }) : '';
     const group = (label, html, cls) => `<span class="rg${cls ? ' ' + cls : ''}"><span class="rl">${label}</span><span class="rv m">${html}</span></span>`;
-    /* a pass the simulation did not reach (run.q null, stateAt): the sessions and types, which the rules give for every
+    /* a pass the simulation did not reach (run.q null, stateAt): the loci and types, which the rules give for every
        pass, without states, as for an example that is not simulated, and a note where the states would be */
     const nosim = run.q ? '' : '<span class="nosim">not simulated for this pass</span>';
     bar.innerHTML = `<span class="rctl">${ctl}</span>${group('Variables', vars || '–')}` +
@@ -1278,7 +1278,7 @@
 
   /* ---------- detail bar ----------
      Only what no pane shows for the selected node: how a verification condition was checked (or its counterexample,
-     or why it is a hole) and the substitution. The triple is in the tree and the steps, the states and sessions are
+     or why it is a hole) and the substitution. The triple is in the tree and the steps, the states and loci are
      in the Γ column. With nothing to show, the bar is hidden. */
   /* G.matrixNotes: what the marks of the derivation assume and the generator did not prove exactly, one line each:
      a named predicate, gate or measurement whose legality rests on numeric evidence (qhlgen matrix_notes), and a Γ

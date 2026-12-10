@@ -2162,7 +2162,7 @@
   "Gate GI: unitary only tested on random samples (numeric evidence), 3 samples, for GI(0), GI(1), GI(2), GI(3) and 1 more.",
   "Gate SGN: unitary only tested on random samples (numeric evidence), 3 samples, for SGN(0), SGN(1), SGN(2), SGN(3) and 2 more.",
   "Gate X: unitary only tested in floating point (numeric evidence).",
-  "Γ column: the rule for each gate is chosen on random samples of its matrix, so the sessions and types are tested, not proved."
+  "Γ column: the rule for each gate is chosen on random samples of its matrix, so the loci and types are tested, not proved."
  ],
  "statesNote": "not simulated: 8 qubits",
  "types": {
@@ -2174,7 +2174,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2228,7 +2228,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2288,7 +2288,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2349,7 +2349,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2410,7 +2410,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2418,7 +2418,7 @@
        "a[0]",
        "a[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2457,7 +2457,7 @@
      "G-Merge"
     ],
     "why": [
-     "no case above applies to a[0], a[1], so their sessions merge into one CH session"
+     "no case above applies to a[0], a[1], so their loci merge into one EN locus"
     ],
     "merge": [
      "a[0]",
@@ -2471,7 +2471,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2479,7 +2479,7 @@
        "a[0]",
        "a[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2526,7 +2526,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2538,7 +2538,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2553,7 +2553,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2565,7 +2565,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2584,7 +2584,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2596,7 +2596,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2615,7 +2615,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2627,7 +2627,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2638,7 +2638,7 @@
      "G-One"
     ],
     "why": [
-     "a one-qubit gate on a[0] leaves its CH session as it is"
+     "a one-qubit gate on a[0] leaves its EN locus as it is"
     ]
    },
    "10": {
@@ -2648,7 +2648,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2660,7 +2660,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2680,7 +2680,7 @@
        "s[0]",
        "s[1]"
       ],
-      "CH",
+      "EN",
       null
      ],
      [
@@ -2692,7 +2692,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2718,7 +2718,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2730,7 +2730,7 @@
      "G-Merge"
     ],
     "why": [
-     "no case above applies to a[0], s[0], so their sessions merge into one CH session"
+     "no case above applies to a[0], s[0], so their loci merge into one EN locus"
     ],
     "merge": [
      "s[0]",
@@ -2756,7 +2756,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2782,7 +2782,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2804,7 +2804,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2830,7 +2830,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2852,7 +2852,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2878,7 +2878,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2904,7 +2904,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2916,7 +2916,7 @@
      "G-Merge"
     ],
     "why": [
-     "no case above applies to a[4], a[5], so their sessions merge into one CH session"
+     "no case above applies to a[4], a[5], so their loci merge into one EN locus"
     ]
    },
    "20": {
@@ -2932,7 +2932,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2958,7 +2958,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2980,7 +2980,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ],
@@ -2992,7 +2992,7 @@
      "G-One"
     ],
     "why": [
-     "a one-qubit gate on a[0] leaves its CH session as it is"
+     "a one-qubit gate on a[0] leaves its EN locus as it is"
     ]
    },
    "post": {
@@ -3008,7 +3008,7 @@
        "a[4]",
        "a[5]"
       ],
-      "CH",
+      "EN",
       null
      ]
     ]
@@ -3037,22 +3037,22 @@
   "defs": {
    "type-Nor": "Nor(b): the computational basis state |b⟩. The name Nor is Qafny's; the index b is ours, an expression in the input bits, 0 or 1 for every value of them; ⊕ is exclusive or. Nor without an argument: a basis state whose bit is not known.",
    "type-Had": "Had(r): the qubit (|0⟩ + e<sup>2πi·r</sup>|1⟩)/√2. The name Had is Qafny's; the index r is ours (in Qafny the phase belongs to the Had value, not to the type). r is a phase in turns, mod 1, written as a binary fraction 0.x₀x₁… = x₀/2 + x₁/4 + … when it is one. Had without an argument: an equal superposition whose phase is not known.",
-   "type-CH": "CH: any state of the session's qubits, which may be entangled (Qafny v1's CH; EN in the ECOOP version). Nor(b) ⊑ Nor ⊑ CH and Had(r) ⊑ Had ⊑ CH: Nor ⊑ CH and Had ⊑ CH are Qafny's, and the steps Nor(b) ⊑ Nor and Had(r) ⊑ Had are ours.",
-   "rule-G-Ctrl": "(G-Ctrl, ours) While the gate acts on two or more qubits: a qubit of type Nor(b) on which it is block-diagonal (a control: the gate is |0⟩⟨0| ⊗ U<sub>0</sub> + |1⟩⟨1| ⊗ U<sub>1</sub> on it) stays Nor(b) and joins no session. On a basis state the gate only applies U<sub>b</sub> to the other qubits, which are typed next: with U<sub>0</sub> where b = 0 and with U<sub>1</sub> where b = 1. Qafny's T-If, its rule for a quantum conditional, has guard and body in one CH session here.",
-   "rule-G-One": "(G-One, ours; for H on Nor(b), Had(b/2) is the state that the proof rule PH-N of Qafny's arXiv version gives) One qubit is left, so no session changes; its type follows from the gate's entries. A gate with one nonzero entry per column keeps Nor and Had: a diagonal one adds its relative phase to Had(r), an anti-diagonal one flips the bit of Nor(b). A Hadamard-like gate (every entry of modulus 1/√2) turns Nor(b) into Had, and turns Had(r) back into Nor(b′) when the phase r, plus the relative phase of the gate's first row, is 0 or ½ (for H: r ≡ b′/2). Any other gate makes the qubit CH. A qubit inside a CH session leaves the session as it is.",
-   "rule-G-Perm": "(G-Perm, ours) The gate only permutes qubits (SWAP): sessions and types move with the qubits.",
-   "rule-G-Basis": "(G-Basis, ours; in Qafny's oracle semantics a Nor value goes to a Nor value; its T-Oracle asks for a CH session) The qubits left are all Nor and the gate maps basis states to basis states (one nonzero entry per column): they stay Nor, with the bits the gate computes.",
-   "rule-G-Merge": "(G-Merge, ours; Qafny merges sessions with T-Par and the join line of its environment order ⪯) Otherwise the sessions of the qubits left merge into one CH session.",
-   "rule-T-Meas": "(T-Meas, adapted from Qafny T-Mea) m := M[q] with every outcome a computational basis state: q leaves its session and is Nor; the rest of the session stays CH. When the measured qubits come from several sessions, what is left of these sessions merges into one CH session. In Qafny the measured qubits leave the environment; here q stays, in a basis state. Any other measurement merges the sessions of the measured qubits.",
-   "rule-T-Init": "(T-Init, ours; Qafny's TInit only allocates fresh qubits) q := |0⟩: q leaves its session and is Nor(0); the rest of the session stays CH.",
-   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-Exp)) x := e changes no session; the value of x is tracked.",
-   "rule-T-Skip": "(T-Skip, Qafny TSkip; the assert case is ours) skip and assertions change nothing.",
-   "rule-T-Seq": "(T-Seq, Qafny T-Seq) S₁; S₂: the sessions after S₁ are the sessions before S₂.",
+   "type-EN": "EN: any state of the qubits of the locus, which may be entangled. The name EN is Qafny's. Nor(b) ⊑ Nor ⊑ EN and Had(r) ⊑ Had ⊑ EN: Nor ⊑ EN and Had ⊑ EN are Qafny's, and the steps Nor(b) ⊑ Nor and Had(r) ⊑ Had are ours.",
+   "rule-G-Ctrl": "(G-Ctrl, ours) While the gate acts on two or more qubits: a qubit of type Nor(b) on which it is block-diagonal (a control: the gate is |0⟩⟨0| ⊗ U<sub>0</sub> + |1⟩⟨1| ⊗ U<sub>1</sub> on it) stays Nor(b) and joins no locus. On a basis state the gate only applies U<sub>b</sub> to the other qubits, which are typed next: with U<sub>0</sub> where b = 0 and with U<sub>1</sub> where b = 1. Qafny's T-If, its rule for a quantum conditional, has guard and body in one EN locus here.",
+   "rule-G-One": "(G-One, ours; for H on Nor(b), Had(b/2) is the state that Qafny's proof rule for H on a Nor value gives in its technical report) One qubit is left, so no locus changes; its type follows from the gate's entries. A gate with one nonzero entry per column keeps Nor and Had: a diagonal one adds its relative phase to Had(r), an anti-diagonal one flips the bit of Nor(b). A Hadamard-like gate (every entry of modulus 1/√2) turns Nor(b) into Had, and turns Had(r) back into Nor(b′) when the phase r, plus the relative phase of the gate's first row, is 0 or ½ (for H: r ≡ b′/2). Any other gate makes the qubit EN. A qubit inside an EN locus leaves the locus as it is.",
+   "rule-G-Perm": "(G-Perm, ours) The gate only permutes qubits (SWAP): loci and types move with the qubits.",
+   "rule-G-Basis": "(G-Basis, ours; in Qafny an oracle maps basis-kets to basis-kets, and its T-OP asks for an EN locus) The qubits left are all Nor and the gate maps basis states to basis states (one nonzero entry per column): they stay Nor, with the bits the gate computes.",
+   "rule-G-Merge": "(G-Merge, ours; Qafny merges loci with T-Par and the join line of its environment order ⪯) Otherwise the loci of the qubits left merge into one EN locus.",
+   "rule-T-Meas": "(T-Meas, adapted from Qafny T-Mea) m := M[q] with every outcome a computational basis state: q leaves its locus and is Nor; the rest of the locus stays EN. When the measured qubits come from several loci, what is left of these loci merges into one EN locus. In Qafny the measured qubits leave the environment; here q stays, in a basis state. Any other measurement merges the loci of the measured qubits.",
+   "rule-T-Init": "(T-Init, ours; Qafny's core language has no reset statement) q := |0⟩: q leaves its locus and is Nor(0); the rest of the locus stays EN.",
+   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus; the value of x is tracked.",
+   "rule-T-Skip": "(T-Skip, Qafny's rule for skip; the assert case is ours) skip and assertions change nothing.",
+   "rule-T-Seq": "(T-Seq, Qafny T-Seq) S₁; S₂: the loci after S₁ are the loci before S₂.",
    "rule-T-If": "(T-If, ours) Classical if (not Qafny's T-If, which types a quantum conditional): each branch is typed in the classical states that take it, and where both run, the results are joined.",
    "rule-T-While": "(T-While, ours) A loop whose counter is known is typed pass by pass, one pass for each value of the counter (Qafny's T-Loop, for for-loops, also has a premise for each j, over one environment with the loop variable free). Any other loop is typed by the least fixpoint over the lattice (joins).",
-   "rule-Join": "(Join, ours) Join of two type environments: equal types stay; Nor(b) and Nor(b′) with b ≠ b′ give Nor, likewise Had; Nor and Had give CH. Two partitions join by merging the sessions that overlap.",
-   "session": "A session is a group of qubits that may be entangled; a type environment Γ says that the state is a tensor product across its sessions (Qafny's session, arXiv 2211.06411v1; the ECOOP 2024 version calls it a locus). Sessions here are derived by the typing rules, not computed from states.",
-   "conservative": "The rules keep these qubits in one session, but on this line the computed state factors between them: the rules over-approximate here. They never split finer than the computed state; generation stops with an error if they do."
+   "rule-Join": "(Join, ours) Join of two type environments: equal types stay; Nor(b) and Nor(b′) with b ≠ b′ give Nor, likewise Had; Nor and Had give EN. Two partitions join by merging the loci that overlap.",
+   "session": "A locus is a group of qubits that may be entangled; a type environment Γ says that the state is a tensor product across its loci (Qafny's locus, ECOOP 2024). Loci here are derived by the typing rules, not computed from states.",
+   "conservative": "The rules keep these qubits in one locus, but on this line the computed state factors between them: the rules over-approximate here. They never split finer than the computed state; generation stops with an error if they do."
   },
   "input": "the precondition",
   "byEnv": {
@@ -3067,7 +3067,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3128,7 +3128,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3136,7 +3136,7 @@
         "a[0]",
         "a[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3183,7 +3183,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3192,7 +3192,7 @@
         "a[1]",
         "a[2]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3232,7 +3232,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3242,7 +3242,7 @@
         "a[2]",
         "a[3]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3275,7 +3275,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3286,7 +3286,7 @@
         "a[3]",
         "a[4]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3314,7 +3314,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3322,7 +3322,7 @@
         "a[0]",
         "a[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3358,7 +3358,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[0], a[1], so their sessions merge into one CH session"
+      "no case above applies to a[0], a[1], so their loci merge into one EN locus"
      ],
      "merge": [
       "a[0]",
@@ -3375,7 +3375,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3384,7 +3384,7 @@
         "a[1]",
         "a[2]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3413,7 +3413,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[1], a[2], so their sessions merge into one CH session"
+      "no case above applies to a[1], a[2], so their loci merge into one EN locus"
      ],
      "merge": [
       "a[0]",
@@ -3431,7 +3431,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3441,7 +3441,7 @@
         "a[2]",
         "a[3]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3463,7 +3463,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[2], a[3], so their sessions merge into one CH session"
+      "no case above applies to a[2], a[3], so their loci merge into one EN locus"
      ],
      "merge": [
       "a[0]",
@@ -3482,7 +3482,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3493,7 +3493,7 @@
         "a[3]",
         "a[4]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3508,7 +3508,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[3], a[4], so their sessions merge into one CH session"
+      "no case above applies to a[3], a[4], so their loci merge into one EN locus"
      ],
      "merge": [
       "a[0]",
@@ -3528,7 +3528,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3540,7 +3540,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3548,7 +3548,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[4], a[5], so their sessions merge into one CH session"
+      "no case above applies to a[4], a[5], so their loci merge into one EN locus"
      ],
      "merge": [
       "a[0]",
@@ -3571,7 +3571,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3579,7 +3579,7 @@
         "a[0]",
         "a[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3626,7 +3626,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3635,7 +3635,7 @@
         "a[1]",
         "a[2]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3675,7 +3675,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3685,7 +3685,7 @@
         "a[2]",
         "a[3]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3718,7 +3718,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3729,7 +3729,7 @@
         "a[3]",
         "a[4]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3755,7 +3755,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3767,7 +3767,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3788,7 +3788,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3800,7 +3800,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3826,7 +3826,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3852,7 +3852,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3878,7 +3878,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3904,7 +3904,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3930,7 +3930,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3951,7 +3951,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -3963,7 +3963,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3971,7 +3971,7 @@
       "G-One"
      ],
      "why": [
-      "a one-qubit gate on a[0] leaves its CH session as it is"
+      "a one-qubit gate on a[0] leaves its EN locus as it is"
      ]
     },
     {
@@ -3991,7 +3991,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -3999,7 +3999,7 @@
       "G-One"
      ],
      "why": [
-      "a one-qubit gate on a[1] leaves its CH session as it is"
+      "a one-qubit gate on a[1] leaves its EN locus as it is"
      ]
     },
     {
@@ -4019,7 +4019,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4027,7 +4027,7 @@
       "G-One"
      ],
      "why": [
-      "a one-qubit gate on a[2] leaves its CH session as it is"
+      "a one-qubit gate on a[2] leaves its EN locus as it is"
      ]
     },
     {
@@ -4047,7 +4047,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4055,7 +4055,7 @@
       "G-One"
      ],
      "why": [
-      "a one-qubit gate on a[3] leaves its CH session as it is"
+      "a one-qubit gate on a[3] leaves its EN locus as it is"
      ]
     },
     {
@@ -4075,7 +4075,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4083,7 +4083,7 @@
       "G-One"
      ],
      "why": [
-      "a one-qubit gate on a[4] leaves its CH session as it is"
+      "a one-qubit gate on a[4] leaves its EN locus as it is"
      ]
     },
     {
@@ -4103,7 +4103,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4111,7 +4111,7 @@
       "G-One"
      ],
      "why": [
-      "a one-qubit gate on a[5] leaves its CH session as it is"
+      "a one-qubit gate on a[5] leaves its EN locus as it is"
      ]
     }
    ],
@@ -4127,7 +4127,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -4139,7 +4139,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4165,7 +4165,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4191,7 +4191,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4217,7 +4217,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4243,7 +4243,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4269,7 +4269,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4291,7 +4291,7 @@
         "s[0]",
         "s[1]"
        ],
-       "CH",
+       "EN",
        null
       ],
       [
@@ -4303,7 +4303,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4329,7 +4329,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4355,7 +4355,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4381,7 +4381,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4407,7 +4407,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4433,7 +4433,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4459,7 +4459,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4485,7 +4485,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4511,7 +4511,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4537,7 +4537,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4563,7 +4563,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4589,7 +4589,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4617,7 +4617,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4625,7 +4625,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[0], s[0], so their sessions merge into one CH session"
+      "no case above applies to a[0], s[0], so their loci merge into one EN locus"
      ],
      "merge": [
       "s[0]",
@@ -4655,7 +4655,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4663,7 +4663,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[0], s[1], so their sessions merge into one CH session"
+      "no case above applies to a[0], s[1], so their loci merge into one EN locus"
      ]
     },
     {
@@ -4683,7 +4683,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4691,7 +4691,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[1], s[0], so their sessions merge into one CH session"
+      "no case above applies to a[1], s[0], so their loci merge into one EN locus"
      ]
     },
     {
@@ -4711,7 +4711,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4719,7 +4719,7 @@
       "G-Perm"
      ],
      "why": [
-      "the gate permutes a[1], s[1]: sessions and types move with them"
+      "the gate permutes a[1], s[1]: loci and types move with them"
      ]
     },
     {
@@ -4739,7 +4739,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4747,7 +4747,7 @@
       "G-Perm"
      ],
      "why": [
-      "the gate permutes a[2], s[0]: sessions and types move with them"
+      "the gate permutes a[2], s[0]: loci and types move with them"
      ]
     },
     {
@@ -4767,7 +4767,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4775,7 +4775,7 @@
       "G-Perm"
      ],
      "why": [
-      "the gate permutes a[2], s[1]: sessions and types move with them"
+      "the gate permutes a[2], s[1]: loci and types move with them"
      ]
     },
     {
@@ -4795,7 +4795,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4803,7 +4803,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[3], s[0], so their sessions merge into one CH session"
+      "no case above applies to a[3], s[0], so their loci merge into one EN locus"
      ]
     },
     {
@@ -4823,7 +4823,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4831,7 +4831,7 @@
       "G-Perm"
      ],
      "why": [
-      "the gate permutes a[3], s[1]: sessions and types move with them"
+      "the gate permutes a[3], s[1]: loci and types move with them"
      ]
     },
     {
@@ -4851,7 +4851,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4859,7 +4859,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[4], s[0], so their sessions merge into one CH session"
+      "no case above applies to a[4], s[0], so their loci merge into one EN locus"
      ]
     },
     {
@@ -4879,7 +4879,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4887,7 +4887,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[4], s[1], so their sessions merge into one CH session"
+      "no case above applies to a[4], s[1], so their loci merge into one EN locus"
      ]
     },
     {
@@ -4907,7 +4907,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4915,7 +4915,7 @@
       "G-Perm"
      ],
      "why": [
-      "the gate permutes a[5], s[0]: sessions and types move with them"
+      "the gate permutes a[5], s[0]: loci and types move with them"
      ]
     },
     {
@@ -4935,7 +4935,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4943,7 +4943,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[5], s[1], so their sessions merge into one CH session"
+      "no case above applies to a[5], s[1], so their loci merge into one EN locus"
      ]
     }
    ],
@@ -4965,7 +4965,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -4973,7 +4973,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[4], a[5], so their sessions merge into one CH session"
+      "no case above applies to a[4], a[5], so their loci merge into one EN locus"
      ]
     },
     {
@@ -4993,7 +4993,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -5001,7 +5001,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[3], a[4], so their sessions merge into one CH session"
+      "no case above applies to a[3], a[4], so their loci merge into one EN locus"
      ]
     },
     {
@@ -5021,7 +5021,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -5029,7 +5029,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[2], a[3], so their sessions merge into one CH session"
+      "no case above applies to a[2], a[3], so their loci merge into one EN locus"
      ]
     },
     {
@@ -5049,7 +5049,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -5057,7 +5057,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[1], a[2], so their sessions merge into one CH session"
+      "no case above applies to a[1], a[2], so their loci merge into one EN locus"
      ]
     },
     {
@@ -5077,7 +5077,7 @@
         "a[4]",
         "a[5]"
        ],
-       "CH",
+       "EN",
        null
       ]
      ],
@@ -5085,7 +5085,7 @@
       "G-Merge"
      ],
      "why": [
-      "no case above applies to a[0], a[1], so their sessions merge into one CH session"
+      "no case above applies to a[0], a[1], so their loci merge into one EN locus"
      ]
     }
    ]

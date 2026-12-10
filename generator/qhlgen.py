@@ -631,8 +631,8 @@ class RangeError(Exception):
 
 
 class IllegalMatrixError(Exception):
-    """A named predicate is not a QHL+ predicate: its matrix is not Hermitian, or not positive semidefinite (see
-    classify_matrix). The checks compare predicates in the Löwner order, which assumes both, so generation stops.
+    """A named predicate is not a QHL+ predicate: its matrix is not Hermitian, not positive semidefinite, or not at most
+    I (see classify_matrix). QHL+ asks every predicate to be an effect, 0 ≤ A ≤ I, so generation stops.
     Also raised for a gate that is not unitary and a measurement that is not complete (classify_gate,
     classify_measurement): the rules and is_identity assume both. Also raised for a matrix with a non-finite entry
     (nan, inf; in SymPy nan, oo, -oo or zoo), for a numeric sample with a non-finite value, and for a matrix whose size
@@ -1155,7 +1155,7 @@ class Context:
 
     def gate_matrix(self, name, vals=()):
         """The matrix of a gate; a gate with parameters is a function of their values. Not classified here: the
-        simulator and the session types read gates through this; the checks use Context.gate."""
+        simulator and the locus types read gates through this; the checks use Context.gate."""
         g = self.gates[name]
         if not callable(g):
             return g
@@ -1699,7 +1699,7 @@ def _simplify(x):
 
 # ---------------------------------------------------------------- legality of the named predicates, gates, measurements
 
-LEGAL_TOL = 1e-9  # relative tolerance of the floating-point tests of Hermiticity, positivity, unitarity and completeness
+LEGAL_TOL = 1e-9  # relative tolerance of the floating-point tests of Hermiticity, positivity, A ≤ I, unitarity and completeness
 EXACT_PSD_DIM = 8  # a predicate with symbols gets the exact projector test up to this dimension; larger ones are sampled
 LEGAL_KINDS = ('predicate', 'gate', 'measurement')  # the kinds of Context.legal, in the order of matrix_notes
 
@@ -3111,7 +3111,7 @@ def _value_sets(ctx, prog):
 
     Remembered values. A variable that is not tracked (nat, int) keeps the value that an assignment computes in the
     state, or each outcome of a measurement, and is unknown after an assignment whose expression does not evaluate.
-    Facts. A guard that does not evaluate in a state (a variable has no value) sends the state both ways, as before,
+    Facts. A guard that does not evaluate in a state (a variable has no value) sends the state both ways,
     and each side remembers what it took: the guard b on the true side, (b, True), and its negation on the false side,
     (b, False). A fact is dropped as soon as one of its variables is assigned or measured, so it holds wherever it is
     kept, and the Z3 range checks assume it (_range_counterexample): inside `while n > 0`, n := n − 1 keeps a nat ≥ 0.
@@ -3378,7 +3378,7 @@ def index_nodes(node, acc=None):
 
 
 # The note of a Γ column in a numeric context: sessions.Typer chooses the rule of a gate on samples of its matrix there.
-SAMPLED_SESSIONS = ('Γ column: the rule for each gate is chosen on random samples of its matrix, so the sessions and types '
+SAMPLED_SESSIONS = ('Γ column: the rule for each gate is chosen on random samples of its matrix, so the loci and types '
                     'are tested, not proved.')
 
 

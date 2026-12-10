@@ -1,20 +1,20 @@
-"""Session types for the viewer's Γ column: which qubits may be entangled, derived by typing rules.
+"""Locus types for the viewer's Γ column: which qubits may be entangled, derived by typing rules.
 
 The type system is after Qafny (Li, Zhu, Cleaveland, Nicolellis, Lee, Chang and Wu, "Qafny: A Quantum-Program Verifier",
-ECOOP 2024; arXiv version 2211.06411v1 by Li, Zhu, Lee, Chang and Wu, titled "Quantum Natural Proof: …"). The qubits are split into
-sessions, groups of qubits that may be entangled; a type environment says that the state is a tensor product across its
-sessions. arXiv v1 calls a group a session; the ECOOP version calls it a locus. Each session has a type:
+ECOOP 2024). The qubits are split into loci, groups of qubits that may be entangled; a type environment says that the
+state is a tensor product across its loci. Identifiers in the code keep the word "session" for a locus (session_types,
+Lattice.session, sessions.py). Each locus has a type:
 
     Nor(b)  the computational basis state |b⟩, up to a phase
     Had(r)  the qubit (|0⟩ + e^{2πi·r}|1⟩)/√2
-    CH      any state of the session's qubits (v1's CH; EN in the ECOOP version)
+    EN      any state of the qubits of the locus
 
 The indices b and r are expressions in the input bits, the classical bits the specification names. b is 0 or 1
 for every value of them, and r is a phase in turns, taken mod 1. The index of Nor or Had may be unknown, written
 Nor or Had. The indices are this tool's own: Qafny's types carry none. Its Had values carry their phases α(r_j), and only the
-upgraded type system of its arXiv version (App. A.5) records the basis bits of a Nor value in the type. Subtyping: Nor(b) ⊑ Nor ⊑ CH
-and Had(r) ⊑ Had ⊑ CH (Nor ⊑ CH and Had ⊑ CH are Qafny's). Nor and Had states are products, so their sessions are single qubits
-(Qafny allows this split; here it is always made); only a CH session holds several qubits.
+upgraded dependent type system of its technical report (arXiv 2211.06411, App. F) records the basis bits of a Nor value in the
+type. Subtyping: Nor(b) ⊑ Nor ⊑ EN and Had(r) ⊑ Had ⊑ EN (Nor ⊑ EN and Had ⊑ EN are Qafny's). Nor and Had states are products,
+so their loci are single qubits (Qafny allows this split; here it is always made); only an EN locus holds several qubits.
 
 The judgment is Γ ⊢ S ⊣ Γ′. The rules read the program text and properties of the gate and measurement matrices,
 computed from the matrices for the values the parameters take:
@@ -33,8 +33,8 @@ written (1 − b)·i₀ + b·i₁. No quantum state is computed here.
 Classical values (loop counters, subscripts q[e], gate parameters) are evaluated as in qhlgen.reach(), and a type
 environment is kept for each classical state. A loop whose counter is known is therefore typed pass by pass (Qafny's T-Loop
 has a premise for each j too, over one environment with the loop variable free). Any other loop is typed by a least fixpoint over the lattice:
-- types join by Nor(b) ⊔ Nor(b′) = Nor when b ≠ b′ (likewise Had), and Nor ⊔ Had = CH;
-- partitions join by merging the sessions that overlap.
+- types join by Nor(b) ⊔ Nor(b′) = Nor when b ≠ b′ (likewise Had), and Nor ⊔ Had = EN;
+- partitions join by merging the loci that overlap.
 
 RULES holds the rule texts the viewer shows, each with where it comes from (Qafny's, adapted from Qafny, or ours). When a
 simulation is given, check() compares: the rules may give a coarser split than the computed states (conservative,
@@ -51,47 +51,47 @@ import sympy as sp
 
 from qhlgen import Assert, Assign, If, Init, Measure, QRef, Seq, Skip, Unitary, While, ceval, cfree, qeval_np, ref_name
 
-NOR, HAD, CH = 'Nor', 'Had', 'CH'
-CHT = (CH, None)
+NOR, HAD, EN = 'Nor', 'Had', 'EN'
+ENT = (EN, None)
 
 # name -> (source, statement of the rule); shown when a rule name is clicked in the viewer
 RULES = {
     'G-Ctrl': ('ours', 'While the gate acts on two or more qubits: a qubit of type Nor(b) on which it is block-diagonal '
                        '(a control: the gate is |0⟩⟨0| ⊗ U<sub>0</sub> + |1⟩⟨1| ⊗ U<sub>1</sub> on it) stays Nor(b) and '
-                       'joins no session. On a basis state the gate only applies U<sub>b</sub> to the other qubits, which '
+                       'joins no locus. On a basis state the gate only applies U<sub>b</sub> to the other qubits, which '
                        'are typed next: with U<sub>0</sub> where b = 0 and with U<sub>1</sub> where b = 1. Qafny\'s '
-                       'T-If, its rule for a quantum conditional, has guard and body in one CH session here.'),
-    'G-One': ('ours; for H on Nor(b), Had(b/2) is the state that the proof rule PH-N of Qafny\'s arXiv version gives',
-              'One qubit is left, so no session changes; its type follows from the gate\'s entries. A gate with one '
+                       'T-If, its rule for a quantum conditional, has guard and body in one EN locus here.'),
+    'G-One': ('ours; for H on Nor(b), Had(b/2) is the state that Qafny\'s proof rule for H on a Nor value gives in its technical report',
+              'One qubit is left, so no locus changes; its type follows from the gate\'s entries. A gate with one '
               'nonzero entry per column keeps Nor and Had: a diagonal one adds its relative phase to Had(r), an '
               'anti-diagonal one flips the bit of Nor(b). A Hadamard-like gate (every entry of modulus 1/√2) turns '
               'Nor(b) into Had, and turns Had(r) back into Nor(b′) when the phase r, plus the relative phase of the '
               'gate\'s first row, is 0 or ½ (for H: r ≡ b′/2). '
-              'Any other gate makes the qubit CH. A qubit inside a CH session leaves the session as it is.'),
-    'G-Perm': ('ours', 'The gate only permutes qubits (SWAP): sessions and types move with the qubits.'),
-    'G-Basis': ('ours; in Qafny\'s oracle semantics a Nor value goes to a Nor value; its T-Oracle asks for a CH session',
+              'Any other gate makes the qubit EN. A qubit inside an EN locus leaves the locus as it is.'),
+    'G-Perm': ('ours', 'The gate only permutes qubits (SWAP): loci and types move with the qubits.'),
+    'G-Basis': ('ours; in Qafny an oracle maps basis-kets to basis-kets, and its T-OP asks for an EN locus',
                 'The qubits left are all Nor and the gate maps basis states to basis states (one nonzero entry per '
                 'column): they stay Nor, with the bits the gate computes.'),
-    'G-Merge': ('ours; Qafny merges sessions with T-Par and the join line of its environment order ⪯',
-                'Otherwise the sessions of the qubits left merge into one CH session.'),
+    'G-Merge': ('ours; Qafny merges loci with T-Par and the join line of its environment order ⪯',
+                'Otherwise the loci of the qubits left merge into one EN locus.'),
     'T-Meas': ('adapted from Qafny T-Mea',
-               'm := M[q] with every outcome a computational basis state: q leaves its session and is Nor; the rest '
-               'of the session stays CH. When the measured qubits come from several sessions, what is left of these '
-               'sessions merges into one CH session. In Qafny the measured qubits leave the environment; here q '
-               'stays, in a basis state. Any other measurement merges the sessions of the measured qubits.'),
-    'T-Init': ('ours; Qafny\'s TInit only allocates fresh qubits',
-               'q := |0⟩: q leaves its session and is Nor(0); the rest of the session stays CH.'),
-    'T-Assign': ('ours; Qafny substitutes classical values while type checking (T-Exp)',
-                 'x := e changes no session; the value of x is tracked.'),
-    'T-Skip': ('Qafny TSkip; the assert case is ours', 'skip and assertions change nothing.'),
-    'T-Seq': ('Qafny T-Seq', 'S₁; S₂: the sessions after S₁ are the sessions before S₂.'),
+               'm := M[q] with every outcome a computational basis state: q leaves its locus and is Nor; the rest '
+               'of the locus stays EN. When the measured qubits come from several loci, what is left of these '
+               'loci merges into one EN locus. In Qafny the measured qubits leave the environment; here q '
+               'stays, in a basis state. Any other measurement merges the loci of the measured qubits.'),
+    'T-Init': ('ours; Qafny\'s core language has no reset statement',
+               'q := |0⟩: q leaves its locus and is Nor(0); the rest of the locus stays EN.'),
+    'T-Assign': ('ours; Qafny substitutes classical values while type checking (T-ExpC)',
+                 'x := e changes no locus; the value of x is tracked.'),
+    'T-Skip': ('Qafny\'s rule for skip; the assert case is ours', 'skip and assertions change nothing.'),
+    'T-Seq': ('Qafny T-Seq', 'S₁; S₂: the loci after S₁ are the loci before S₂.'),
     'T-If': ('ours', 'Classical if (not Qafny\'s T-If, which types a quantum conditional): each branch is typed in the '
                      'classical states that take it, and where both run, the results are joined.'),
     'T-While': ('ours', 'A loop whose counter is known is typed pass by pass, one pass for each value of the counter '
                         '(Qafny\'s T-Loop, for for-loops, also has a premise for each j, over one environment with the '
                         'loop variable free). Any other loop is typed by the least fixpoint over the lattice (joins).'),
     'Join': ('ours', 'Join of two type environments: equal types stay; Nor(b) and Nor(b′) with b ≠ b′ give Nor, '
-                     'likewise Had; Nor and Had give CH. Two partitions join by merging the sessions that overlap.'),
+                     'likewise Had; Nor and Had give EN. Two partitions join by merging the loci that overlap.'),
 }
 
 TYPE_DEFS = {
@@ -100,20 +100,20 @@ TYPE_DEFS = {
     HAD: 'Had(r): the qubit (|0⟩ + e<sup>2πi·r</sup>|1⟩)/√2. The name Had is Qafny\'s; the index r is ours (in Qafny the phase '
          'belongs to the Had value, not to the type). r is a phase in turns, mod 1, written as a binary fraction 0.x₀x₁… = '
          'x₀/2 + x₁/4 + … when it is one. Had without an argument: an equal superposition whose phase is not known.',
-    CH: 'CH: any state of the session\'s qubits, which may be entangled (Qafny v1\'s CH; EN in the ECOOP version). Nor(b) ⊑ Nor ⊑ CH '
-        'and Had(r) ⊑ Had ⊑ CH: Nor ⊑ CH and Had ⊑ CH are Qafny\'s, and the steps Nor(b) ⊑ Nor and Had(r) ⊑ Had are ours.',
+    EN: 'EN: any state of the qubits of the locus, which may be entangled. The name EN is Qafny\'s. Nor(b) ⊑ Nor ⊑ EN '
+        'and Had(r) ⊑ Had ⊑ EN: Nor ⊑ EN and Had ⊑ EN are Qafny\'s, and the steps Nor(b) ⊑ Nor and Had(r) ⊑ Had are ours.',
 }
 
 
 def defs():
-    """Definitions for the viewer: the three types, the rules, sessions and the conservative mark."""
+    """Definitions for the viewer: the three types, the rules, loci and the conservative mark."""
     out = {f'type-{t}': d for t, d in TYPE_DEFS.items()}
     for name, (src, text) in RULES.items():
         out[f'rule-{name}'] = f'({name}, {src}) {text}'
-    out['session'] = ('A session is a group of qubits that may be entangled; a type environment Γ says that the state '
-                      'is a tensor product across its sessions (Qafny\'s session, arXiv 2211.06411v1; the ECOOP 2024 '
-                      'version calls it a locus). Sessions here are derived by the typing rules, not computed from states.')
-    out['conservative'] = ('The rules keep these qubits in one session, but on this line the computed state factors '
+    out['session'] = ('A locus is a group of qubits that may be entangled; a type environment Γ says that the state '
+                      'is a tensor product across its loci (Qafny\'s locus, ECOOP 2024). Loci here are derived by the '
+                      'typing rules, not computed from states.')
+    out['conservative'] = ('The rules keep these qubits in one locus, but on this line the computed state factors '
                            'between them: the rules over-approximate here. They never split finer than the computed '
                            'state; generation stops with an error if they do.')
     return out
@@ -331,7 +331,7 @@ class Ix:
 
     def show(self, t):
         name, idx = t
-        if idx is None or name == CH:
+        if idx is None or name == EN:
             return name
         return f'{name}({self.show_bit(idx) if name == NOR else self.show_phase(idx)})'
 
@@ -341,12 +341,12 @@ def tjoin(a, b):
         return a
     if a[0] == b[0] and a[0] in (NOR, HAD):
         return (a[0], None)
-    return CHT
+    return ENT
 
 
 # ------------------------------------------------------------------ type environments
-# Γ is a tuple of sessions (qubits, type), qubits in program order, sessions ordered by their first qubit.
-# A type is (name, index). Nor and Had sessions are single qubits; a session of several qubits is CH.
+# Γ is a tuple of loci (qubits, type), qubits in program order, loci ordered by their first qubit.
+# A type is (name, index). Nor and Had loci are single qubits; a locus of several qubits is EN.
 
 class Lattice:
     def __init__(self, order):
@@ -362,7 +362,7 @@ class Lattice:
             if t[0] in (NOR, HAD) and len(qs) > 1:
                 out += [((q,), (t[0], None)) for q in qs]  # Nor and Had are products: always split (Qafny allows this split)
             elif len(qs) > 1:
-                out.append((tuple(qs), CHT))
+                out.append((tuple(qs), ENT))
             else:
                 out.append((tuple(qs), t))
         return tuple(sorted(out, key=lambda s: self.at[s[0][0]]))
@@ -372,7 +372,7 @@ class Lattice:
 
     def type_of(self, g, q):
         qs, t = self.session(g, q)
-        return t if len(qs) == 1 else CHT
+        return t if len(qs) == 1 else ENT
 
     def join(self, g1, g2):
         if g1 is None:
@@ -394,21 +394,21 @@ class Lattice:
             blocks.setdefault(find(q), []).append(q)
         out = []
         for qs in blocks.values():
-            out.append((qs, CHT) if len(qs) > 1 else (qs, tjoin(self.type_of(g1, qs[0]), self.type_of(g2, qs[0]))))
+            out.append((qs, ENT) if len(qs) > 1 else (qs, tjoin(self.type_of(g1, qs[0]), self.type_of(g2, qs[0]))))
         return self.canon(out)
 
     def merge(self, g, qs):
-        """The sessions holding any of qs, merged into one CH session."""
+        """The loci holding any of qs, merged into one EN locus."""
         hit = [s for s in g if set(s[0]) & set(qs)]
         rest = [s for s in g if s not in hit]
-        return self.canon(rest + [(tuple(q for s in hit for q in s[0]), CHT)])
+        return self.canon(rest + [(tuple(q for s in hit for q in s[0]), ENT)])
 
     def isolate(self, g, q, t):
-        """q leaves its session with type t; the rest of the session keeps its qubits, as CH."""
+        """q leaves its locus with type t; the rest of the locus keeps its qubits, as EN."""
         qs, old = self.session(g, q)
         rest = [s for s in g if s[0] != qs]
         left = tuple(x for x in qs if x != q)
-        return self.canon(rest + [((q,), t)] + ([(left, CHT)] if left else []))
+        return self.canon(rest + [((q,), t)] + ([(left, ENT)] if left else []))
 
     def retype(self, g, q, t):
         return self.canon([((q,), t) if s[0] == (q,) else s for s in g])
@@ -446,7 +446,7 @@ class Typer:
 
     def _canon_type(self, t):
         name, idx = t
-        if idx is None or name == CH or not self.exact:
+        if idx is None or name == EN or not self.exact:
             return (name, None)
         return (name, self.ix.bit(idx) if name == NOR else self.ix.phase(idx))
 
@@ -549,7 +549,7 @@ class Typer:
                     return (HAD, None if d is None else ix.phase(idx + d))
                 d = _turns(V[1, 0] / V[0, 1])
                 return (HAD, None if d is None else ix.phase(d - idx))
-            return CHT
+            return ENT
         if hadamard_like(V):
             if name == NOR:
                 if not known:
@@ -562,14 +562,14 @@ class Typer:
                 b = None if d is None else ix.half_bit(idx + d)
                 if b is not None:
                     return (NOR, b)
-            return CHT
-        return CHT
+            return ENT
+        return ENT
 
     def _combine(self, outs):
         """The type of one qubit over the branches of the dropped controls: with known conditions, the index is
         Σ condition·index (for Nor(b) controls, (1 − b)·i₀ + b·i₁); otherwise the join."""
         names = {t[0] for _c, t in outs}
-        if len(names) > 1 or CH in names:
+        if len(names) > 1 or EN in names:
             out = outs[0][1]
             for _c, t in outs[1:]:
                 out = tjoin(out, t)
@@ -585,8 +585,8 @@ class Typer:
         a, b = self.show(t), self.show(t2)
         if t2 == t:
             return f'{q} stays {b}'
-        if t2[0] == CH:
-            return f'{q} becomes CH: the rules cannot tell its state after this gate from {a}'
+        if t2[0] == EN:
+            return f'{q} becomes EN: the rules cannot tell its state after this gate from {a}'
         if t[0] == NOR and t2[0] == HAD:
             return f'{q} goes from {a} to {b}: a Hadamard-like gate on a basis state'
         if t[0] == HAD and t2[0] == NOR:
@@ -651,7 +651,7 @@ class Typer:
             sq, t = lat.session(g, q)
             rules.append('G-One')
             if len(sq) > 1:
-                why.append(f'a one-qubit gate on {q} leaves its CH session as it is')
+                why.append(f'a one-qubit gate on {q} leaves its EN locus as it is')
                 return g, rules, why, None
             t2 = self._combine([(c, self._one(m, t)) for c, m in branches])
             why.append(self._why_one(q, t, t2))
@@ -662,7 +662,7 @@ class Typer:
             for pi in perms:
                 out = lat.join(out, lat.relabel(g, {rest[pi[j]]: rest[j] for j in range(len(rest))}))
             rules.append('G-Perm')
-            why.append(f'the gate permutes {", ".join(rest)}: sessions and types move with them')
+            why.append(f'the gate permutes {", ".join(rest)}: loci and types move with them')
             return out, rules, why, None
         if all(lat.type_of(g, q)[0] == NOR for q in rest) and all(basis_map(m) for _c, m in branches):
             ins = [lat.type_of(g, q)[1] for q in rest]
@@ -681,7 +681,7 @@ class Typer:
         before = {lat.session(g, q)[0] for q in rest}
         out = lat.merge(g, rest)
         rules.append('G-Merge')
-        why.append(f'no case above applies to {", ".join(rest)}, so their sessions merge into one CH session')
+        why.append(f'no case above applies to {", ".join(rest)}, so their loci merge into one EN locus')
         merged = lat.session(out, rest[0])[0] if len(before) > 1 else None
         return out, rules, why, merged
 
@@ -694,7 +694,7 @@ class Typer:
             for (q,) in self._qubits((s.q,), env):
                 split = [q] if len(lat.session(g, q)[0]) > 1 else None
                 outs.append((lat.isolate(g, q, (NOR, sp.Integer(0) if self.exact else None)),
-                             (['T-Init'], [f'{q} is reset to |0⟩: it leaves its session as Nor(0)'], None, split)))
+                             (['T-Init'], [f'{q} is reset to |0⟩: it leaves its locus as Nor(0)'], None, split)))
             if len(outs) == 1:
                 return outs[0]
             if not outs:
@@ -712,7 +712,7 @@ class Typer:
                 vals = self._values(s.params, env)
                 if vals is None:
                     out = lat.merge(g, qs)
-                    outs.append((out, (['G-Merge'], ['the gate parameters are not known: the sessions merge'],
+                    outs.append((out, (['G-Merge'], ['the gate parameters are not known: the loci merge'],
                                        lat.session(out, qs[0])[0], None)))
                     continue
                 for v in vals:
@@ -732,18 +732,18 @@ class Typer:
                         if len(lat.session(out, q)[0]) > 1:
                             split.append(q)
                         out = lat.isolate(out, q, (NOR, None))
-                    why = f'{", ".join(qs)} measured in the computational basis: Nor, out of its session'
+                    why = f'{", ".join(qs)} measured in the computational basis: Nor, out of its locus'
                     left = [x for s_qs, _ in g if set(s_qs) & set(qs) for x in s_qs if x not in qs]
                     if len({lat.session(out, x)[0] for x in left}) > 1:
-                        # an outcome |b⟩⟨v| with v entangled across the sessions entangles what is left of them
+                        # an outcome |b⟩⟨v| with v entangled across the loci entangles what is left of them
                         out = lat.merge(out, left)
                         merged = lat.session(out, left[0])[0]
-                        why += '; what is left of their sessions may now be entangled and merges into one CH session'
+                        why += '; what is left of their loci may now be entangled and merges into one EN locus'
                     outs.append((out, (['T-Meas'], [why], merged, split or None)))
                 else:
                     out = lat.merge(g, qs)
                     outs.append((out, (['T-Meas'], ['the measurement is not in the computational basis: the '
-                                                     'sessions of the measured qubits merge'], None, None)))
+                                                     'loci of the measured qubits merge'], None, None)))
         if not outs:
             return None, (['T-Skip'], ['no transition: Dist fails'], None, None)
         res = None
@@ -843,11 +843,11 @@ class Typer:
         raise TypeError(s)
 
     def gamma_json(self, g):
-        """[qubits, type, index as text] per session, for the viewer."""
+        """[qubits, type, index as text] per locus, for the viewer."""
         out = []
         for qs, (name, idx) in g:
             shown = None
-            if idx is not None and name != CH:
+            if idx is not None and name != EN:
                 shown = self.ix.show_bit(idx) if name == NOR else self.ix.show_phase(idx)
             out.append([list(qs), name, shown])
         return out
@@ -856,18 +856,18 @@ class Typer:
 # ------------------------------------------------------------------ declaring the input, checking, payload
 
 def declare(ctx, *groups):
-    """The input's sessions and types, as the specification states them (in Qafny they are the type environment σ
+    """The input's loci and types, as the specification states them (in Qafny they are the type environment σ
     of the triple, e.g. {x[0, n) : Nor}). Every qubit is listed exactly once:
-    ('Nor', q1, q2, ...) and ('Had', ...) make each listed qubit its own session, with its bit or phase unknown;
+    ('Nor', q1, q2, ...) and ('Had', ...) make each listed qubit its own locus, with its bit or phase unknown;
     ('Nor', {q1: b1, ...}) gives each qubit's bit, an expression in the input bits (SymPy, 0 or 1);
     ('Had', {q1: r1, ...}) gives each qubit's phase in turns, so that the qubit is (|0⟩ + e^{2πi·r}|1⟩)/√2;
-    ('CH', q1, q2, ...) makes one CH session of the listed qubits."""
+    ('EN', q1, q2, ...) makes one EN locus of the listed qubits."""
     out, seen = [], []
     for t, *rest in groups:
-        if t not in (NOR, HAD, CH):
+        if t not in (NOR, HAD, EN):
             raise ValueError(f'unknown type {t}')
-        if t == CH:
-            out.append((tuple(rest), CHT))
+        if t == EN:
+            out.append((tuple(rest), ENT))
             seen += rest
         elif len(rest) == 1 and isinstance(rest[0], dict):
             for q, e in rest[0].items():
@@ -882,7 +882,7 @@ def declare(ctx, *groups):
 
 
 def _blocks_inside(groups, g):
-    """Each group lies inside one session of g."""
+    """Each group lies inside one locus of g."""
     return all(any(set(gr) <= set(qs) for qs, _ in g) for gr in groups)
 
 
@@ -926,7 +926,7 @@ def _matches(t, a, b, sub):
 
 
 def _check_types(typer, g, vec, sub, where):
-    """Every single-qubit session of g with type Nor or Had matches the numeric state vec."""
+    """Every single-qubit locus of g with type Nor or Had matches the numeric state vec."""
     order = typer.lat.order
     for qs, t in g:
         if len(qs) == 1 and t[0] in (NOR, HAD):
@@ -936,20 +936,20 @@ def _check_types(typer, g, vec, sub, where):
 
 
 def _check_input(typer, vecs_subs, cut):
-    """The declared input against input state vectors: the state factors across the declared sessions, and each
+    """The declared input against input state vectors: the state factors across the declared loci, and each
     single qubit is the declared basis state or equal superposition, with the declared bit or phase."""
     order = typer.lat.order
     for v, sub in vecs_subs:
         for qs, _t in typer.pre:
             if len(qs) < len(order) and not cut(v, [order.index(q) for q in qs]):
-                raise ValueError(f'declared input session {qs} is entangled with the rest in the input state')
+                raise ValueError(f'declared input locus {qs} is entangled with the rest in the input state')
         _check_types(typer, typer.pre, v, sub, 'the declared input')
 
 
 def check(typer, sim):
-    """Rules against the computed states. Raises if a rule session is finer than the computed groups, or if a known
+    """Rules against the computed states. Raises if a rule locus is finer than the computed groups, or if a known
     bit or phase does not match the computed state (unsound); returns, per row the simulation records, 'agree' or
-    'conservative' with the sessions that are coarser."""
+    'conservative' with the loci that are coarser."""
     from simulate import line_groups
     sim_groups = line_groups(sim)
     rows = {}
@@ -958,7 +958,7 @@ def check(typer, sim):
         if g is None:
             continue
         if not _blocks_inside(groups, g):
-            raise AssertionError(f'session types are finer than the computed state after line {key}: '
+            raise AssertionError(f'the loci are finer than the computed state after line {key}: '
                                  f'rules {typer.gamma_json(g)}, state groups {groups}')
         if key != 'post' and key in typer.at:  # the first pass, as the row shows it
             for _env, vec in sim.records[key].values():
@@ -977,7 +977,7 @@ def check(typer, sim):
             gs = sim.groups_of(vec)
             match = [g for e, g in per.items() if set(e) <= set(sig)]
             if match and not any(_blocks_inside(gs, g) for g in match):
-                raise AssertionError(f'session types are finer than the computed state after line {line} '
+                raise AssertionError(f'the loci are finer than the computed state after line {line} '
                                      f'with {dict(sig)}: rules {[typer.gamma_json(g) for g in match]}, state groups {gs}')
             if len(match) == 1:
                 for s in sim.samples:
@@ -1032,7 +1032,7 @@ def _prev_rows(prog):
 
 
 def session_types(ctx, prog, pre, sim=None, precondition=None):
-    """The Γ column: sessions and types after each line, by the typing rules, with the rules each line used.
+    """The Γ column: loci and types after each line, by the typing rules, with the rules each line used.
 
     pre: the declared input (declare()). sim: a Simulator that has run, to check the rules against the computed
     states and to check the declared input. precondition: (phi, A), to check the declared input in a numeric

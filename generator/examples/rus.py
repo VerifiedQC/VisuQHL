@@ -126,9 +126,9 @@ if variant == 'ok':
                     max_iters=3)
     sim.run(prog, {'m': None, 'k': None, 'N': 3}, sp.kronecker_product(any_a, psi))
     states, evo, probs = states_payload(sim, ctx, prog, measured='m')
-    # Γ: sessions and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
+    # Γ: loci and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
     # the specification (in Qafny: the type environment σ of the triple). The simulation only checks them.
-    types = session_types(ctx, prog, declare(ctx, ('CH', 'a'), ('CH', 'd')), sim=sim)
+    types = session_types(ctx, prog, declare(ctx, ('EN', 'a'), ('EN', 'd')), sim=sim)
     extra = {'run': {'N': 3}, 'states': states, 'types': types, 'evo': evo, 'probs': probs, 'statesNote': 'computed by symbolic simulation'}
     export_js(out, 'rus', payload(gen, root, prog, SOURCE, 'Repeat-until-success (RUS)', extra=extra))
     print('states:', {k: v for k, v in states.items()})

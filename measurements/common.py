@@ -1,11 +1,12 @@
-"""Shared parts of the measurement drivers (table1.py, identical.py, nbtime.py, profile.py, table2.py).
+"""Shared parts of the measurement drivers (table1.py, identical.py, nbtime.py, profile_generate.py, table2.py,
+premises.py).
 
 The repository root is the parent of this folder. Every driver copies the project into a new temporary directory and
 runs the example scripts there, so the runs write their data files into the copy and never into app/proofs of the
 checkout. The children run with Python's bytecode cache at its default: PYTHONDONTWRITEBYTECODE and
 PYTHONPYCACHEPREFIX are removed from their environment and python is called without -B. The scripts that run inside
-the copy (table1_runner.py, table2_runner.py, table2_full.py and the child part of profile.py) do not import this
-module, so nothing is written into this folder."""
+the copy (table1_runner.py, table2_runner.py, table2_full.py, premises_runner.py and the child part of
+profile_generate.py) do not import this module, so nothing is written into this folder."""
 import json
 import os
 import platform

@@ -184,7 +184,7 @@ svg.wires .band:is(.s0, .s1, .s2, .s3) { fill: var(--sc-band); }
 .bt { font-family: var(--sans); font-size: 10px; font-weight: 600; color: #fff; border-radius: 3px; padding: 0 4px; margin-right: 5px; }
 .bt.b0 { background: var(--m0); } .bt.b1 { background: var(--m1); }
 .warn { color: #b00; }
-/* a session the rules keep together although the computed state factors: the rules over-approximate here */
+/* a locus the rules keep together although the computed state factors: the rules over-approximate here */
 .grp.cons { outline: 1px dashed #8a8a84; outline-offset: 1px; }
 .tag.cons { border-style: dashed; }
 /* the classical values of the pass a row in a loop shows, when they differ from the row above */

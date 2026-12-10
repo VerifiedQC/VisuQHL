@@ -194,10 +194,10 @@ if __name__ == '__main__':
     sim = Simulator(ctx, names=names, max_iters=8)  # the inner loop runs 4 times
     sim.run(prog, {'l': None, 'k': None}, psi)
     states, evo, probs = states_payload(sim, ctx, prog)
-    # Γ: sessions and types by the typing rules (sessions.py); the input's are part of the specification (in Qafny:
-    # the type environment σ of the triple). An arbitrary input of the four qubits is one CH session. The simulation
+    # Γ: loci and types by the typing rules (sessions.py); the input's are part of the specification (in Qafny:
+    # the type environment σ of the triple). An arbitrary input of the four qubits is one EN locus. The simulation
     # only checks the types.
-    types = session_types(ctx, prog, declare(ctx, ('CH', *ctx.qubits)), sim=sim)
+    types = session_types(ctx, prog, declare(ctx, ('EN', *ctx.qubits)), sim=sim)
     extra = {'states': states, 'types': types, 'evo': evo, 'probs': probs, 'statesNote': 'computed by symbolic simulation',
              'group': 'QEDIA'}
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'app', 'proofs', 'bk.gen.js')

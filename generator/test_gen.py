@@ -2,55 +2,53 @@
 
 Fresh bound variable. Every application of Rule-Loop-tot gets its own variable z1, z2, ... in its termination
 premise {φ ∧ b ∧ t = z, I} S {t < z, I}. An inner loop's termination premise is derived inside the outer loop's, so
-with one shared z its left side held both t_outer < z and t_inner = z, which can be unsatisfiable, and the checker
-then reported a vacuous entailment as checked.
+with one shared z its left side would hold both t_outer < z and t_inner = z, which can be unsatisfiable, and the
+checker would report a vacuous entailment as checked.
   test_nested_wrong_rank: outer bound function 10 − i, inner bound function 5 + j, which grows. With a shared z the
-  inner termination entailment inside the outer termination premise had 10 − (i + 1) < z ∧ 5 + j = z on its left
-  (with i < 2 and j < 2, z ≥ 9 and z ≤ 6): the old generator marked it checked. Now it fails with a counterexample.
+  inner termination entailment inside the outer termination premise would have 10 − (i + 1) < z ∧ 5 + j = z on its
+  left (with i < 2 and j < 2, z ≥ 9 and z ≤ 6). With fresh variables it fails with a counterexample.
   test_sequential_loops: two loops one after the other get different variables, and neither is a declared variable.
   test_fresh_name_avoids_used_names: a candidate that the program or the specification already uses is skipped.
 
 Termination premises. The user's quantum invariant is replaced by I only inside a termination premise.
-  test_top_level_identity_post: a top-level loop whose postcondition has quantum part I keeps the user's invariant P
-  (the old generator, which guessed from the quantum part I, replaced P by I).
+  test_top_level_identity_post: a top-level loop whose postcondition has quantum part I keeps the user's invariant P.
   test_nested_in_termination_premise: an inner loop inside a termination premise still keeps I and the classical facts
   its body cannot change, instead of its own invariant; the same inner loop in the invariant premise keeps its invariant.
-  test_termination_premise_holds_only_identity (2026-12-03): an inner loop there whose body assigns a variable of the
-  premise's postcondition keeps I too, with the user's classical invariant alone. Before, it kept the user's quantum
-  invariant, so 2I stood inside a termination premise, also in a derivation with every verification condition checked.
+  test_termination_premise_holds_only_identity: an inner loop there whose body assigns a variable of the premise's
+  postcondition keeps I too, with the user's classical invariant alone.
 
-Checker hardening (2026-12-01); each of these failed, or showed the wrong result, on the checker before it.
+Checker hardening.
   A. Value analysis (check_domains, domain_violations, reach): a fixpoint at each loop head with no pass limit; a value
   outside the declared domain is recorded with its statement and its environment dropped, so a runaway loop stops.
-  Bits are tracked like bounded integers, measurements included. Before: bits were not tracked (m := 2 passed), a loop
-  was cut after 60 passes (x in 0..60 reaching 61 passed), and a runaway loop listed x = 6 .. 60.
+  Bits are tracked like bounded integers, measurements included: m := 2 is out of range, x in 0..60 reaching 61 after
+  61 passes is found, and a runaway loop is reported once, at x = 6.
   B. Powers in Z3 (pow_ranges, to_z3): a variable exponent is encoded exactly once 0 ≤ e ≤ POW_MAX is proved from the
-  entailment's own hypotheses; otherwise the condition is a hole. Before: n = 31 ⊨ 2^n = 2147483648 failed with an
-  arbitrary value for the power, and 2^n ≥ 1 for a nat n failed with 2^31 = 0.
-  C. Matrix legality (classify_matrix, IllegalMatrixError): every named predicate is proved Hermitian and positive
-  semidefinite, found illegal (generation stops), or noted (payload 'matrixNotes' and a warning line). Before: the
-  nilpotent predicate [[0, 1], [0, 0]] ≤ I was checked by the projector rule. The verdicts are cached on the Context
-  by matrix content, so a re-run classifies only what changed (test_matrix_classified_once_per_content).
+  entailment's own hypotheses; otherwise the condition is a hole. So n = 31 ⊨ 2^n = 2147483648 is proved, and
+  2^n ≥ 1 for a nat n is a hole.
+  C. Matrix legality (classify_matrix, IllegalMatrixError): every named predicate is proved Hermitian, positive
+  semidefinite and at most I, found illegal (generation stops), or noted (payload 'matrixNotes' and a warning line).
+  The nilpotent predicate [[0, 1], [0, 0]], which satisfies the projector rule's trace identities, stops generation.
+  The verdicts are cached on the Context by matrix content, so a re-run classifies only what changed
+  (test_matrix_classified_once_per_content).
 
-Measurement events (simulate.py, 2026-12-01). Every execution of a measurement is an event with its line, its pass and
-the outcomes before it, and its own conditional probabilities (payload 'probs', keyed by line and history). Before,
-the probabilities were kept per measurement name, so a later line or pass overwrote an earlier one, and the states of
-two histories that reached the same line with the same last outcome were merged.
+Measurement events (simulate.py). Every execution of a measurement is an event with its line, its pass and the
+outcomes before it, and its own conditional probabilities (payload 'probs', keyed by line and history). A later line or
+pass does not overwrite an earlier one, and two histories that reach the same line with the same last outcome stay
+apart.
   D. test_events_same_gate_two_lines: M on two lines, 1/2 and 1/4. test_events_loop_passes: one line, 1/2 in the first
   pass and 1/4 in the second, and the loop exit keeps all four histories apart. test_events_two_variables: the second
   variable's probabilities depend on the first outcome (1/2 or 1, with "0" for the outcome that cannot occur).
 
-Reset with a classical subscript (2026-12-01): q[e] := |0⟩ for any classical expression e, like a gate's qubits.
+Reset with a classical subscript: q[e] := |0⟩ for any classical expression e, like a gate's qubits.
   E. test_init_dynamic_subscript: l := l + 1; q[l] := |0⟩ in a loop over l. Axiom-Init substitutes into the subscript
   (F_B[q[l + 1]](Z(l + 1)) before l := l + 1), every verification condition is checked, the value analysis lists the
-  qubits it may reset, the session types and the simulation reset q[l] for the value l has in each pass.
+  qubits it may reset, the locus types and the simulation reset q[l] for the value l has in each pass.
 
-Gates, measurements and the projector rule (2026-12-01, second round); each of these failed on the checker before it.
+Gates, measurements and the projector rule.
   F. Legality of gates and measurements (classify_gate, classify_measurement, Context.gate, Context.measurement,
   Context.note_np_op): a gate matrix must be unitary (U†U = I) and a measurement complete (Σ M_i†M_i = I). Each is
   proved by SymPy, found illegal (generation stops with IllegalMatrixError), or noted (payload 'matrixNotes' and a
-  warning line), with the sampling, seed and caching of the predicate check. Before: gates and measurement operators
-  were used as given, and a non-unitary gate or an incomplete measurement gave a derivation with marks.
+  warning line), with the sampling, seed and caching of the predicate check.
     test_gate_not_unitary_raises: a constant gate, a gate with a symbol not declared real, one member G(2) of a gate
     family and a gate of a numeric context, each not unitary, stop generation with the gate's name and the reason.
     test_measurement_incomplete_raises: a measurement with the operator |0⟩⟨0| alone, and one of a numeric context
@@ -60,15 +58,14 @@ Gates, measurements and the projector rule (2026-12-01, second round); each of t
     test_gate_tested_is_noted: in a numeric context a gate given as a function, a gate given as a fixed array and a
     measurement are tested in floating point, and each gets a note and a warning line.
   G. Projector rule marks (_projector_rule, _supported): its result is checked when A = A† and B ≥ 0 are proved, and
-  tested when one rests on numeric evidence, with that fact and the predicates in the detail. Before: B ≥ 0 on numeric
-  evidence gave checked (test_projector_rule_marks).
+  tested when one rests on numeric evidence, with that fact and the predicates in the detail
+  (test_projector_rule_marks).
 
-The quantum pre-test (_psd_counterexample, 2026-12-01). A difference matrix B − A without symbols has one value.
+The quantum pre-test (_psd_counterexample). A difference matrix B − A without symbols has one value.
   H. test_pretest_constant_once: it is converted to floating point and given to mpmath's eigenvalue routine once, and no
-  random value is drawn. Before: the same matrix was evaluated ctx.samples (12) times.
+  random value is drawn.
   test_pretest_symbolic_samples: a difference with symbols is still evaluated at ctx.samples random values from ctx.rng,
-  and the counterexamples are the ones the pre-test gave before this change (theta=2.03 at the first value,
-  c0=1.1+0.42j at the fourth). This test passes on the old pre-test too; it pins its behaviour.
+  and the counterexamples are pinned (theta=2.03 at the first value, c0=1.1+0.42j at the fourth).
 
 Run:  generator/.venv/bin/python generator/test_gen.py      (also collected by pytest, if installed)
 """
@@ -261,9 +258,7 @@ def test_termination_premise_holds_only_identity():
     assert parts and all(Q.is_identity(a) for a in parts), parts
 
 
-# ---------------------------------------------------------------- hardening of the checker (2026-12-01)
-# These tests reach new names through the module (Q.domain_violations, Q.POW_MAX, Q.classify_matrix,
-# Q.IllegalMatrixError), so this file still imports, and the older tests still run, on a qhlgen without them.
+# ---------------------------------------------------------------- hardening of the checker
 
 import io  # noqa: E402
 from contextlib import redirect_stdout  # noqa: E402
@@ -322,8 +317,7 @@ def test_domains_runaway_loop_stops():
     ctx, prog = program({'x': (0, 5)}, 'x := 0;\nwhile true do\n  x := x + 1\nod')
     assert Q.check_domains(ctx, prog) == ['x can be 6, outside its declared range 0..5'], Q.check_domains(ctx, prog)
     # an untracked counter (nat) keeps its test open both ways; the bounded one still stops at its first escape. The
-    # true side remembers the guard n > 0, so n - 1 stays a nat (2026-12-02: nat assignments are checked, and facts
-    # from guards are kept; between the two changes this listed a "cannot show" for n as well)
+    # true side remembers the guard n > 0, so n - 1 stays a nat
     ctx, prog = program({'x': (0, 3), 'n': 'nat'}, 'x := 0;\nwhile n > 0 do\n  x := x + 1;\n  n := n - 1\nod')
     assert Q.check_domains(ctx, prog) == ['x can be 4, outside its declared range 0..3'], Q.check_domains(ctx, prog)
 
@@ -365,7 +359,7 @@ def test_pow_unbounded_exponent_is_hole():
     assert st == 'hole' and 'exponent c not shown' in note, (st, note)
     assert Q.check_classical(ctx, parse_expr('c >= 0'), parse_expr('2 ^ c >= 1'))[0] == 'proved'
     # in a quantum entailment: no classical state satisfies 2^n = 0, so a comparison there must not be reported
-    # as failing (with an unconstrained power it was: n = 31, 2^n = 0, and I ≤ P fails)
+    # as failing (with an unconstrained power it would be: n = 31, 2^n = 0, and I ≤ P fails)
     ctx = Context(qubits=['q'], cvars={'x': 'bit', 'n': 'nat'}, gates={}, meas={},
                   preds={'J': lambda x: P0 if x == 0 else P1}, params=[])
     st, note = Q.check_quantum(ctx, parse_expr('x = 0 and 2 ^ n = 0'), QId(), QName('J', (Var('x'),)))
@@ -383,7 +377,7 @@ def test_pow_expression_exponent():
 
 
 # C. Matrix legality: every named predicate is classified as proved legal (Hermitian and positive semidefinite),
-# found illegal (generation stops), or unknown (the checks run as before, with a note on the payload).
+# found illegal (generation stops), or unknown (the checks still run, with a note on the payload).
 
 def generate_with(preds, pre, post, sampler=None):
     ctx = Context(qubits=['q'], cvars={}, gates={}, meas={}, preds=preds, params=[], sampler=sampler, samples=4)
@@ -677,7 +671,7 @@ def test_events_loop_passes():
     for k, m in (('5:m=0', 0), ('5:m=1', 1)):
         assert (evs[k]['env'], evs[k]['p']) == ({'l': 1, 'm': m}, ['1/4', '3/4']), evs[k]
     assert evs['']['pn'] != evs['5:m=0']['pn']
-    # the loop exit and the postcondition keep the four histories apart (before: one entry per last outcome)
+    # the loop exit and the postcondition keep the four histories apart
     for key in ('7', 'post'):
         brs = states[key]['branches']
         assert [b['path'] for b in brs] == ['5:m=0 5:m=0', '5:m=0 5:m=1', '5:m=1 5:m=0', '5:m=1 5:m=1'], brs
@@ -738,7 +732,7 @@ def test_init_dynamic_subscript():
     js = data['program']['items'][1]['body']['items'][1]
     assert (js['kind'], js['qs'], js['dyn'], js['may']) == ('init', ['q[l]'], True, qubits), js
     assert js['refs'] == [{'arr': 'q', 'idx': {'t': 'var', 'n': 'l'}}], js['refs']
-    # session types and simulation: each pass resets the qubit that l names then
+    # locus types and simulation: each pass resets the qubit that l names then
     u0, u1 = sp.symbols('u0 u1')
     plus = sp.Matrix([1, 1]) / sp.sqrt(2)
     sim = Simulator(ctx, names=[('|0⟩', E0), ('|1⟩', E1), ('|+⟩', plus), ('any', sp.Matrix([u0, u1]))])
@@ -751,9 +745,9 @@ def test_init_dynamic_subscript():
     assert [(r['env'], r['q[1]'], r['q[2]'], r['q[3]']) for r in states['byEnv']['4']] == [
         ({'l': 1}, '|0⟩', '|+⟩', 'any'), ({'l': 2}, '|0⟩', '|0⟩', 'any'), ({'l': 3}, '|0⟩', '|0⟩', '|0⟩')], states['byEnv']['4']
     assert states['post'] == {'q[1]': '|0⟩', 'q[2]': '|0⟩', 'q[3]': '|0⟩'}, states['post']
-    types = session_types(ctx, prog, declare(ctx, ('Nor', {'q[1]': 1}), ('Had', {'q[2]': 0}), ('CH', 'q[3]')), sim=sim)
+    types = session_types(ctx, prog, declare(ctx, ('Nor', {'q[1]': 1}), ('Had', {'q[2]': 0}), ('EN', 'q[3]')), sim=sim)
     passes = types['byEnv']['4']
-    assert [(p['env'], p['why']) for p in passes] == [({'l': i}, [f'q[{i}] is reset to |0⟩: it leaves its session as Nor(0)'])
+    assert [(p['env'], p['why']) for p in passes] == [({'l': i}, [f'q[{i}] is reset to |0⟩: it leaves its locus as Nor(0)'])
                                                        for i in (1, 2, 3)], passes
     assert passes[2]['gamma'] == [[[q], 'Nor', '0'] for q in qubits], passes[2]
     assert types['rows']['post']['gamma'] == [[[q], 'Nor', '0'] for q in qubits], types['rows']['post']

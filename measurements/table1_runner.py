@@ -13,7 +13,7 @@ runs unmodified, and only these wrappers are installed before it:
 Annotations = loop invariants + bound functions + assert statements (intermediate assertions) of the program passed to
 generate; the specification is not counted. rus.py, qft.py and qftloop.py derive their versions with a broken
 annotation after the main derivation, in the same process. The process exits right after the last derivation, so the
-symbolic simulation and the session analysis of the script do not run here. The script writes its data files into the
+symbolic simulation and the locus analysis of the script do not run here. The script writes its data files into the
 copy's app/proofs.
 """
 import json

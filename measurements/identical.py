@@ -1,13 +1,13 @@
 """The data files of the 14 example scripts: identical across three runs and to app/proofs of the checkout.
 
-usage: python measurements/identical.py --out DIR [--python PY] [--no-wait] [--keep-copy] [example ...]
+usage: python measurements/identical.py --out DIR [--python PY] [--runs N] [--no-wait] [--keep-copy] [example ...]
 
 Copies the project into a new temporary directory, then runs each example script three times as a user runs it
 (python generator/examples/<name>.py in the copy, default bytecode cache), one process at a time. Before each run the
 script's data files are deleted from the copy's app/proofs. After each run their SHA-256 is recorded and compared
 across the three runs and with app/proofs of the checkout, which is only read. The process wall time of each run is
-recorded too: it is the whole-script time in README.md, "Reproducing the paper" (interpreter start, imports, derivation, symbolic
-simulation, session types, data file). Waits for a quiet machine first and logs the load into DIR/load.log.
+recorded too: it is the whole-script time in README.md, "Reproducing the tables of the paper" (interpreter start, imports, derivation, symbolic
+simulation, locus types, data file). Waits for a quiet machine first and logs the load into DIR/load.log.
 Writes DIR/identical.json, DIR/identical.log, DIR/run-info.json; exits with status 1 if a file differs.
 """
 import argparse

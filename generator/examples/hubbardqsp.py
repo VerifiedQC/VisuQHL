@@ -42,10 +42,11 @@ inside pass k each fragment loop carries the prefix of its gate chain applied to
 (prepPreQ :400, sgnMidQ :455, ctrlPreQ :466, unprepPreQ :536). Bound functions (loop.rank): x − c, 2^x − i, d − k, and
 those of the fragments' counted loops.
 
-The verification conditions are tested numerically (status ≈) in a 256-dimensional space, on random (t, U), random QSP
-angles φ_0, φ_1 and random unit ψ, for every counter value that the condition allows; the classical parts and the Dist
-conditions are proved by Z3. QEDIA's Tier 2 and 3 results (the qubitization rotation, the transfer of an ε-close QSP
-polynomial) are not triples of this program and are not part of the example. The Γ column is not simulated (8 qubits).
+The verification conditions that compare two different quantum predicates are tested numerically (status ≈) in a
+256-dimensional space, on random (t, U), random QSP angles φ_0, φ_1 and random unit ψ, for every counter value that
+the condition allows; the classical parts and the Dist conditions are proved by Z3. QEDIA's Tier 2 and 3 results
+(the qubitization rotation, the transfer of an ε-close QSP polynomial) are not triples of this program and are not
+part of the example. The Γ column is not simulated (8 qubits).
 
 Run:  generator/.venv/bin/python generator/examples/hubbardqsp.py
 """
@@ -349,9 +350,9 @@ if __name__ == '__main__':
     print(f'generated in {elapsed:.1f}s')
     print_tree(gen, root)
     print('status counts:', summarize(root))
-    # Γ: sessions and types by the typing rules (sessions.py). The input's are part of the specification (in
+    # Γ: loci and types by the typing rules (sessions.py). The input's are part of the specification (in
     # Qafny: the type environment σ of the triple) and are checked against the precondition; there is no simulation to check the rest.
-    types = session_types(ctx, prog, declare(ctx, ('CH', *[q for q in ctx.qubits if q.startswith('s[')]),
+    types = session_types(ctx, prog, declare(ctx, ('EN', *[q for q in ctx.qubits if q.startswith('s[')]),
                                              ('Nor', {q: 0 for q in ctx.qubits if q.startswith('a[')})),
                           precondition=(TRUE, QName('Pre')))
     extra = {'statesNote': 'not simulated: 8 qubits', 'types': types, 'group': 'QEDIA'}

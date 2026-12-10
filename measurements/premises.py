@@ -4,7 +4,7 @@ usage: python measurements/premises.py --out DIR [--python PY] [--keep-copy] [ex
 
 The project is copied into a temporary directory (common.copy_project), and premises_runner.py runs once for each
 example script of the copy. Results go to DIR: <name>.json for each example, premises.json with one summary per example,
-and premises.txt, the table below. No time is measured here.
+and premises.txt, a table with the columns below. No time is measured here.
 
 Columns of premises.txt. `proof`: finished when the derivation has no tested, failed or open verification condition
 and SymPy proved every matrix that it evaluates legal (no matrix note).

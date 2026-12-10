@@ -14,7 +14,7 @@ This repository accompanies the paper *VisuQHL: Generating and Exploring Quantum
 
 | Folder | Contents |
 |---|---|
-| `generator/` | The generator and checker (`qhlgen.py`), the session analysis for the Γ column (`sessions.py`), the simulator (`simulate.py`), the notebook front end (`qhlview.py`), the example scripts and the tests |
+| `generator/` | The generator and checker (`qhlgen.py`), the locus analysis for the Γ column (`sessions.py`), the simulator (`simulate.py`), the notebook front end (`qhlview.py`), the example scripts and the tests |
 | `app/` | The viewer, a static web page. `proofs/` holds the data files of the examples |
 | `notebook/` | A Jupyter notebook that derives one program step by step |
 | `measurements/` | The scripts and raw results for Tables 1 and 2 of the paper |
@@ -58,7 +58,7 @@ Two points are left to the author of a program.
   asks for a legal matrix at every value in the declared range of `k`. `measurements/premises.py` checks this for
   the examples.
 - With numeric (NumPy) matrices the Γ column chooses its rules on random samples of the gate matrices. The Notes line
-  says so, and the soundness proof of the session analysis covers exact matrices.
+  says so, and the soundness proof of the locus analysis covers exact matrices.
 
 ## Examples
 
@@ -100,8 +100,9 @@ verification condition was checked, and its counterexample when it fails. Run st
 program and asks for the outcome at each measurement. Export saves the automaton as SVG and the steps as LaTeX.
 
 The Γ column lists after each line which qubits may be entangled and the state of each group. The groups come from a
-session analysis in the style of Qafny's session types, and the states come from a symbolic simulation.
-`generator/sessions-soundness.md` proves the analysis sound: qubits in different sessions are not entangled.
+locus analysis in the style of Qafny's locus type system, and the states come from a symbolic simulation.
+`generator/sessions-soundness.md` proves the analysis sound: qubits in different loci are not entangled. Identifiers
+in the code keep the word "session" for a locus.
 
 ## Notebook
 

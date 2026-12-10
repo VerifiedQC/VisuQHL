@@ -88,9 +88,9 @@ sim = Simulator(ctx,
                 scalars=[(c0, nm('psi', 'c₀')), (c1, nm('psi', 'c₁'))])
 sim.run(prog, {'m': None}, kron(psi, tstate))
 states, evo, probs = states_payload(sim, ctx, prog, measured='m')
-# Γ: sessions and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
+# Γ: loci and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
 # the specification (in Qafny: the type environment σ of the triple). The simulation only checks them.
-types = session_types(ctx, prog, declare(ctx, ('CH', 'q'), ('Had', {'a': sp.Rational(1, 8)})), sim=sim)
+types = session_types(ctx, prog, declare(ctx, ('EN', 'q'), ('Had', {'a': sp.Rational(1, 8)})), sim=sim)
 print('states:', states)
 extra = {'states': states, 'types': types, 'evo': evo, 'probs': probs, 'statesNote': 'computed by symbolic simulation'}
 out = os.path.join(os.path.dirname(__file__), '..', '..', 'app', 'proofs', 'tgate.gen.js')

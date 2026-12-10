@@ -67,7 +67,7 @@ from sessions import declare, session_types  # noqa: E402
 sim = Simulator(ctx, names=[('|0⟩', k0), ('|1⟩', k1), ('|+⟩', plus)])
 sim.run(prog, {}, ket00)
 states, evo, probs = states_payload(sim, ctx, prog)
-# Γ: sessions and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
+# Γ: loci and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
 # the specification (in Qafny: the type environment σ of the triple). The simulation only checks them.
 types = session_types(ctx, prog, declare(ctx, ('Nor', {q: 0 for q in ctx.qubits})), sim=sim)
 print('states:', states)

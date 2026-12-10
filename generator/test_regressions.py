@@ -1,4 +1,5 @@
-"""Regression cases from the December 2 review. Run this file with the generator's Python environment."""
+"""Regression tests of the generator, the simulator and the locus analysis. Run this file with the generator's
+Python environment."""
 import unittest
 import random
 import re
@@ -78,11 +79,11 @@ def with_loop(source, invariant, rank):
 
 
 class DomainInductionTests(unittest.TestCase):
-    """Second review of 2026-12-02. Every assignment keeps the declared domain of its variable (nat included), so every
+    """Every assignment keeps the declared domain of its variable (nat included), so every
     check may assume the declared domains; untracked variables keep the values that assignments give them."""
 
     def test_nat_assigned_negative_stops_generation(self):
-        # The loop never terminates. Before: n >= 0 was assumed, the body looked unreachable, and 4 VCs were checked.
+        # The loop never terminates.
         ctx = context(cvars={'n': 'nat'})
         prog = with_loop('n := -1; while n < 0 do skip od', TRIVIAL, q.Num(1))
         with self.assertRaisesRegex(q.RangeError, r'^n can be -1, outside its declared range 0\.\.$'):
@@ -103,7 +104,7 @@ class DomainInductionTests(unittest.TestCase):
             derive(ctx, 'n := -2; x := monus(0, n)', TRIVIAL, TRIVIAL)
 
     def test_untracked_value_is_remembered(self):
-        # Before: x := n treated n as any integer after n := 0 and reported "x can be -1".
+        # After n := 0 the analysis knows the value of n, so x := n stays in range.
         ctx = context(cvars={'n': 'int', 'x': 'bit'})
         self.assertEqual(q.check_domains(ctx, q.parse_program('n := 0; x := n')), [])
         ctx = context(cvars={'n': 'nat', 'x': 'bit'})
@@ -159,7 +160,7 @@ class DomainInductionTests(unittest.TestCase):
 
 
 class FiniteEntryTests(unittest.TestCase):
-    """A nan or inf passes every floating-point comparison, so it stops generation (second review of 2026-12-02)."""
+    """A nan or inf passes every floating-point comparison, so it stops generation."""
 
     @staticmethod
     def numeric(**kwargs):
@@ -211,7 +212,7 @@ class FiniteEntryTests(unittest.TestCase):
             derive(ctx, 'm := M[q]', TRIVIAL, TRIVIAL)
 
     def test_overflow_in_floating_point_is_a_hole(self):
-        # Exact: P = 10^400·I is legal, but B − A is infinite in floating point; before, mpmath raised.
+        # Exact: P = 10^400·I is Hermitian and positive semidefinite, but B − A is infinite in floating point.
         ctx = context(preds={'P': sp.eye(2) * sp.Integer(10) ** 400})
         root = derive(ctx, 'skip', TRIVIAL, (q.TRUE, q.QName('P')))
         self.assertEqual(q.summarize(root), {'rule': 2, 'hole': 1})
@@ -225,7 +226,7 @@ class FiniteEntryTests(unittest.TestCase):
 
 
 class SizeTests(unittest.TestCase):
-    """A matrix must fit its qubits (second review of 2026-12-02). Before, embed read the top-left block."""
+    """A matrix must fit its qubits."""
 
     def test_gate_too_large_for_its_qubits(self):
         ctx = context(gates={'U': sp.eye(4)}, preds={'P': P0})
@@ -246,7 +247,7 @@ class SizeTests(unittest.TestCase):
         with self.assertRaisesRegex(q.IllegalMatrixError, words):
             derive(ctx, 'skip', pair, pair)  # the same-predicate shortcut evaluates nothing
         with self.assertRaisesRegex(q.IllegalMatrixError, words):
-            derive(ctx, 'skip', pair, TRIVIAL)  # before: a raw ShapeError
+            derive(ctx, 'skip', pair, TRIVIAL)
 
     def test_measurement_operator_of_wrong_size(self):
         ms = [sp.diag(1, 0, 0, 0), sp.diag(0, 1, 1, 1)]  # complete, but on two qubits
@@ -379,8 +380,8 @@ class LegalityTests(unittest.TestCase):
 
 
 class TotalCorrectnessTests(unittest.TestCase):
-    """Rule-Loop-par may not occur under Rule-Loop-tot (third review of 2026-12-02). Before, the inner loop below got
-    Rule-Loop-par and the derivation had 7 checked VCs and no hole, although the program never leaves the inner loop."""
+    """Rule-Loop-par may not occur under Rule-Loop-tot. The program below never leaves its inner loop, and that loop
+    has no bound function, so under Rule-Loop-tot it is a hole."""
 
     SOURCE = 'x := 1; while x > 0 do while true do skip od; x := x - 1 od'
 
@@ -422,8 +423,8 @@ class TotalCorrectnessTests(unittest.TestCase):
 
 
 class GeneratorReuseTests(unittest.TestCase):
-    """A second generate() on the same Generator starts afresh (third review of 2026-12-02). Before, the proved map
-    kept the first tree's node ids, and the node and bound-variable counters went on."""
+    """A second generate() on the same Generator starts afresh: the proved map, the node ids and the bound variables
+    are those of a fresh Generator."""
 
     def test_second_run_matches_a_fresh_generator(self):
         def program():
@@ -445,8 +446,8 @@ class GeneratorReuseTests(unittest.TestCase):
 
 
 class SimulatorUnknownStateTests(unittest.TestCase):
-    """After a reset of a qubit that does not factor out the state is unknown, but the classical part still runs
-    (third review of 2026-12-02). Before, x := 1 was skipped and the if took the else branch with x = 0."""
+    """After a reset of a qubit that does not factor out the state is unknown, but the classical part still runs:
+    x := 1 is executed and the if takes the then branch."""
 
     def test_assignment_after_unknown_state(self):
         e0, e1 = sp.Matrix([1, 0]), sp.Matrix([0, 1])
@@ -465,12 +466,12 @@ class SimulatorUnknownStateTests(unittest.TestCase):
         states, _evo, probs = states_payload(sim, ctx, prog)
         self.assertEqual(states['4'], {'a': 'mixed', 'b': 'mixed'})
         self.assertEqual(probs, {})
-        types = session_types(ctx, prog, declare(ctx, ('CH', 'a', 'b')), sim=sim)
+        types = session_types(ctx, prog, declare(ctx, ('EN', 'a', 'b')), sim=sim)
         self.assertEqual(types['check']['conservative'], 0)
 
 
 class FailuresTextTests(unittest.TestCase):
-    """qhlview.failures says 'everything is checked' only when it is true (third review of 2026-12-02)."""
+    """qhlview.failures says 'everything is checked' only when it is true."""
 
     @staticmethod
     def data(statuses, notes=()):
@@ -510,8 +511,7 @@ def entailments(node, acc=None):
 
 
 class AssertPositionTests(unittest.TestCase):
-    """An assert may stand anywhere (fourth review of 2026-12-02). Before, a leading assert, a lone one and one that is a
-    whole branch or loop body raised TypeError: Assert(...), since gen() had no case for it."""
+    """An assert may stand anywhere: first, alone, as a whole branch or as a loop body."""
 
     ANN = {'A': TRIVIAL, 'B': TRIVIAL, 'X': (q.parse_expr('x = 0'), q.QId())}
 
@@ -553,15 +553,15 @@ class AssertPositionTests(unittest.TestCase):
 
     def test_assert_as_loop_body(self):
         _, _, root = self.derive('i := 0; while i < 2 do assert A od', {'i': (0, 2)})
-        self.assertEqual(q.summarize(root), {'rule': 5, 'checked': 4})  # 3 before Rule-Loop-par had its bound I
+        self.assertEqual(q.summarize(root), {'rule': 5, 'checked': 4})
         # under Rule-Loop-tot the loop never ends; the termination premise ignores the assertion and fails on its own
         _, _, root = self.derive('i := 0; while i < 2 do assert A od', {'i': (0, 2)}, rank=q.parse_expr('2 - i'))
         self.assertEqual(q.summarize(root).get('fails'), 1)
         self.assertIn(('i < 2 ∧ 2 − i = z1', '2 − i < z1', 'fails'), entailments(root))
 
     def test_termination_premise_ignores_assertions(self):
-        # The user's assertion cannot mention the bound variable z1, so cutting the termination premise at it lost
-        # n = z1. Before: (n ≥ 0, I) ⊨ (n < z1, I) failed.
+        # The user's assertion cannot mention the bound variable z1, so cutting the termination premise at it would
+        # lose n = z1, and (n ≥ 0, I) ⊨ (n < z1, I) would fail.
         p = (q.parse_expr('n >= 0'), q.QId())
         _, _, root = self.derive('n := 3; while n > 0 do n := n - 1; assert A od', {'n': 'int'}, {'A': p},
                                  rank=q.Var('n'), invariant=p)
@@ -584,8 +584,7 @@ class AssertPositionTests(unittest.TestCase):
                 sim = Simulator(gen.ctx, names=[('|0⟩', e0)])
                 sim.run(prog, {'x': 0, 'i': None}, e0)
                 states_payload(sim, gen.ctx, prog)
-                # a loop body that never runs, or a loop that never ends: rows no state reaches are left out (before:
-                # TypeError in session_types)
+                # a loop body that never runs, or a loop that never ends: rows no state reaches are left out
                 session_types(gen.ctx, prog, declare(gen.ctx, ('Nor', {'q': 0})), sim=sim)
 
 
@@ -596,8 +595,8 @@ def countdown(kind, source='n := 3; while n > 0 do n := n - 1 od'):
 
 
 class GuardFactTests(unittest.TestCase):
-    """A guard the value analysis cannot evaluate is remembered on each side as a fact for the Z3 range check (fourth
-    review of 2026-12-02). Before, n := n − 1 inside while n > 0 with n a nat was a "cannot show"."""
+    """A guard the value analysis cannot evaluate is remembered on each side as a fact for the Z3 range check, so
+    n := n − 1 inside while n > 0 with n a nat is accepted."""
 
     def check(self, cvars, source):
         return q.check_domains(context(cvars=cvars, meas={'M': [P0, P1]}), q.parse_program(source))
@@ -642,8 +641,7 @@ class GuardFactTests(unittest.TestCase):
 
 
 class OverflowTests(unittest.TestCase):
-    """Finite entries whose products or sums overflow decide nothing in floating point (fourth review of 2026-12-02).
-    Before, both matrices below were noted as tested on 12 samples."""
+    """Finite entries whose products or sums overflow decide nothing in floating point."""
 
     def run_quietly(self, f):
         with warnings.catch_warnings():
@@ -664,7 +662,7 @@ class OverflowTests(unittest.TestCase):
 
     def test_identity_gap_with_overflowing_moduli(self):
         g = np.array([[1.5e308 + 1.5e308j, 0], [0, 1]])
-        self.assertEqual(q._identity_gap(g), (0, 0))  # before: |g − I| = inf, compared with inf, passed
+        self.assertEqual(q._identity_gap(g), (0, 0))
 
     def test_overflow_in_a_numeric_check_is_a_hole(self):
         ctx = context(preds={'P': lambda S: np.diag([1.7e308, 1.7e308])}, sampler=lambda rng: {})
@@ -673,13 +671,12 @@ class OverflowTests(unittest.TestCase):
 
     def test_exact_gate_that_floating_point_cannot_hold(self):
         leg = self.run_quietly(lambda: q.classify_gate(sp.eye(2) * sp.Integer(10) ** 200))
-        self.assertEqual(leg.status, 'illegal')  # before: unknown, U†U = 10^400·I did not fit a float
+        self.assertEqual(leg.status, 'illegal')  # U†U = 10^400·I does not fit a float
         self.assertIn('U†U is 1.000E+400 instead of 1', leg.detail)
 
 
 class QubitExistenceTests(unittest.TestCase):
-    """Every qubit a statement or a formula names must exist, whether or not a VC evaluates it (fourth review of
-    2026-12-02). Before, these programs gave one rule node and no error."""
+    """Every qubit a statement or a formula names must exist, whether or not a VC evaluates it."""
 
     def test_missing_gate_target(self):
         ctx = context(gates={'U': sp.eye(2)})
@@ -706,8 +703,8 @@ class QubitExistenceTests(unittest.TestCase):
 
 
 class SimulatorResetTests(unittest.TestCase):
-    """A reset keeps the norm of the state on every input (fourth review of 2026-12-02). Before, |j⟩ reset to
-    (1 − j)|0⟩, the zero vector for j = 1, and the measurement after U(j) offered outcome 0 only."""
+    """A reset keeps the norm of the state on every input: |j⟩ is reset to |0⟩ for j = 0 and for j = 1, and the
+    measurement after U(j) gives outcome j."""
 
     def test_reset_of_an_input_bit(self):
         j = sp.Symbol('j')
@@ -728,7 +725,7 @@ class SimulatorResetTests(unittest.TestCase):
         new = sim._reset(vec, 'a')
         self.assertTrue(sim._same_norm(new, vec))
         self.assertTrue(sim._prop(new, sp.kronecker_product(e0, plus)))
-        # a product whose first column vanishes on some input: |j⟩ ⊗ |0⟩, reset b (before: not found to factor)
+        # a product whose first column vanishes on some input: |j⟩ ⊗ |0⟩, reset b
         j = sp.Symbol('j')
         sim = Simulator(ctx, names=[('|0⟩', e0)], inputs={'j': j})
         vec = sp.kronecker_product(sp.Matrix([1 - j, j]), e0)
@@ -738,8 +735,8 @@ class SimulatorResetTests(unittest.TestCase):
 
 
 class SimulatorScaleTests(unittest.TestCase):
-    """Proportionality and zero tests are relative to the state (fourth review of 2026-12-02). Before, (0, 1e-8) was
-    proportional to (1, 1e-8) and the second measurement below took the first one's probabilities."""
+    """Proportionality and zero tests are relative to the state: (0, 1e-8) is not proportional to (1, 1e-8), and the
+    second measurement below has its own probabilities."""
 
     def run_twice(self, eps):
         ctx = context(qubits=['a'], cvars={'m': 'bit', 'k': 'bit'}, meas={'M': [P0, P1]})
@@ -757,7 +754,7 @@ class SimulatorScaleTests(unittest.TestCase):
         ctx = context(qubits=['a'], cvars={'m': 'bit'}, meas={'M': [P0, P1]})
         sim = Simulator(ctx, names=[('|0⟩', sp.Matrix([1, 0]))])
         finals = sim.run(q.parse_program('m := M[a]'), {'m': None}, sp.Matrix([sp.Float('1e-6'), sp.Float('1e-11')]))
-        self.assertEqual(sorted(e['m'] for e, _, _ in finals), [0, 1])  # before: outcome 1 (1e-11) was dropped
+        self.assertEqual(sorted(e['m'] for e, _, _ in finals), [0, 1])
 
     def test_prop_is_scale_invariant(self):
         sim = Simulator(context(), names=[])
@@ -780,8 +777,8 @@ COIN = [sp.eye(2) / sp.sqrt(2), sp.eye(2) / sp.sqrt(2)]  # complete and leaves q
 
 
 class EffectBoundTests(unittest.TestCase):
-    """Rule-Loop-par needs its invariant to be at most I (fifth review of 2026-12-02): partial correctness counts
-    non-termination with the weight of I. Before, an invariant with eigenvalue 2 proved these false triples."""
+    """Rule-Loop-par needs its invariant to be at most I: partial correctness counts non-termination with the weight
+    of I, and an invariant with eigenvalue 2 would prove the false triples below."""
 
     def partial(self, source, invariant, pre, post, **kwargs):
         ctx = context(**kwargs)
@@ -792,8 +789,8 @@ class EffectBoundTests(unittest.TestCase):
         return root, bound[0]
 
     def test_invariant_above_identity_is_rejected(self):
-        # Before 2026-12-10 the invariant 2I reached the premise A ≤ I of Rule-Loop-par, which then failed. A named
-        # predicate above I now stops generation (UpperBoundTests), so no such invariant reaches the premise.
+        # A named predicate above I stops generation (UpperBoundTests), so the invariant 2I never reaches the premise
+        # A ≤ I of Rule-Loop-par.
         two = (q.TRUE, q.QName('Two'))
         with self.assertRaisesRegex(q.IllegalMatrixError, r'^predicate Two is not at most I: it has the eigenvalue 2$'):
             self.partial('while true do skip od', two, two, (q.FALSE, q.QName('Two')), preds={'Two': 2 * sp.eye(2)})
@@ -823,7 +820,7 @@ class EffectBoundTests(unittest.TestCase):
         root = q.Generator(ctx).generate(prog, (q.TRUE, q.QName('Half')), (q.TRUE, q.QName('Half')))
         (loop,) = [n for n in q.index_nodes(root).values() if n['rule'].startswith('Loop')]
         self.assertEqual((loop['rule'], [k['rule'] for k in loop['kids']]), ('Loop-tot', ['Conseq', 'Conseq', 'arith']))
-        prog = with_loop('i := 0; while i < 2 do i := i + 1 od', None, None)  # no invariant: a hole, as before
+        prog = with_loop('i := 0; while i < 2 do i := i + 1 od', None, None)  # no invariant: a hole
         root = q.Generator(ctx).generate(prog, TRIVIAL, TRIVIAL)
         self.assertEqual([(n['rule'], n['kids']) for n in q.index_nodes(root).values() if n['rule'].startswith('Loop')],
                          [('Loop', [])])
@@ -856,9 +853,8 @@ def ry(t):
 
 
 class FloatEntryTests(unittest.TestCase):
-    """A matrix with floating-point entries is never proved legal, and a VC that evaluates one is at most tested (fifth
-    review of 2026-12-02). Before, [[0.28, −0.96], [0.96, 0.28]], whose U†U is (1 − 5.3e-17)·I exactly, was proved
-    unitary and its VC checked: SymPy's Float arithmetic rounded c² + s² to 1."""
+    """A matrix with floating-point entries is never proved legal, and a VC that evaluates one is at most tested. For
+    [[0.28, −0.96], [0.96, 0.28]], U†U is (1 − 5.3e-17)·I exactly, but SymPy's Float arithmetic rounds c² + s² to 1."""
 
     def gate_vc(self, gate):
         ctx = context(gates={'U': gate})
@@ -890,12 +886,12 @@ class FloatEntryTests(unittest.TestCase):
     def test_float_predicate_is_tested(self):
         ctx = context(gates={'X': X}, preds={'P': sp.diag(0.5, 0), 'Q': sp.diag(0, 0.5)})
         root = derive(ctx, 'X[q]', (q.TRUE, q.QName('Q')), (q.TRUE, q.QName('P')))
-        self.assertEqual(q.summarize(root), {'rule': 2, 'tested': 1})  # before: checked, equal (SymPy)
+        self.assertEqual(q.summarize(root), {'rule': 2, 'tested': 1})
         self.assertIn('Predicate P: Hermitian, positive semidefinite and at most I only tested in floating point (numeric evidence: '
                       'its entries are floating-point numbers).', ctx.matrix_notes())
 
     def test_projector_rule_with_float_entries_is_tested(self):
-        ctx = context(preds={'A': P0, 'B': sp.diag(1, 0.5)})  # A = P0 ≤ B; before: checked by the projector rule
+        ctx = context(preds={'A': P0, 'B': sp.diag(1, 0.5)})  # A = P0 ≤ B
         root = derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
         (ent,) = [n for n in q.index_nodes(root).values() if n.get('entail')]
         self.assertEqual(ent['status'], 'tested')
@@ -905,7 +901,7 @@ class FloatEntryTests(unittest.TestCase):
     def test_numpy_gate_in_an_exact_context(self):
         ctx = context(gates={'X': np.array([[0., 1.], [1., 0.]])}, preds={'P0': P0, 'P1': P1})
         root = derive(ctx, 'X[q]', (q.TRUE, q.QName('P1')), (q.TRUE, q.QName('P0')))
-        self.assertEqual(q.summarize(root), {'rule': 2, 'tested': 1})  # before: checked
+        self.assertEqual(q.summarize(root), {'rule': 2, 'tested': 1})
         ctx = context(gates={'X': np.array([[0, 1], [1, 0]])}, preds={'P0': P0, 'P1': P1})  # integers are exact
         self.assertEqual(q.summarize(derive(ctx, 'X[q]', (q.TRUE, q.QName('P1')), (q.TRUE, q.QName('P0')))),
                          {'rule': 2, 'checked': 1})
@@ -921,8 +917,8 @@ class FloatEntryTests(unittest.TestCase):
 
 
 class DeclaredDomainTests(unittest.TestCase):
-    """A declared domain must be 'bit', 'nat', 'int' or a pair (lo, hi) of integers with lo ≤ hi (fifth review of
-    2026-12-02). Before, 'l': (3, 1) gave Z3 the hypothesis 3 ≤ l ≤ 1 and every VC that mentions l was checked."""
+    """A declared domain must be 'bit', 'nat', 'int' or a pair (lo, hi) of integers with lo ≤ hi. The empty range
+    'l': (3, 1) would give Z3 the hypothesis 3 ≤ l ≤ 1, under which every VC that mentions l holds."""
 
     def test_empty_range(self):
         with self.assertRaisesRegex(ValueError, r'^classical variable l: the range \(3, 1\) is empty'):
@@ -943,8 +939,7 @@ class DeclaredDomainTests(unittest.TestCase):
 
 
 class ZeroSampleTests(unittest.TestCase):
-    """A test on no sample is no evidence (fifth review of 2026-12-02). Before, Context(samples=0, sampler=…) marked
-    every quantum VC tested on '0 random samples'."""
+    """A test on no sample is no evidence: with Context(samples=0, sampler=…) a quantum VC is a hole."""
 
     def test_numeric_context(self):
         ctx = context(gates={'X': lambda S: np.array([[0., 1.], [1., 0.]])}, preds={'P0': lambda S: np.diag([1., 0.])},
@@ -974,8 +969,8 @@ class ZeroSampleTests(unittest.TestCase):
 
 
 class ParameterAssumptionTests(unittest.TestCase):
-    """Samples respect the declared assumptions of a parameter (review of 2026-12-03). Before, every real parameter was
-    drawn from [0, 2π], so exp(t)·I ≤ I with t declared negative failed with the counterexample t=2.03."""
+    """Samples respect the declared assumptions of a parameter: exp(t)·I ≤ I holds for t declared negative, and no
+    sample may refute it with a value of t outside that domain."""
 
     def test_negative_parameter_is_sampled_negative(self):
         t = sp.Symbol('t', negative=True)
@@ -1012,9 +1007,9 @@ class ParameterAssumptionTests(unittest.TestCase):
 
 
 class ExactZeroTests(unittest.TestCase):
-    """An exact gate entry counts as zero in the session rules only when SymPy proves it zero (sixth review of
-    2026-12-02). Before, an exact entry whose 30-digit value was below 1e-20 counted as zero: the gate below, which sends
-    |00⟩ to c|00⟩ + s|11⟩ with s ≈ 2e-25, was typed by G-Ctrl and gave the separate sessions a: Nor(0), b: Nor(0)."""
+    """An exact gate entry counts as zero in the locus rules only when SymPy proves it zero. The gate below sends
+    |00⟩ to c|00⟩ + s|11⟩ with s ≈ 2e-25: G-Ctrl must not type it, as it would give the separate loci a: Nor(0),
+    b: Nor(0)."""
 
     def types(self, gate):
         ctx = context(qubits=['a', 'b'], gates={'U': gate})
@@ -1027,7 +1022,7 @@ class ExactZeroTests(unittest.TestCase):
         gate = sp.eye(4)
         gate[0, 0], gate[0, 3], gate[3, 0], gate[3, 3] = c, -s, s, c
         gamma, rules = self.types(gate)
-        self.assertEqual(gamma, [[['a', 'b'], 'CH', None]])
+        self.assertEqual(gamma, [[['a', 'b'], 'EN', None]])
         self.assertEqual(rules, ['G-Merge'])
         self.assertNotIn('G-Ctrl', rules)
 
@@ -1039,17 +1034,17 @@ class ExactZeroTests(unittest.TestCase):
 
 
 class ReviewOfDecember6Tests(unittest.TestCase):
-    """Cases from the review of 2026-12-06."""
+    """Locus types after a measurement of two loci, undefined preconditions, and constant differences."""
 
     def test_measurement_of_two_sessions_merges_what_is_left(self):
         # Entanglement swapping: {a, c} and {b, d} are Bell pairs; measuring a, b with M_k = |k⟩⟨Φ_k| entangles c, d.
-        # Before, each measured qubit left its session and c, d stayed separate (unsound; no simulation to catch it).
+        # Leaving c and d in separate loci would be unsound, and no simulation would catch it.
         s = 1 / sp.sqrt(2)
         e = [sp.Matrix([1 if i == k else 0 for i in range(4)]) for k in range(4)]
         bell = [s * (e[0] + e[3]), s * (e[0] - e[3]), s * (e[1] + e[2]), s * (e[1] - e[2])]
         ctx = context(qubits=['a', 'b', 'c', 'd'], cvars={'m': (0, 3)}, meas={'B': [e[k] * bell[k].H for k in range(4)]})
-        rows = session_types(ctx, q.parse_program('m := B[a, b]'), declare(ctx, ('CH', 'a', 'c'), ('CH', 'b', 'd')))['rows']
-        self.assertEqual(rows['post']['gamma'], [[['a'], 'Nor', None], [['b'], 'Nor', None], [['c', 'd'], 'CH', None]])
+        rows = session_types(ctx, q.parse_program('m := B[a, b]'), declare(ctx, ('EN', 'a', 'c'), ('EN', 'b', 'd')))['rows']
+        self.assertEqual(rows['post']['gamma'], [[['a'], 'Nor', None], [['b'], 'Nor', None], [['c', 'd'], 'EN', None]])
 
     def test_undefined_precondition_fails(self):
         # The precondition is the one the rules derive, so no entailment is generated; it must still be defined.
@@ -1061,14 +1056,13 @@ class ReviewOfDecember6Tests(unittest.TestCase):
             self.assertIn('fails', q.summarize(root))
 
     def test_constant_difference_is_decided_exactly(self):
-        # B − A = diag(0, −10^-10) lies above the tolerance of the floating-point test: before, the mark was tested.
+        # B − A = diag(0, −10^-10) lies above the tolerance of the floating-point test, so it is decided exactly.
         t = sp.Rational(1, 10 ** 10)
         for a, b, status in ((sp.diag(1, 1 - t), sp.diag(1, 1 - 2 * t), 'fails'),
                              (sp.diag(1, 1 - 2 * t), sp.diag(1, 1 - t), 'checked')):
             root = derive(context(preds={'A': a, 'B': b}), 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
             self.assertEqual(root['kids'][0]['status'], status)
-        # B − A = (1 − t)|w⟩⟨w| ≥ 0 has the eigenvalue 0, which rounding can make negative. (Before 2026-12-10 this case
-        # was B − A = 10^10 |w⟩⟨w|; such a B is above I and is now rejected.)
+        # B − A = (1 − t)|w⟩⟨w| ≥ 0 has the eigenvalue 0, which rounding can make negative.
         w = sp.Matrix([1, sp.sqrt(2) * sp.I]) / sp.sqrt(3)
         ctx = context(preds={'A': t * sp.diag(1, 0), 'B': t * sp.diag(1, 0) + (1 - t) * w * w.H})
         root = derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
@@ -1086,7 +1080,7 @@ class NormalizedStateTests(unittest.TestCase):
         for _ in range(50):
             a, b, t = q._param_values([self.c0, self.c1, self.t], rng, ((self.c0, self.c1),))
             self.assertAlmostEqual(abs(a) ** 2 + abs(b) ** 2, 1)
-            self.assertTrue(0 <= t <= 2 * np.pi)  # a parameter outside the group is drawn as before
+            self.assertTrue(0 <= t <= 2 * np.pi)  # a parameter outside the group is drawn as without groups
         r0, r1 = sp.symbols('r0 r1', real=True)
         signs = set()
         for _ in range(50):
@@ -1111,7 +1105,7 @@ class NormalizedStateTests(unittest.TestCase):
         psi = sp.Matrix([self.c0, self.c1])
         kw = dict(preds={'A': psi * psi.H, 'B': sp.eye(2)}, params=[self.c0, self.c1])
         with self.assertRaisesRegex(q.IllegalMatrixError, r'predicate A is not at most I: .*declare the amplitudes with normalized='):
-            derive(context(**kw), 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))  # before 2026-12-10: a failed VC
+            derive(context(**kw), 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
         ctx = context(normalized=[(self.c0, self.c1)], **kw)
         root = derive(ctx, 'skip', (q.TRUE, q.QName('A')), (q.TRUE, q.QName('B')))
         self.assertEqual(root['kids'][0]['status'], 'tested')
@@ -1136,11 +1130,11 @@ class NormalizedStateTests(unittest.TestCase):
 
 
 class SessionAnalysisTests(unittest.TestCase):
-    """The session analysis returns, and its rule table is complete (sessions-soundness.md)."""
+    """The locus analysis returns, and its rule table is complete (sessions-soundness.md)."""
 
     def test_bit_guard_with_a_bounded_counter_returns(self):
-        # The guard reads the bit m, which the analysis does not track, so the counter k went on past its range
-        # and the analysis never returned. A value outside the declared range is not followed now.
+        # The guard reads the bit m, which the analysis does not track, so the counter k could go on past its range.
+        # A value outside the declared range is not followed, so the analysis returns.
         import signal
         import sessions
         ctx = context(qubits=['a'], cvars={'m': 'bit', 'k': (0, 2)}, gates={'H': sp.Matrix([[1, 1], [1, -1]]) / sp.sqrt(2)},
@@ -1148,7 +1142,7 @@ class SessionAnalysisTests(unittest.TestCase):
         prog = q.parse_program('m := 1; k := 0; while m = 1 and k < 2 do H[a]; m := M[a]; k := k + 1 od')
 
         def late(*_):
-            raise TimeoutError('the session analysis did not return')
+            raise TimeoutError('the locus analysis did not return')
         before = signal.signal(signal.SIGALRM, late)
         signal.alarm(20)
         try:
@@ -1162,8 +1156,8 @@ class SessionAnalysisTests(unittest.TestCase):
 
 
 class UpperBoundTests(unittest.TestCase):
-    """A named predicate is an effect, 0 ≤ A ≤ I, as QHL+ asks (review of 2026-12-10). Before, {I} skip {2I} gave one
-    checked verification condition and no matrix note, because only A = A† and A ≥ 0 were checked."""
+    """A named predicate is an effect, 0 ≤ A ≤ I, as QHL+ asks: {I} skip {2I} stops generation, although 2I is
+    Hermitian and positive semidefinite."""
 
     c0, c1 = sp.symbols('c0 c1')
 

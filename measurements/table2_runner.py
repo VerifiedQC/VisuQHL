@@ -6,7 +6,7 @@ The same timers as table1_runner.py (z3.Solver.check, qhlgen.check_quantum, qhlg
 generator changes), and these columns besides: qubits (len(ctx.qubits)), lines (len(SOURCE.split('\\n'))), every
 verification condition that is not checked (rule, status, both sides as text), and the matrix notes (predicates, gates
 and measurements whose legality rests on numeric evidence). The process exits right after the first generate call
-returns, so the simulation and the session analysis of the script never run here.
+returns, so the simulation and the locus analysis of the script never run here.
 """
 import json
 import os

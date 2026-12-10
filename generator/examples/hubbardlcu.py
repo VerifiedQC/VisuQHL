@@ -29,8 +29,9 @@ state ψ and every coefficient pair (t, U), with Φ_out = outSt (:1154). Invaria
     UNPREPARE 0 ≤ c ≤ N−1         unprepSt c (:1170, the first c inverse Givens applied to selSt N)
 with bound functions (loop.rank) N−1−c, N−c, n−i and N−1−c.
 
-The verification conditions are tested numerically (status ≈) in a 256-dimensional space: random (t, U) of both signs
-and random unit ψ, for every counter value that the condition allows. Exact SymPy checks are out of reach at
+The verification conditions that compare two different quantum predicates are tested numerically (status ≈) in a
+256-dimensional space: random (t, U) of both signs and random unit ψ, for every counter value that the condition
+allows; the other verification conditions are checked. Exact SymPy checks are out of reach at
 this size (θ_k involves arccos and square roots of |t|, |U|). The Γ column is not simulated (8 qubits).
 QEDIA's further theorems about the output (the block-encoding identity, the Born reading) are not triples
 of the program and are not part of this example.
@@ -262,9 +263,9 @@ if __name__ == '__main__':
     print(f'generated in {elapsed:.1f}s')
     print_tree(gen, root)
     print('status counts:', summarize(root))
-    # Γ: sessions and types by the typing rules (sessions.py). The input's are part of the specification (in
+    # Γ: loci and types by the typing rules (sessions.py). The input's are part of the specification (in
     # Qafny: the type environment σ of the triple) and are checked against the precondition; there is no simulation to check the rest.
-    types = session_types(ctx, prog, declare(ctx, ('CH', *[q for q in ctx.qubits if q.startswith('s[')]),
+    types = session_types(ctx, prog, declare(ctx, ('EN', *[q for q in ctx.qubits if q.startswith('s[')]),
                                              ('Nor', {q: 0 for q in ctx.qubits if q.startswith('a[')})),
                           precondition=(TRUE, QName('Pre')))
     extra = {'statesNote': 'not simulated: 8 qubits', 'types': types, 'group': 'QEDIA'}

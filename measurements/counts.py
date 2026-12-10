@@ -5,7 +5,7 @@ usage: python measurements/counts.py [--json FILE]
 Per example: Qubits (len(qubits)), Lines (len(source), the program text with its assertions), Loops (while statements),
 Rule appl. (nodes of the tree without entail), VC (nodes with entail), checked and tested (their status), and
 Γ rows (types.check.agree, the rows of the Γ column that agree with the symbolic simulation; -- where the example is
-not simulated). Annot. comes from the runs (table1.py, summary.json). The totals line also splits the verification
+not simulated). Annot. comes from the runs (table1.py, summary.json). A line after the totals splits the verification
 conditions by kind: entailments of Rule-Conseq (Conseq), distinctness formulas (Dist) and premises φ → t ≥ 0 of
 Rule-Loop-tot (arith).
 """

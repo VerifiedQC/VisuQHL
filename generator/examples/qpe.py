@@ -276,7 +276,7 @@ names += [(f'{nm("ph", "ph")}(0.{k:0{N}b})', ph(sp.Rational(k, 2 ** N))) for k i
 sim = Simulator(ctx, names=names, max_iters=N)
 sim.run(prog, {'c': None, 's': None, 'r': None, **{f'x{i}': (int(XV) >> (N - 1 - i)) & 1 for i in range(N)}}, h_fam(0))
 states, evo, probs = states_payload(sim, ctx, prog)
-# Γ: sessions and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
+# Γ: loci and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
 # the specification (in Qafny: the type environment σ of the triple). The simulation only checks them.
 types = session_types(ctx, prog, declare(ctx, ('Nor', {**{f'q[{i}]': 0 for i in range(N)}, f'q[{N}]': 1})), sim=sim)
 print('states:', states)

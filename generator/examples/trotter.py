@@ -44,11 +44,12 @@ and ψ as eight complex Gaussian amplitudes, normalized; then it draws t uniform
 these values (so ε = t up to rounding), the smallest ε that Φ_ε allows. Keeping ε below 1 matters: for ε ≥ 1 the last
 condition holds for every pair of states, since |v⟩⟨v| ≤ I.
 
-The verification conditions are tested numerically (status ≈), not proved: with an arbitrary input ψ (eight symbolic
-amplitudes) and symbolic angles, exact SymPy simplification of the 8×8 predicates did not finish (one matrix
-entry took more than three minutes). The derivation is the same either way; each verification condition is tested in
-floating point on 8 samples, for every value of the counters that the condition allows. The Γ column is computed
-symbolically.
+The verification conditions that compare two different quantum predicates are tested numerically (status ≈), not
+proved: with an arbitrary input ψ (eight symbolic amplitudes) and symbolic angles, exact SymPy simplification of the
+8×8 predicates did not finish (one matrix entry took more than three minutes). The derivation is the same either way;
+each of them is tested in floating point on 8 samples, for every value of the counters that the condition allows. The
+other verification conditions are checked. The states in the Γ column come from a symbolic simulation; the locus
+rule for each gate is chosen on random samples of its matrix.
 
 Run:  generator/.venv/bin/python generator/examples/trotter.py
 """
@@ -341,9 +342,9 @@ if __name__ == '__main__':
     sim = Simulator(sym_ctx, names=names, max_iters=4)
     sim.run(prog, {'i': None, 'j': None}, psi)
     states, evo, probs = states_payload(sim, sym_ctx, prog)
-    # Γ: sessions and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
+    # Γ: loci and types by the typing rules (sessions.py); the input's, with their bits and phases, are part of
     # the specification (in Qafny: the type environment σ of the triple). The simulation only checks them.
-    types = session_types(ctx, prog, declare(ctx, ('CH', *ctx.qubits)), sim=sim)
+    types = session_types(ctx, prog, declare(ctx, ('EN', *ctx.qubits)), sim=sim)
     extra = {'states': states, 'types': types, 'evo': evo, 'probs': probs, 'statesNote': 'computed by symbolic simulation',
              'group': 'QEDIA'}
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'app', 'proofs', 'trotter.gen.js')

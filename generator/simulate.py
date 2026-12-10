@@ -1,10 +1,10 @@
 """Forward symbolic simulation for the viewer's states.
 
 Runs the program on a symbolic input state, path by path (one path per measurement outcome, loops
-unrolled up to a bound), and records the state after each source line. The Γ column's sessions do not come
+unrolled up to a bound), and records the state after each source line. The Γ column's loci do not come
 from here: they are derived by the typing rules in sessions.py. The simulation supplies the states shown next
 to them, and it checks the rules: after each line it finds the finest split of the qubits for which the state
-is a tensor product of one state per group (groups_of), and sessions.check() requires every session to be a
+is a tensor product of one state per group (groups_of), and sessions.check() requires every locus to be a
 union of such groups. Each group's state is factorised or expanded so that it reads like a formula: named
 vectors such as |psi>, V|psi> or |phi_1> are found by proportionality on random numeric samples. Display
 only: nothing here is used by the derivation.
@@ -101,7 +101,7 @@ class Simulator:
 
     def _num(self, v, sub):
         """The entries of the state v on the sample sub, as complex numbers. SymPy's evalf on these states is slow (their
-        entries carry many exponential phases), and the display and the cross-check of the session types ask for the
+        entries carry many exponential phases), and the display and the cross-check of the locus types ask for the
         same state on the same sample many times, so each value is computed once and kept with the state it belongs to
         (keeping the state alive keeps its id from being reused). A copy is returned, so a caller cannot change it."""
         key = (id(v), id(sub))
@@ -118,14 +118,14 @@ class Simulator:
     def _zero(self, v, ref):
         """v is 0 on every sample, relative to ref, the state it was cut from or measured in: ‖v‖ ≤ ZERO·‖ref‖ on each.
         The states of the paths are not normalised (they carry the amplitudes of earlier outcomes), so an absolute
-        threshold would drop a small but nonzero amplitude; before, no entry above 1e-9 counted as 0."""
+        threshold would drop a small but nonzero amplitude."""
         return all(self._norm_num(v, s) <= ZERO ** 2 * self._norm_num(ref, s) for s in self.samples)
 
     def _prop(self, v, u):
         """v = c·u for one scalar c, on every sample? Each sample compares directions: both vectors are normalised, so a
-        small vector is not proportional to everything because its entries are small (before, the tolerance had the
-        absolute floor 1e-7, and probabilities() gave the state (0, 1e-8) the probabilities of (1, 1e-8)). Where v
-        vanishes on a sample (‖v‖ ≤ ZERO·‖u‖), c = 0 there, as when v carries the amplitude 1 − j of an input bit j.
+        small vector is not proportional to everything because its entries are small: (0, 1e-8) is not proportional
+        to (1, 1e-8). Where v vanishes on a sample (‖v‖ ≤ ZERO·‖u‖), c = 0 there, as when v carries the amplitude
+        1 − j of an input bit j.
         A u that is 0 on a sample, and a v that is 0 on every sample, are proportional to nothing."""
         some = False
         for s in self.samples:
@@ -197,8 +197,7 @@ class Simulator:
           for |j⟩ with an input bit j, or a qubit that was just measured;
         - otherwise w′ = m_r·√(‖vec‖²/‖m_r‖²) for a row that vanishes on no sample, the squared norms simplified with
           b² = b for each input bit b.
-        None (the state is unknown, shown as mixed) when q does not factor out of vec, or when neither formula holds.
-        Before, w′ was the first row that is not zero on every sample: (1 − j)·w for |j⟩, which is 0 for j = 1."""
+        None (the state is unknown, shown as mixed) when q does not factor out of vec, or when neither formula holds."""
         if self._factor(vec, [q]) is None:
             return None
         m, _ = self._split(vec, [q])
@@ -266,7 +265,7 @@ class Simulator:
         if vec is None:
             return None
         hit = self._groups.get(id(vec))
-        if hit is not None and hit[0] is vec:  # the payload and the check of the session types ask for the same states
+        if hit is not None and hit[0] is vec:  # the payload and the check of the locus types ask for the same states
             return hit[1]
         nums = [self._num(vec, s) for s in self.samples]
         out, todo = [], [list(self.q)]
@@ -604,7 +603,7 @@ def line_groups(sim):
 
 def _ref_record(recs, path):
     """The first-pass record that a later pass along `path` is compared with: the same history, else the first one
-    whose last outcome is the same (the label the Γ column used to show, e.g. m=0), else the only one."""
+    whose last outcome is the same (e.g. m=0), else the only one."""
     if path in recs:
         return recs[path]
     last = path[-1][1:] if path else None
@@ -616,7 +615,7 @@ def _ref_record(recs, path):
 
 def states_payload(sim, ctx, prog, measured=None, prob_names=None):
     """STATES / EVO / PROBS in the viewer's format. Each state is keyed by the finest groups of the computed
-    state, so that it reads like a formula; the viewer shows it next to the sessions the rules derive.
+    state, so that it reads like a formula; the viewer shows it next to the loci the rules derive.
 
     measured: the measured variables whose outcomes label the routes, a name or a list; by default every variable
     that a measurement statement of the program assigns (measure_vars).
