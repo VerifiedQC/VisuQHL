@@ -1,8 +1,8 @@
 annotations 70, mutants generated 500, run 467, not run 33 (duplicate 5, not applicable 18, unchanged 10); time limit 120 s per mutant
 
-columns: run = mutants run; hole = hole only; proof = still a proof, total correctness; part. = still a proof, partial
+columns: run = mutants run; hole = hole only; pass = passes all checks, total correctness; part. = passes all checks, partial
 correctness only (Rule-Loop-par); tested = tested only (exact example); t/o = timeout
-                                    run  fails  hole  proof part. tested error   t/o
+                                    run  fails  hole   pass part. tested error   t/o
 all                                 467    300    41     90    18      0    14     4
 
 by annotation kind
@@ -46,9 +46,9 @@ hubbardqsp (numeric)                129     77    10     35     2      0     5  
 tgate                                 0      0     0      0     0      0     0     0
 qftloop                              15      8     1      5     1      0     0     0
 
-not still a proof: 359, of which with a counterexample (fails): 300 (83.6 %)
+does not pass: 359, of which with a counterexample (fails): 300 (83.6 %)
 
-still a proof: 108
+passes all checks: 108
     81  classical part of an invariant changed, equivalent to the original under the declared ranges (Z3)
     18  bound function removed from an outermost loop: Rule-Loop-par, partial correctness
      6  assert-missing

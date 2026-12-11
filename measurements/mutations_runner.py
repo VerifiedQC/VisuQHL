@@ -300,7 +300,7 @@ def generate(self, prog, pre, post):
     elif st.get('tested') and not numeric:
         outcome = 'tested only'  # an exact example with a sampled condition: not a proof, not refuted
     else:
-        outcome = 'still a proof'
+        outcome = 'passes all checks'
     rec.update({
         'outcome': outcome, 'rule_applications': len(ns) - len(vcs), 'rule_holes': len(rule_holes), 'vc': len(vcs),
         'vc_status': st, 'checked': st.get('checked', 0), 'tested': st.get('tested', 0), 'fails': st.get('fails', 0),

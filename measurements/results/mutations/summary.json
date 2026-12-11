@@ -10,20 +10,20 @@
  "outcomes": {
   "fails": 300,
   "hole only": 41,
-  "still a proof": 108,
+  "passes all checks": 108,
   "tested only": 0,
   "error": 14,
   "timeout": 4
  },
- "still_a_proof_total_correctness": 90,
- "still_a_proof_partial_correctness": 18,
- "not_still_a_proof": 359,
+ "passes_all_checks_total_correctness": 90,
+ "passes_all_checks_partial_correctness": 18,
+ "does_not_pass": 359,
  "with_counterexample": 300,
  "by_kind": {
   "loop invariant": {
    "fails": 182,
    "hole only": 29,
-   "still a proof": 83,
+   "passes all checks": 83,
    "tested only": 0,
    "error": 14,
    "timeout": 2
@@ -31,7 +31,7 @@
   "bound function": {
    "fails": 96,
    "hole only": 12,
-   "still a proof": 18,
+   "passes all checks": 18,
    "tested only": 0,
    "error": 0,
    "timeout": 2
@@ -39,7 +39,7 @@
   "intermediate assertion": {
    "fails": 22,
    "hole only": 0,
-   "still a proof": 7,
+   "passes all checks": 7,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -49,7 +49,7 @@
   "assert-next": {
    "fails": 5,
    "hole only": 0,
-   "still a proof": 1,
+   "passes all checks": 1,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -57,7 +57,7 @@
   "assert-previous": {
    "fails": 6,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -65,7 +65,7 @@
   "assert-shift-argument+1": {
    "fails": 5,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -73,7 +73,7 @@
   "assert-true-I": {
    "fails": 6,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -81,7 +81,7 @@
   "assert-missing": {
    "fails": 0,
    "hole only": 0,
-   "still a proof": 6,
+   "passes all checks": 6,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -89,7 +89,7 @@
   "inv-quantum-I": {
    "fails": 30,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 2
@@ -97,7 +97,7 @@
   "inv-quantum-swap": {
    "fails": 32,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -105,7 +105,7 @@
   "inv-missing": {
    "fails": 3,
    "hole only": 29,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -113,7 +113,7 @@
   "bound-constant-0": {
    "fails": 32,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -121,7 +121,7 @@
   "bound-counter": {
    "fails": 32,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -129,7 +129,7 @@
   "bound-minus-1": {
    "fails": 32,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -137,7 +137,7 @@
   "bound-missing": {
    "fails": 0,
    "hole only": 12,
-   "still a proof": 18,
+   "passes all checks": 18,
    "tested only": 0,
    "error": 0,
    "timeout": 2
@@ -145,7 +145,7 @@
   "inv-shift-counter-quantum+1": {
    "fails": 31,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -153,7 +153,7 @@
   "inv-shift-counter-quantum-1": {
    "fails": 27,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 4,
    "timeout": 0
@@ -161,7 +161,7 @@
   "inv-drop-conjunct-k": {
    "fails": 16,
    "hole only": 0,
-   "still a proof": 39,
+   "passes all checks": 39,
    "tested only": 0,
    "error": 4,
    "timeout": 0
@@ -169,7 +169,7 @@
   "inv-weaken-conjunct-k": {
    "fails": 16,
    "hole only": 0,
-   "still a proof": 39,
+   "passes all checks": 39,
    "tested only": 0,
    "error": 4,
    "timeout": 0
@@ -177,7 +177,7 @@
   "inv-shift-counter-classical": {
    "fails": 17,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -185,7 +185,7 @@
   "inv-classical-true": {
    "fails": 10,
    "hole only": 0,
-   "still a proof": 5,
+   "passes all checks": 5,
    "tested only": 0,
    "error": 2,
    "timeout": 0
@@ -195,7 +195,7 @@
   "qft": {
    "fails": 20,
    "hole only": 0,
-   "still a proof": 5,
+   "passes all checks": 5,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -203,7 +203,7 @@
   "rus": {
    "fails": 5,
    "hole only": 1,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 1
@@ -211,7 +211,7 @@
   "bell": {
    "fails": 0,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -219,7 +219,7 @@
   "parh": {
    "fails": 7,
    "hole only": 1,
-   "still a proof": 1,
+   "passes all checks": 1,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -227,7 +227,7 @@
   "cluster": {
    "fails": 14,
    "hole only": 2,
-   "still a proof": 2,
+   "passes all checks": 2,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -235,7 +235,7 @@
   "qftq": {
    "fails": 21,
    "hole only": 4,
-   "still a proof": 4,
+   "passes all checks": 4,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -243,7 +243,7 @@
   "iqft": {
    "fails": 21,
    "hole only": 4,
-   "still a proof": 2,
+   "passes all checks": 2,
    "tested only": 0,
    "error": 2,
    "timeout": 0
@@ -251,7 +251,7 @@
   "qpe": {
    "fails": 39,
    "hole only": 6,
-   "still a proof": 4,
+   "passes all checks": 4,
    "tested only": 0,
    "error": 2,
    "timeout": 0
@@ -259,7 +259,7 @@
   "trotter": {
    "fails": 35,
    "hole only": 4,
-   "still a proof": 18,
+   "passes all checks": 18,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -267,7 +267,7 @@
   "bk": {
    "fails": 15,
    "hole only": 3,
-   "still a proof": 11,
+   "passes all checks": 11,
    "tested only": 0,
    "error": 2,
    "timeout": 3
@@ -275,7 +275,7 @@
   "hubbardlcu": {
    "fails": 38,
    "hole only": 5,
-   "still a proof": 18,
+   "passes all checks": 18,
    "tested only": 0,
    "error": 3,
    "timeout": 0
@@ -283,7 +283,7 @@
   "hubbardqsp": {
    "fails": 77,
    "hole only": 10,
-   "still a proof": 37,
+   "passes all checks": 37,
    "tested only": 0,
    "error": 5,
    "timeout": 0
@@ -291,7 +291,7 @@
   "tgate": {
    "fails": 0,
    "hole only": 0,
-   "still a proof": 0,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -299,13 +299,13 @@
   "qftloop": {
    "fails": 8,
    "hole only": 1,
-   "still a proof": 6,
+   "passes all checks": 6,
    "tested only": 0,
    "error": 0,
    "timeout": 0
   }
  },
- "classical_relation_of_proofs": {
+ "classical_relation_of_passing": {
   "weaker": 2,
   "equivalent": 81
  },
@@ -319,7 +319,7 @@
   "no loop invariant given": 29,
   "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing": 12
  },
- "still_a_proof": [
+ "passes_all_checks": [
   {
    "id": "qft:4:intermediate-assertion:1:assert-missing",
    "before": "(true, P1(j1, j2, j3))",

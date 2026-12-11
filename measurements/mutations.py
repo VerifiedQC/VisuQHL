@@ -40,8 +40,10 @@ counted. The mutants are syntax trees, so no parser can reject one.
 Outcome of a run, from the marks of the whole derivation:
   fails          at least one verification condition fails, with a counterexample
   hole only      no condition fails, and at least one condition or rule application is a hole
-  still a proof  every condition checked (in the numeric examples trotter, hubbardlcu, hubbardqsp: checked or tested);
-                 split into total correctness and partial correctness (the derivation uses Rule-Loop-par)
+  passes all checks  every condition checked (in the numeric examples trotter, hubbardlcu, hubbardqsp: checked or
+                 tested); split into total correctness and partial correctness (the derivation uses Rule-Loop-par).
+                 A mutant that passes all checks is a finished proof only when no condition is tested. drive.log is the
+                 raw log of the run of 2026-12-10, which printed this outcome as 'still a proof'; all.json was relabeled.
   tested only    an exact example with no fails and no holes, but a condition only tested on samples
   error          the generator stops with an exception (class and message recorded)
   timeout        the process is killed after --limit seconds (default 120)
@@ -73,7 +75,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RUNNER = os.path.join(HERE, 'mutations_runner.py')
 ORDER = ['qft', 'rus', 'bell', 'parh', 'cluster', 'qftq', 'iqft', 'qpe', 'trotter', 'bk', 'hubbardlcu', 'hubbardqsp', 'tgate', 'qftloop']
 NUMERIC = {'trotter', 'hubbardlcu', 'hubbardqsp'}
-OUTCOMES = ['fails', 'hole only', 'still a proof', 'tested only', 'error', 'timeout']
+OUTCOMES = ['fails', 'hole only', 'passes all checks', 'tested only', 'error', 'timeout']
 KINDS = ['loop invariant', 'bound function', 'intermediate assertion']
 TABLE1 = os.path.join(HERE, 'results', 'table1', 'summary.json')
 # the broken versions the scripts write: (script, position of the derivation) -> known status counts, and the mutant
@@ -176,13 +178,13 @@ def count(recs):
 
 def row(label, recs, width=34):
     c = count(recs)
-    proofs = [r for r in recs if r['outcome'] == 'still a proof']
-    partial = sum(1 for r in proofs if r.get('partial_correctness'))
-    return (f"{label:{width}}{len(recs):>5}{c['fails']:>7}{c['hole only']:>6}{c['still a proof'] - partial:>7}{partial:>6}"
+    passing = [r for r in recs if r['outcome'] == 'passes all checks']
+    partial = sum(1 for r in passing if r.get('partial_correctness'))
+    return (f"{label:{width}}{len(recs):>5}{c['fails']:>7}{c['hole only']:>6}{c['passes all checks'] - partial:>7}{partial:>6}"
             f"{c['tested only']:>7}{c['error']:>6}{c['timeout']:>6}")
 
 
-HEAD = f"{'':34}{'run':>5}{'fails':>7}{'hole':>6}{'proof':>7}{'part.':>6}{'tested':>7}{'error':>6}{'t/o':>6}"
+HEAD = f"{'':34}{'run':>5}{'fails':>7}{'hole':>6}{'pass':>7}{'part.':>6}{'tested':>7}{'error':>6}{'t/o':>6}"
 
 
 def summarize(out):
@@ -201,7 +203,7 @@ def summarize(out):
     for n in exs:
         b = res['examples'][n]['base']
         want = t1[n]
-        base_ok[n] = (b.get('outcome') == 'still a proof' and b['rule_applications'] == want['rule_applications']
+        base_ok[n] = (b.get('outcome') == 'passes all checks' and b['rule_applications'] == want['rule_applications']
                       and b['vc'] == want['vc'] and b['vc_status'] == want['vc_status'])
         tot.update({'rule_applications': b['rule_applications'], 'vc': b['vc'], 'checked': b['checked'], 'tested': b['tested']})
     want_tot = {'rule_applications': sum(t1[n]['rule_applications'] for n in exs), 'vc': sum(t1[n]['vc'] for n in exs),
@@ -234,28 +236,28 @@ def summarize(out):
     by_kind = {k: [m for m in ran if m['kind'] == k] for k in KINDS}
     by_op = group(lambda m: m['operator'].split('-conjunct-')[0] + ('-conjunct-k' if '-conjunct-' in m['operator'] else ''))
     by_ex = {n: [m for m in ran if m['id'].split(':')[0] == n] for n in exs}
-    nonproof = [m for m in ran if m['outcome'] != 'still a proof']
+    nonpassing = [m for m in ran if m['outcome'] != 'passes all checks']
     fails = [m for m in ran if m['outcome'] == 'fails']
-    proofs = [m for m in ran if m['outcome'] == 'still a proof']
+    passing = [m for m in ran if m['outcome'] == 'passes all checks']
     walls = [m['wall'] for m in ran if 'wall' in m]
     summary = {
         'annotations': len(annotations), 'mutants_generated': len(allm), 'mutants_run': len(ran),
         'skipped': dict(skipped), 'outcomes': count(ran),
-        'still_a_proof_total_correctness': sum(1 for m in proofs if not m.get('partial_correctness')),
-        'still_a_proof_partial_correctness': sum(1 for m in proofs if m.get('partial_correctness')),
-        'not_still_a_proof': len(nonproof), 'with_counterexample': len(fails),
+        'passes_all_checks_total_correctness': sum(1 for m in passing if not m.get('partial_correctness')),
+        'passes_all_checks_partial_correctness': sum(1 for m in passing if m.get('partial_correctness')),
+        'does_not_pass': len(nonpassing), 'with_counterexample': len(fails),
         'by_kind': {k: count(v) for k, v in by_kind.items()},
         'by_operator': {k: count(v) for k, v in by_op.items()},
         'by_example': {k: count(v) for k, v in by_ex.items()},
-        'classical_relation_of_proofs': dict(collections.Counter(m['classical_relation'] for m in proofs
-                                                                 if m.get('classical_relation'))),
+        'classical_relation_of_passing': dict(collections.Counter(m['classical_relation'] for m in passing
+                                                                  if m.get('classical_relation'))),
         'error_classes': dict(collections.Counter(
             f"{m.get('error_class')}, raised {'in the example script' if m.get('in_example_code') else 'by the generator'}"
             for m in ran if m['outcome'] == 'error')),
         'hole_causes': dict(collections.Counter(m['hole_causes'][0] for m in ran if m['outcome'] == 'hole only')),
-        'still_a_proof': [{'id': m['id'], 'before': m['before'], 'after': m['after'],
+        'passes_all_checks': [{'id': m['id'], 'before': m['before'], 'after': m['after'],
                            'classical_relation': m.get('classical_relation'), 'partial_correctness': m.get('partial_correctness'),
-                           'vc_status': m['vc_status']} for m in proofs],
+                           'vc_status': m['vc_status']} for m in passing],
         'hole_only': [{'id': m['id'], 'after': m['after'], 'vc_status': m['vc_status'], 'rule_holes': m['rule_holes'],
                        'hole_causes': m['hole_causes']} for m in ran if m['outcome'] == 'hole only'],
         'errors': [{'id': m['id'], 'after': m['after'], 'error_class': m.get('error_class'), 'raised_in': m.get('raised_in'),
@@ -275,7 +277,7 @@ def summarize(out):
     p(f"annotations {summary['annotations']}, mutants generated {len(allm)}, run {len(ran)}, not run {sum(skipped.values())} "
       f"({', '.join(f'{k} {v}' for k, v in sorted(skipped.items()))}); time limit {res.get('limit_s')} s per mutant")
     p('')
-    p('columns: run = mutants run; hole = hole only; proof = still a proof, total correctness; part. = still a proof, partial')
+    p('columns: run = mutants run; hole = hole only; pass = passes all checks, total correctness; part. = passes all checks, partial')
     p('correctness only (Rule-Loop-par); tested = tested only (exact example); t/o = timeout')
     p(HEAD)
     p(row('all', ran))
@@ -292,12 +294,12 @@ def summarize(out):
     for k, v in by_ex.items():
         p(row(k + (' (numeric)' if k in NUMERIC else ''), v))
     p('')
-    p(f"not still a proof: {len(nonproof)}, of which with a counterexample (fails): {len(fails)} "
-      f"({100 * len(fails) / len(nonproof):.1f} %)" if nonproof else 'not still a proof: 0')
+    p(f"does not pass: {len(nonpassing)}, of which with a counterexample (fails): {len(fails)} "
+      f"({100 * len(fails) / len(nonpassing):.1f} %)" if nonpassing else 'does not pass: 0')
     p('')
-    p(f"still a proof: {len(proofs)}")
+    p(f"passes all checks: {len(passing)}")
     why = collections.Counter()
-    for m in proofs:
+    for m in passing:
         if m.get('partial_correctness'):
             why['bound function removed from an outermost loop: Rule-Loop-par, partial correctness'] += 1
         elif m.get('classical_relation'):
@@ -307,7 +309,7 @@ def summarize(out):
             why[f"{m['operator']}"] += 1
     for k, v in why.most_common():
         p(f"  {v:4}  {k}")
-    for m in proofs:
+    for m in passing:
         if not m.get('partial_correctness') and m.get('classical_relation') != 'equivalent':
             p(f"        {m['id']}: {m['before']} -> {m['after']}")
     p(f"hole only: {count(ran)['hole only']}")
