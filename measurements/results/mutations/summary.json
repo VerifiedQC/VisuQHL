@@ -9,15 +9,24 @@
  },
  "outcomes": {
   "fails": 300,
-  "hole only": 41,
-  "passes all checks": 108,
+  "hole only": 61,
+  "passes all checks": 90,
   "tested only": 0,
   "error": 14,
-  "timeout": 4
+  "timeout": 2
  },
- "passes_all_checks_total_correctness": 90,
- "passes_all_checks_partial_correctness": 18,
- "does_not_pass": 359,
+ "passes_all_checks_partial_correctness": 0,
+ "records_by_run": {
+  "run1": 302,
+  "run2": 32,
+  "run3": 166
+ },
+ "mutants_run_by_run": {
+  "run1": 269,
+  "run2": 32,
+  "run3": 166
+ },
+ "does_not_pass": 377,
  "with_counterexample": 300,
  "by_kind": {
   "loop invariant": {
@@ -30,11 +39,11 @@
   },
   "bound function": {
    "fails": 96,
-   "hole only": 12,
-   "passes all checks": 18,
+   "hole only": 32,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
-   "timeout": 2
+   "timeout": 0
   },
   "intermediate assertion": {
    "fails": 22,
@@ -136,11 +145,11 @@
   },
   "bound-missing": {
    "fails": 0,
-   "hole only": 12,
-   "passes all checks": 18,
+   "hole only": 32,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
-   "timeout": 2
+   "timeout": 0
   },
   "inv-shift-counter-quantum+1": {
    "fails": 31,
@@ -202,11 +211,11 @@
   },
   "rus": {
    "fails": 5,
-   "hole only": 1,
+   "hole only": 2,
    "passes all checks": 0,
    "tested only": 0,
    "error": 0,
-   "timeout": 1
+   "timeout": 0
   },
   "bell": {
    "fails": 0,
@@ -218,72 +227,72 @@
   },
   "parh": {
    "fails": 7,
-   "hole only": 1,
-   "passes all checks": 1,
+   "hole only": 2,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
   },
   "cluster": {
    "fails": 14,
-   "hole only": 2,
-   "passes all checks": 2,
+   "hole only": 4,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
   },
   "qftq": {
    "fails": 21,
-   "hole only": 4,
-   "passes all checks": 4,
+   "hole only": 6,
+   "passes all checks": 2,
    "tested only": 0,
    "error": 0,
    "timeout": 0
   },
   "iqft": {
    "fails": 21,
-   "hole only": 4,
-   "passes all checks": 2,
+   "hole only": 6,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 2,
    "timeout": 0
   },
   "qpe": {
    "fails": 39,
-   "hole only": 6,
-   "passes all checks": 4,
+   "hole only": 10,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 2,
    "timeout": 0
   },
   "trotter": {
    "fails": 35,
-   "hole only": 4,
-   "passes all checks": 18,
+   "hole only": 5,
+   "passes all checks": 17,
    "tested only": 0,
    "error": 0,
    "timeout": 0
   },
   "bk": {
    "fails": 15,
-   "hole only": 3,
+   "hole only": 4,
    "passes all checks": 11,
    "tested only": 0,
    "error": 2,
-   "timeout": 3
+   "timeout": 2
   },
   "hubbardlcu": {
    "fails": 38,
-   "hole only": 5,
-   "passes all checks": 18,
+   "hole only": 8,
+   "passes all checks": 15,
    "tested only": 0,
    "error": 3,
    "timeout": 0
   },
   "hubbardqsp": {
    "fails": 77,
-   "hole only": 10,
-   "passes all checks": 37,
+   "hole only": 12,
+   "passes all checks": 35,
    "tested only": 0,
    "error": 5,
    "timeout": 0
@@ -298,8 +307,8 @@
   },
   "qftloop": {
    "fails": 8,
-   "hole only": 1,
-   "passes all checks": 6,
+   "hole only": 2,
+   "passes all checks": 5,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -310,14 +319,11 @@
   "equivalent": 81
  },
  "error_classes": {
-  "HoleError, raised by the generator": 4,
-  "HoleError, raised in the example script": 2,
-  "ValueError, raised by the generator": 6,
-  "ValueError, raised in the example script": 2
+  "QubitRangeError, raised by the generator": 14
  },
  "hole_causes": {
   "no loop invariant given": 29,
-  "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing": 12
+  "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing": 32
  },
  "passes_all_checks": [
   {
@@ -371,46 +377,6 @@
    }
   },
   {
-   "id": "parh:10:bound-function:1:bound-missing",
-   "before": "3 ∸ i",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 4
-   }
-  },
-  {
-   "id": "cluster:10:bound-function:1:bound-missing",
-   "before": "3 ∸ c",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 10
-   }
-  },
-  {
-   "id": "cluster:21:bound-function:2:bound-missing",
-   "before": "2 ∸ c",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 9
-   }
-  },
-  {
-   "id": "qftq:10:bound-function:1:bound-missing",
-   "before": "3 ∸ s",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 16
-   }
-  },
-  {
    "id": "qftq:11:loop-invariant:2:inv-drop-conjunct-1",
    "before": "(s < 3, Lad(s, r, x0, x1, x2))",
    "after": "(true, Lad(s, r, x0, x1, x2))",
@@ -428,76 +394,6 @@
    "partial_correctness": false,
    "vc_status": {
     "checked": 23
-   }
-  },
-  {
-   "id": "qftq:34:bound-function:3:bound-missing",
-   "before": "1 ∸ s",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 21
-   }
-  },
-  {
-   "id": "iqft:10:bound-function:1:bound-missing",
-   "before": "1 ∸ s",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 21
-   }
-  },
-  {
-   "id": "iqft:21:bound-function:2:bound-missing",
-   "before": "3 ∸ s",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 16
-   }
-  },
-  {
-   "id": "qpe:12:bound-function:1:bound-missing",
-   "before": "3 ∸ c",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 32
-   }
-  },
-  {
-   "id": "qpe:25:bound-function:2:bound-missing",
-   "before": "3 ∸ c",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 31
-   }
-  },
-  {
-   "id": "qpe:36:bound-function:3:bound-missing",
-   "before": "1 ∸ s",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 31
-   }
-  },
-  {
-   "id": "qpe:47:bound-function:4:bound-missing",
-   "before": "3 ∸ s",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 26
    }
   },
   {
@@ -553,17 +449,6 @@
    "vc_status": {
     "tested": 14,
     "checked": 12
-   }
-  },
-  {
-   "id": "trotter:14:bound-function:1:bound-missing",
-   "before": "2 − i",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "tested": 11,
-    "checked": 4
    }
   },
   {
@@ -831,17 +716,6 @@
    }
   },
   {
-   "id": "hubbardlcu:14:bound-function:1:bound-missing",
-   "before": "5 − c",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "tested": 15,
-    "checked": 8
-   }
-  },
-  {
    "id": "hubbardlcu:15:loop-invariant:2:inv-drop-conjunct-1",
    "before": "(0 ≤ c ∧ c ≤ 6, Sel(c))",
    "after": "(c ≤ 6, Sel(c))",
@@ -894,17 +768,6 @@
    "vc_status": {
     "tested": 15,
     "checked": 10
-   }
-  },
-  {
-   "id": "hubbardlcu:29:bound-function:2:bound-missing",
-   "before": "6 − c",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "tested": 13,
-    "checked": 7
    }
   },
   {
@@ -996,17 +859,6 @@
    }
   },
   {
-   "id": "hubbardlcu:63:bound-function:4:bound-missing",
-   "before": "5 − c",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "tested": 15,
-    "checked": 8
-   }
-  },
-  {
    "id": "hubbardqsp:0:loop-invariant:1:inv-drop-conjunct-1",
    "before": "(0 ≤ c ∧ c ≤ 1, BJ(c))",
    "after": "(c ≤ 1, BJ(c))",
@@ -1026,17 +878,6 @@
    "vc_status": {
     "tested": 44,
     "checked": 41
-   }
-  },
-  {
-   "id": "hubbardqsp:14:bound-function:1:bound-missing",
-   "before": "1 − c",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "tested": 39,
-    "checked": 31
    }
   },
   {
@@ -1158,17 +999,6 @@
    "vc_status": {
     "tested": 44,
     "checked": 41
-   }
-  },
-  {
-   "id": "hubbardqsp:48:bound-function:3:bound-missing",
-   "before": "2 − k",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "tested": 33,
-    "checked": 27
    }
   },
   {
@@ -1462,16 +1292,6 @@
    "vc_status": {
     "checked": 7
    }
-  },
-  {
-   "id": "qftloop:14:bound-function:1:bound-missing",
-   "before": "3 − l",
-   "after": "(none)",
-   "classical_relation": null,
-   "partial_correctness": true,
-   "vc_status": {
-    "checked": 5
-   }
   }
  ],
  "hole_only": [
@@ -1488,6 +1308,17 @@
    ]
   },
   {
+   "id": "rus:10:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 2
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
    "id": "parh:6:loop-invariant:1:inv-missing",
    "after": "(none)",
    "vc_status": {
@@ -1497,6 +1328,17 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "parh:10:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 3
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1513,6 +1355,17 @@
    ]
   },
   {
+   "id": "cluster:10:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 9
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
    "id": "cluster:17:loop-invariant:2:inv-missing",
    "after": "(none)",
    "vc_status": {
@@ -1526,6 +1379,17 @@
    ]
   },
   {
+   "id": "cluster:21:bound-function:2:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 8
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
    "id": "qftq:6:loop-invariant:1:inv-missing",
    "after": "(none)",
    "vc_status": {
@@ -1536,6 +1400,17 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qftq:10:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 15
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1559,7 +1434,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1576,6 +1451,17 @@
    ]
   },
   {
+   "id": "qftq:34:bound-function:3:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 20
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
    "id": "iqft:6:loop-invariant:1:inv-missing",
    "after": "(none)",
    "vc_status": {
@@ -1589,6 +1475,17 @@
    ]
   },
   {
+   "id": "iqft:10:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 20
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
    "id": "iqft:17:loop-invariant:2:inv-missing",
    "after": "(none)",
    "vc_status": {
@@ -1599,6 +1496,17 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "iqft:21:bound-function:2:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 15
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1622,7 +1530,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1639,6 +1547,17 @@
    ]
   },
   {
+   "id": "qpe:12:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 31
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
    "id": "qpe:21:loop-invariant:2:inv-missing",
    "after": "(none)",
    "vc_status": {
@@ -1649,6 +1568,17 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qpe:25:bound-function:2:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 30
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1665,6 +1595,17 @@
    ]
   },
   {
+   "id": "qpe:36:bound-function:3:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 30
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
    "id": "qpe:43:loop-invariant:4:inv-missing",
    "after": "(none)",
    "vc_status": {
@@ -1675,6 +1616,17 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "qpe:47:bound-function:4:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 25
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1698,7 +1650,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1712,6 +1664,18 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "trotter:14:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 10,
+    "checked": 4
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1737,7 +1701,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1749,7 +1713,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1762,6 +1726,17 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "bk:14:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 17
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1785,7 +1760,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1803,6 +1778,18 @@
    ]
   },
   {
+   "id": "hubbardlcu:14:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 14,
+    "checked": 8
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
    "id": "hubbardlcu:25:loop-invariant:2:inv-missing",
    "after": "(none)",
    "vc_status": {
@@ -1814,6 +1801,18 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardlcu:29:bound-function:2:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 12,
+    "checked": 7
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1839,7 +1838,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1857,6 +1856,18 @@
    ]
   },
   {
+   "id": "hubbardlcu:63:bound-function:4:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 14,
+    "checked": 8
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
+  },
+  {
    "id": "hubbardqsp:10:loop-invariant:1:inv-missing",
    "after": "(none)",
    "vc_status": {
@@ -1868,6 +1879,18 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardqsp:14:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 38,
+    "checked": 31
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1893,7 +1916,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1908,6 +1931,18 @@
    "hole_causes": [
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
+   ]
+  },
+  {
+   "id": "hubbardqsp:48:bound-function:3:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "tested": 32,
+    "checked": 27
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1933,7 +1968,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1945,7 +1980,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1971,7 +2006,7 @@
    },
    "rule_holes": 4,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1983,7 +2018,7 @@
    },
    "rule_holes": 2,
    "hole_causes": [
-    "no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing"
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
    ]
   },
   {
@@ -1997,134 +2032,137 @@
     "no loop invariant given",
     "classical: classical part is a hole; quantum: depends on a hole"
    ]
+  },
+  {
+   "id": "qftloop:14:bound-function:1:bound-missing",
+   "after": "(none)",
+   "vc_status": {
+    "checked": 4
+   },
+   "rule_holes": 1,
+   "hole_causes": [
+    "no bound function given: the bound function that proves termination is missing, so the termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing"
+   ]
   }
  ],
  "errors": [
   {
    "id": "iqft:22:loop-invariant:3:inv-drop-conjunct-1",
    "after": "(true, Lad(2 − s, s − r, x0, x1, x2))",
-   "error_class": "HoleError",
-   "raised_in": "generator/qhlgen.py:embed",
-   "last_project_frame": "generator/qhlgen.py:embed",
-   "message": "q[-1] is not a qubit of this program"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "q[-1] is not a qubit of this program (in F_CRi[q[2 − s], q[2 − r]]), for r=0, s=3, x0=0, x1=0, x2=0, in the verification condition before line 10"
   },
   {
    "id": "iqft:23:loop-invariant:3:inv-weaken-conjunct-1",
    "after": "(s ≤ 3, Lad(2 − s, s − r, x0, x1, x2))",
-   "error_class": "HoleError",
-   "raised_in": "generator/qhlgen.py:embed",
-   "last_project_frame": "generator/qhlgen.py:embed",
-   "message": "q[-1] is not a qubit of this program"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "q[-1] is not a qubit of this program (in F_CRi[q[2 − s], q[2 − r]]), for r=0, s=3, x0=0, x1=0, x2=0, in the verification condition before line 10"
   },
   {
    "id": "qpe:48:loop-invariant:5:inv-drop-conjunct-1",
    "after": "(true, Lad(2 − s, s − r, x0, x1, x2))",
-   "error_class": "HoleError",
-   "raised_in": "generator/qhlgen.py:embed",
-   "last_project_frame": "generator/qhlgen.py:embed",
-   "message": "q[-1] is not a qubit of this program"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "q[-1] is not a qubit of this program (in F_CRi[q[2 − s], q[2 − r]]), for r=0, s=3, x0=0, x1=0, x2=0, in the verification condition before line 20"
   },
   {
    "id": "qpe:49:loop-invariant:5:inv-weaken-conjunct-1",
    "after": "(s ≤ 3, Lad(2 − s, s − r, x0, x1, x2))",
-   "error_class": "HoleError",
-   "raised_in": "generator/qhlgen.py:embed",
-   "last_project_frame": "generator/qhlgen.py:embed",
-   "message": "q[-1] is not a qubit of this program"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "q[-1] is not a qubit of this program (in F_CRi[q[2 − s], q[2 − r]]), for r=0, s=3, x0=0, x1=0, x2=0, in the verification condition before line 20"
   },
   {
    "id": "bk:8:loop-invariant:1:inv-shift-counter-quantum-1",
    "after": "(0 ≤ l ∧ l ≤ 2, J(l − 1))",
-   "error_class": "HoleError",
-   "raised_in": "generator/qhlgen.py:embed",
-   "last_project_frame": "generator/qhlgen.py:embed",
-   "message": "q[0.75], q[1.0] is not a qubit of this program"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "q[0.75], q[1.0] are not qubits of this program, in the predicate J(-1), for l=0, in the verification condition before line 3"
   },
   {
    "id": "bk:27:loop-invariant:2:inv-shift-counter-quantum-1",
    "after": "(0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k − 1))",
-   "error_class": "HoleError",
-   "raised_in": "generator/qhlgen.py:embed",
-   "last_project_frame": "generator/qhlgen.py:embed",
-   "message": "q[-4], q[-3] is not a qubit of this program"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "q[-4], q[-3] are not qubits of this program, in the predicate Ac(0, -1), for k=0, l=0, in the verification condition before line 5"
   },
   {
    "id": "hubbardlcu:31:loop-invariant:3:inv-drop-conjunct-2",
    "after": "(0 ≤ c ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
-   "error_class": "ValueError",
-   "raised_in": "generator/qhlgen.py:gate",
-   "last_project_frame": "generator/qhlgen.py:gate",
-   "message": "list.index(x): x not in list"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "a[6] is not a qubit of this program (in F_CP[a[c], s[i]]), for c=6, i=0, in the verification condition before line 12"
   },
   {
    "id": "hubbardlcu:35:loop-invariant:3:inv-weaken-conjunct-2",
    "after": "(0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(c, i))",
-   "error_class": "ValueError",
-   "raised_in": "generator/qhlgen.py:gate",
-   "last_project_frame": "generator/qhlgen.py:gate",
-   "message": "list.index(x): x not in list"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "a[6] is not a qubit of this program (in F_CP[a[c], s[i]]), for c=6, i=0, in the verification condition before line 12"
   },
   {
    "id": "hubbardlcu:39:loop-invariant:3:inv-classical-true",
    "after": "(true, Mid(c, i))",
-   "error_class": "ValueError",
-   "raised_in": "generator/qhlgen.py:gate",
-   "last_project_frame": "generator/qhlgen.py:gate",
-   "message": "list.index(x): x not in list"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "a[6] is not a qubit of this program (in F_CP[a[c], s[i]]), for c=6, i=0, in the verification condition before line 12"
   },
   {
    "id": "hubbardqsp:8:loop-invariant:1:inv-shift-counter-quantum-1",
    "after": "(0 ≤ c ∧ c ≤ 1, BJ(c − 1))",
-   "error_class": "ValueError",
-   "raised_in": "generator/examples/hubbardlcu.py:on",
-   "last_project_frame": "generator/examples/hubbardlcu.py:on",
-   "message": "list.index(x): x not in list"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "s[-0.25] is not a qubit of this program, in the predicate BJ(-1), for c=0, in the verification condition before line 3"
   },
   {
    "id": "hubbardqsp:27:loop-invariant:2:inv-shift-counter-quantum-1",
    "after": "(0 ≤ c ∧ c < 1 ∧ 0 ≤ i ∧ i ≤ 2, BA(c, i − 1))",
-   "error_class": "ValueError",
-   "raised_in": "generator/examples/hubbardlcu.py:on",
-   "last_project_frame": "generator/examples/hubbardlcu.py:on",
-   "message": "list.index(x): x not in list"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "s[-4] is not a qubit of this program, in the predicate BA(0, -1), for c=0, i=0, in the verification condition before line 5"
   },
   {
    "id": "hubbardqsp:90:loop-invariant:6:inv-drop-conjunct-4",
    "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
-   "error_class": "ValueError",
-   "raised_in": "generator/qhlgen.py:gate",
-   "last_project_frame": "generator/qhlgen.py:gate",
-   "message": "list.index(x): x not in list"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "a[6] is not a qubit of this program (in F_CP[a[c], s[i]]), for c=6, i=0, k=0, in the verification condition before line 28"
   },
   {
    "id": "hubbardqsp:96:loop-invariant:6:inv-weaken-conjunct-4",
    "after": "(0 ≤ k ∧ k < 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ i ∧ i ≤ 2, Mid(k, c, i))",
-   "error_class": "ValueError",
-   "raised_in": "generator/qhlgen.py:gate",
-   "last_project_frame": "generator/qhlgen.py:gate",
-   "message": "list.index(x): x not in list"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "a[6] is not a qubit of this program (in F_CP[a[c], s[i]]), for c=6, i=0, k=0, in the verification condition before line 28"
   },
   {
    "id": "hubbardqsp:100:loop-invariant:6:inv-classical-true",
    "after": "(true, Mid(k, c, i))",
-   "error_class": "ValueError",
-   "raised_in": "generator/qhlgen.py:gate",
-   "last_project_frame": "generator/qhlgen.py:gate",
-   "message": "list.index(x): x not in list"
+   "error_class": "QubitRangeError",
+   "raised_in": "generator/qhlgen.py:entail",
+   "last_project_frame": "generator/qhlgen.py:entail",
+   "message": "a[6] is not a qubit of this program (in F_CP[a[c], s[i]]), for c=6, i=0, k=0, in the verification condition before line 28"
   }
  ],
  "timeouts": [
   {
-   "id": "rus:10:bound-function:1:bound-missing",
-   "after": "(none)"
-  },
-  {
    "id": "bk:6:loop-invariant:1:inv-quantum-I",
    "after": "(0 ≤ l ∧ l ≤ 2, I)"
-  },
-  {
-   "id": "bk:14:bound-function:1:bound-missing",
-   "after": "(none)"
   },
   {
    "id": "bk:25:loop-invariant:2:inv-quantum-I",
@@ -2133,10 +2171,10 @@
  ],
  "tested_only": [],
  "time": {
-  "generate_total_s": 1322.5001556263305,
-  "generate_median_s": 1.851294624619186,
+  "generate_total_s": 1319.517867965158,
+  "generate_median_s": 1.804401041008532,
   "generate_max_s": 10.236219000071287,
-  "process_total_s": 1872.0700166141614
+  "process_total_s": 1630.2254609665833
  },
  "sanity": {
   "base_equals_table1": {

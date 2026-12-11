@@ -2,6 +2,7 @@
 
 usage: python measurements/mutations.py --out DIR [--python PY] [--limit S] [--jobs N] [--no-wait] [--keep-copy] [example ...]
        python measurements/mutations.py --summarize DIR
+       python measurements/mutations.py --out DIR --rerun OPERATORS [--python PY] [--limit S] [--no-wait]
 
 The annotations are those counted in Table 1: loop invariants, bound functions and intermediate assertions (`assert`
 statements) of the main derivation of each script, 70 in all. mutations_runner.py builds the mutants of each annotation
@@ -26,7 +27,8 @@ body assigns.
     bound-constant-0             t replaced by 0
     bound-counter                t replaced by v, which grows instead of shrinking
     bound-minus-1                t replaced by t - 1
-    bound-missing                no bound function: Rule-Loop-par for an outermost loop, a hole inside another loop
+    bound-missing                no bound function: a hole, since derivations are for total correctness (before the
+                                 generator change of run2 an outermost loop got Rule-Loop-par, partial correctness)
   intermediate assertion `assert P`, in the outline: precondition, assertions in program order, postcondition
     assert-next                  P replaced by the next assertion of the outline (P written one statement too early)
     assert-previous              P replaced by the previous assertion of the outline (written one statement too late)
@@ -41,9 +43,9 @@ Outcome of a run, from the marks of the whole derivation:
   fails          at least one verification condition fails, with a counterexample
   hole only      no condition fails, and at least one condition or rule application is a hole
   passes all checks  every condition checked (in the numeric examples trotter, hubbardlcu, hubbardqsp: checked or
-                 tested); split into total correctness and partial correctness (the derivation uses Rule-Loop-par).
-                 A mutant that passes all checks is a finished proof only when no condition is tested. drive.log is the
-                 raw log of the run of 2026-12-10, which printed this outcome as 'still a proof'; all.json was relabeled.
+                 tested). A mutant that passes all checks is a finished proof only when no condition is tested.
+                 drive.log is the raw log; its run1 part printed this outcome as 'still a proof', and all.json was
+                 relabeled.
   tested only    an exact example with no fails and no holes, but a condition only tested on samples
   error          the generator stops with an exception (class and message recorded)
   timeout        the process is killed after --limit seconds (default 120)
@@ -57,10 +59,21 @@ summary.json). The broken versions that rus.py, qft.py and qftloop.py write are 
 Results go to DIR: all.json (every mutant, run or not), summary.json, tables.txt, run-info.json, drive.log. Paths in
 them are relative to the repository, and the copy of the project is written <copy>. With example names only those
 run. --summarize DIR recomputes summary.json and tables.txt from DIR/all.json.
+
+Runs. --rerun OPERATORS (comma-separated) reruns, in DIR, the mutants of these operators only, together with the base
+derivations and the broken versions, and keeps every other record of DIR/all.json. Each record carries the run that
+produced it ('run' in all.json), and run-info.json lists the runs with their commit, uncommitted changes and the
+SHA-256 of the generator sources. run1 (2026-12-10) ran all mutants; run2 reran bound-missing after the generator made
+a loop without a bound function a hole (code before run2: an outermost loop got Rule-Loop-par); run3 reran
+inv-drop-conjunct-k, inv-weaken-conjunct-k, inv-shift-counter-quantum-1 and inv-classical-true, the operators of the 14
+errors of run1, after a qubit that does not exist in a compared classical state became a QubitRangeError that names the
+qubit, the formula or predicate, the classical values and the verification condition (before run3: a HoleError
+without these, or a ValueError from list.index in the numeric code and in the example script hubbardlcu.py).
 """
 import argparse
 import collections
 import concurrent.futures
+import hashlib
 import json
 import os
 import statistics
@@ -152,6 +165,51 @@ def drive(names, proj, python, limit, jobs, out, log):
     return res
 
 
+GEN_SOURCES = ('generator/qhlgen.py', 'generator/sessions.py', 'generator/simulate.py')
+
+
+def source_hashes(root):
+    """SHA-256 of the generator sources under root."""
+    return {p: hashlib.sha256(open(os.path.join(root, p), 'rb').read()).hexdigest() for p in GEN_SOURCES}
+
+
+def table_operator(op):
+    """The operator as the tables and --rerun name it: inv-drop-conjunct-2 is inv-drop-conjunct-k."""
+    return op.split('-conjunct-')[0] + '-conjunct-k' if '-conjunct-' in op else op
+
+
+def drive_rerun(names, ops, run_id, proj, python, limit, out, log):
+    """Rerun the mutants whose operator (table_operator) is in ops; keep every other record of all.json."""
+    env = common.run_env()
+    path = os.path.join(out, 'all.json')
+    res = json.load(open(path))
+    for name in names:
+        listing = run(python, proj, name, 'list', limit, env)
+        old = res['examples'][name]
+        if [m['id'] for m in listing] != [m['id'] for m in old['mutants']]:
+            log(name, 'the mutants differ from the earlier run')
+            raise SystemExit(1)
+        base = run(python, proj, name, 'base', limit, env)
+        same = all(base.get(k) == old['base'].get(k) for k in ('outcome', 'rule_applications', 'vc', 'vc_status'))
+        log(name, 'base', base.get('outcome'), base.get('vc_status'), 'same as before:', same)
+        if not same:
+            raise SystemExit(1)
+        recs = [dict(m, run=m.get('run', 'run1')) for m in old['mutants']]
+        for n, m in enumerate(listing):
+            if m['skip'] is not None or table_operator(m['operator']) not in ops:
+                continue
+            r = run(python, proj, name, str(n), limit, env)
+            if r.get('outcome') in ('timeout', 'error') and 'id' not in r:
+                r = dict(m, **r)
+            r['skip'], r['run'] = None, run_id
+            recs[n] = scrub(r, proj)
+            log(name, n, m['operator'], m['target'], 'was', old['mutants'][n]['outcome'], 'now', r['outcome'],
+                r.get('vc_status', ''), r.get('error_class', ''), round(r.get('wall', r.get('process_wall', 0)), 2))
+        res['examples'][name] = scrub({'base': dict(base, run=run_id), 'mutants': recs}, proj)
+        json.dump(res, open(path, 'w'), indent=1, ensure_ascii=False)
+    return res
+
+
 def broken_versions(names, proj, python, out, log):
     """The broken versions as rus.py, qft.py and qftloop.py derive them, with table1_runner.py."""
     env = common.run_env()
@@ -178,13 +236,11 @@ def count(recs):
 
 def row(label, recs, width=34):
     c = count(recs)
-    passing = [r for r in recs if r['outcome'] == 'passes all checks']
-    partial = sum(1 for r in passing if r.get('partial_correctness'))
-    return (f"{label:{width}}{len(recs):>5}{c['fails']:>7}{c['hole only']:>6}{c['passes all checks'] - partial:>7}{partial:>6}"
+    return (f"{label:{width}}{len(recs):>5}{c['fails']:>7}{c['hole only']:>6}{c['passes all checks']:>7}"
             f"{c['tested only']:>7}{c['error']:>6}{c['timeout']:>6}")
 
 
-HEAD = f"{'':34}{'run':>5}{'fails':>7}{'hole':>6}{'pass':>7}{'part.':>6}{'tested':>7}{'error':>6}{'t/o':>6}"
+HEAD = f"{'':34}{'run':>5}{'fails':>7}{'hole':>6}{'pass':>7}{'tested':>7}{'error':>6}{'t/o':>6}"
 
 
 def summarize(out):
@@ -234,7 +290,7 @@ def summarize(out):
         return out_
 
     by_kind = {k: [m for m in ran if m['kind'] == k] for k in KINDS}
-    by_op = group(lambda m: m['operator'].split('-conjunct-')[0] + ('-conjunct-k' if '-conjunct-' in m['operator'] else ''))
+    by_op = group(lambda m: table_operator(m['operator']))
     by_ex = {n: [m for m in ran if m['id'].split(':')[0] == n] for n in exs}
     nonpassing = [m for m in ran if m['outcome'] != 'passes all checks']
     fails = [m for m in ran if m['outcome'] == 'fails']
@@ -243,8 +299,9 @@ def summarize(out):
     summary = {
         'annotations': len(annotations), 'mutants_generated': len(allm), 'mutants_run': len(ran),
         'skipped': dict(skipped), 'outcomes': count(ran),
-        'passes_all_checks_total_correctness': sum(1 for m in passing if not m.get('partial_correctness')),
         'passes_all_checks_partial_correctness': sum(1 for m in passing if m.get('partial_correctness')),
+        'records_by_run': dict(collections.Counter(m.get('run', 'run1') for m in allm)),
+        'mutants_run_by_run': dict(collections.Counter(m.get('run', 'run1') for m in ran)),
         'does_not_pass': len(nonpassing), 'with_counterexample': len(fails),
         'by_kind': {k: count(v) for k, v in by_kind.items()},
         'by_operator': {k: count(v) for k, v in by_op.items()},
@@ -277,8 +334,11 @@ def summarize(out):
     p(f"annotations {summary['annotations']}, mutants generated {len(allm)}, run {len(ran)}, not run {sum(skipped.values())} "
       f"({', '.join(f'{k} {v}' for k, v in sorted(skipped.items()))}); time limit {res.get('limit_s')} s per mutant")
     p('')
-    p('columns: run = mutants run; hole = hole only; pass = passes all checks, total correctness; part. = passes all checks, partial')
-    p('correctness only (Rule-Loop-par); tested = tested only (exact example); t/o = timeout')
+    p('columns: run = mutants run; hole = hole only; pass = passes all checks; tested = tested only (exact example); '
+      't/o = timeout')
+    p('records by run: ' + ', '.join(f'{k} {v} ({summary["mutants_run_by_run"].get(k, 0)} run)'
+                                     for k, v in sorted(summary['records_by_run'].items()))
+      + ' (run-info.json lists the code of each run)')
     p(HEAD)
     p(row('all', ran))
     p('')
@@ -358,9 +418,14 @@ def main():
     ap.add_argument('--no-wait', action='store_true', help='do not wait for a quiet machine')
     ap.add_argument('--keep-copy', action='store_true', help='keep the temporary copy of the project')
     ap.add_argument('--summarize', metavar='DIR', help='only recompute summary.json and tables.txt from DIR/all.json')
+    ap.add_argument('--rerun', metavar='OPERATORS', help='rerun in --out DIR the mutants of these operators only '
+                                                          '(comma-separated) and keep the other records')
     a = ap.parse_args()
     if a.summarize:
         summarize(common.outdir(a.summarize))
+        return
+    if a.rerun:
+        rerun(a)
         return
     if not a.out:
         ap.error('--out is required')
@@ -384,6 +449,41 @@ def main():
         drive(names, proj, a.python, a.limit, a.jobs, out, log_)
         broken_versions(names, proj, a.python, out, log_)
         log_(f'done in {time.perf_counter() - t0:.0f} s', time.strftime('%Y-%m-%d %H:%M:%S'))
+        summarize(out)
+    finally:
+        common.remove_copy(proj, a.keep_copy)
+
+
+def rerun(a):
+    ops = set(a.rerun.split(','))
+    out = common.outdir(a.out)
+    path, info_path = os.path.join(out, 'all.json'), os.path.join(out, 'run-info.json')
+    known = {table_operator(m['operator']) for ex in json.load(open(path))['examples'].values() for m in ex['mutants']}
+    if ops - known:
+        raise SystemExit(f'unknown operators {sorted(ops - known)}; the operators are {sorted(known)}')
+    old_info = json.load(open(info_path))
+    runs = old_info['runs'] if 'runs' in old_info else [dict(old_info, id='run1', mutants='all')]
+    for r in runs:  # the generator sources of an earlier run, from its commit (its uncommitted changes are listed)
+        if 'generator_sha256' not in r and r.get('commit'):
+            r['generator_sha256'] = {p: hashlib.sha256(subprocess.run(['git', 'show', f"{r['commit']}:{p}"], cwd=common.REPO,
+                                                                      capture_output=True, check=True).stdout).hexdigest()
+                                     for p in GEN_SOURCES}
+    run_id = f'run{len(runs) + 1}'
+    names = [n for n in ORDER if n in json.load(open(path))['examples']]
+    proj = common.copy_project()
+    log = common.Log(os.path.join(out, 'drive.log'))
+    log_ = lambda *x: log(*scrub([str(v) for v in x], proj))  # noqa: E731
+    common.start(out, a.python, not a.no_wait, log_, f'{run_id}: rerun {sorted(ops)} limit {a.limit:g} s')
+    new = json.load(open(info_path))
+    new = scrub(new, proj) | {'id': run_id, 'operators': sorted(ops), 'generator_sha256': source_hashes(common.REPO),
+                              'interpreter': os.path.relpath(a.python, common.REPO) if a.python.startswith(common.REPO)
+                              else os.path.basename(a.python)}
+    json.dump({'runs': runs + [new]}, open(info_path, 'w'), indent=1)
+    try:
+        t0 = time.perf_counter()
+        drive_rerun(names, ops, run_id, proj, a.python, a.limit, out, log_)
+        broken_versions(names, proj, a.python, out, log_)
+        log_(f'{run_id} done in {time.perf_counter() - t0:.0f} s', time.strftime('%Y-%m-%d %H:%M:%S'))
         summarize(out)
     finally:
         common.remove_copy(proj, a.keep_copy)

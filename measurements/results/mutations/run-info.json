@@ -1,15 +1,77 @@
 {
- "commit": "ba2b1713d32f1f67737fda3c162e597260f3bce2",
- "uncommitted_changes": "M app/app.js\n M app/styles.css",
- "interpreter": "generator/.venv/bin/python",
- "versions": {
-  "python": "3.14.7",
-  "sympy": "1.14.0",
-  "numpy": "2.5.5",
-  "z3": "5.1.0"
- },
- "machine": "Apple M4 Pro",
- "started": "2026-12-10 17:06:50",
- "what": "mutations ['qft', 'rus', 'bell', 'parh', 'cluster', 'qftq', 'iqft', 'qpe', 'trotter', 'bk', 'hubbardlcu', 'hubbardqsp', 'tgate', 'qftloop'] limit 120 s jobs 1",
- "waited_for_quiet_s": 65
+ "runs": [
+  {
+   "commit": "ba2b1713d32f1f67737fda3c162e597260f3bce2",
+   "uncommitted_changes": "M app/app.js\n M app/styles.css",
+   "interpreter": "generator/.venv/bin/python",
+   "versions": {
+    "python": "3.14.7",
+    "sympy": "1.14.0",
+    "numpy": "2.5.5",
+    "z3": "5.1.0"
+   },
+   "machine": "Apple M4 Pro",
+   "started": "2026-12-10 17:06:50",
+   "what": "mutations ['qft', 'rus', 'bell', 'parh', 'cluster', 'qftq', 'iqft', 'qpe', 'trotter', 'bk', 'hubbardlcu', 'hubbardqsp', 'tgate', 'qftloop'] limit 120 s jobs 1",
+   "waited_for_quiet_s": 65,
+   "id": "run1",
+   "mutants": "all",
+   "generator_sha256": {
+    "generator/qhlgen.py": "8ff1fd6c8784c79838f0b08be75c2a7497fe13127a54f6317b916a87e9026a3c",
+    "generator/sessions.py": "6cce9c4dd625c16ee110f4ce4408ce64cbe0ef05dce58f2b9b5f783e73038bb4",
+    "generator/simulate.py": "38a2af017cb0fb2d3336a0583f32313431de0e39573002fab4995a628666bca7"
+   }
+  },
+  {
+   "commit": "6c10bd541b2cca4fc8d0b736e90aa65309c82b4f",
+   "uncommitted_changes": "M generator/qhlgen.py\n M generator/test_regressions.py\n M measurements/mutations.py\n M measurements/results/mutations/drive.log",
+   "interpreter": "generator/.venv/bin/python",
+   "versions": {
+    "python": "3.14.7",
+    "sympy": "1.14.0",
+    "numpy": "2.5.5",
+    "z3": "5.1.0"
+   },
+   "machine": "Apple M4 Pro",
+   "started": "2026-12-10 19:41:00",
+   "what": "run2: rerun ['bound-missing'] limit 120 s",
+   "waited_for_quiet_s": 30,
+   "id": "run2",
+   "operators": [
+    "bound-missing"
+   ],
+   "generator_sha256": {
+    "generator/qhlgen.py": "d6a7034f15e286cdb0c39df2e2d10bdba5cf13cfd97a087b94716c790198c699",
+    "generator/sessions.py": "6cce9c4dd625c16ee110f4ce4408ce64cbe0ef05dce58f2b9b5f783e73038bb4",
+    "generator/simulate.py": "38a2af017cb0fb2d3336a0583f32313431de0e39573002fab4995a628666bca7"
+   }
+  },
+  {
+   "commit": "6c10bd541b2cca4fc8d0b736e90aa65309c82b4f",
+   "uncommitted_changes": "M README.md\n M generator/examples/hubbardlcu.py\n M generator/qhlgen.py\n M generator/test_regressions.py\n M measurements/mutations.py\n M measurements/results/mutations/all.json\n M measurements/results/mutations/drive.log\n M measurements/results/mutations/run-info.json\n M measurements/results/mutations/summary.json\n M measurements/results/mutations/tables.txt",
+   "interpreter": "generator/.venv/bin/python",
+   "versions": {
+    "python": "3.14.7",
+    "sympy": "1.14.0",
+    "numpy": "2.5.5",
+    "z3": "5.1.0"
+   },
+   "machine": "Apple M4 Pro",
+   "started": "2026-12-10 20:14:00",
+   "what": "run3: rerun ['inv-classical-true', 'inv-drop-conjunct-k', 'inv-shift-counter-quantum-1', 'inv-weaken-conjunct-k'] limit 120 s",
+   "waited_for_quiet_s": 55,
+   "id": "run3",
+   "operators": [
+    "inv-classical-true",
+    "inv-drop-conjunct-k",
+    "inv-shift-counter-quantum-1",
+    "inv-weaken-conjunct-k"
+   ],
+   "generator_sha256": {
+    "generator/qhlgen.py": "2430a5882fc5cf3f23e16aa0f98009677d698fe5f0e816573d013abef80f97d3",
+    "generator/sessions.py": "6cce9c4dd625c16ee110f4ce4408ce64cbe0ef05dce58f2b9b5f783e73038bb4",
+    "generator/simulate.py": "38a2af017cb0fb2d3336a0583f32313431de0e39573002fab4995a628666bca7"
+   }
+  }
+ ]
 }

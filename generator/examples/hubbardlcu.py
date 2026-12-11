@@ -100,8 +100,8 @@ def emb(w, e):  # ancEmbed: system state w, ancilla state e (system qubits first
 
 
 def on(op, qs):  # an operator on some of the eight qubits
-    from qhlgen import _embed_np
-    return _embed_np(op, [QUBITS.index(q) for q in qs], len(QUBITS))
+    from qhlgen import _embed_np, qubit_index
+    return _embed_np(op, [qubit_index(QUBITS, q) for q in qs], len(QUBITS))
 
 
 def sampler(rng):

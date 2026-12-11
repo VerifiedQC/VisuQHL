@@ -2,7 +2,8 @@
 
 Given a program, a specification and loop annotations, qhlgen applies the QHL+ proof rules backwards and checks every
 verification condition: classical implications with Z3, quantum operator inequalities with SymPy (NumPy in a numeric context).
-Rule keys: Skip, Ass, Init, Uni, MeasΣ (QEDIA's all-outcome Axiom-Meas), Seq, Cond, Conseq, Loop-tot, and Loop-par for a loop without a bound function (`rank`).
+Rule keys: Skip, Ass, Init, Uni, MeasΣ (QEDIA's all-outcome Axiom-Meas), Seq, Cond, Conseq, Loop-tot. Derivations are for total
+correctness, so a loop without a bound function (`rank`) is a hole.
 Whatever cannot be generated or checked becomes a hole. Holes are expected; this is not a verifier.
 """
 from __future__ import annotations
@@ -625,6 +626,39 @@ class HoleError(Exception):
     pass
 
 
+class QubitRangeError(HoleError):
+    """A formula or a named predicate refers to a qubit that the program does not have, such as q[-1] for q[s − 1] at
+    s = 0, in a classical state that a check evaluates. Generation stops, as for every HoleError raised outside a
+    check. The message names the qubit, and on its way up gets the formula or the named predicate that refers to it
+    (qeval, qeval_np, Context.pred), the classical values (check_quantum, _check_numeric) and the verification
+    condition (Generator.entail). Other exceptions of a script are not turned into this error."""
+
+
+def _not_qubits(names):
+    return (f'{names[0]} is not a qubit of this program' if len(names) == 1 else
+            f'{", ".join(names)} are not qubits of this program')
+
+
+def qubit_index(qubits, name):
+    """The position of the qubit `name` in the list `qubits`. A name that is not in the list raises QubitRangeError
+    with that name, where list.index would raise a ValueError without it. For the operators that example scripts
+    build for their named predicates."""
+    if name not in qubits:
+        raise QubitRangeError(_not_qubits([name]))
+    return qubits.index(name)
+
+
+def _qubit_names(ctx, qs, env, what):
+    """The qubits that the references qs denote in the classical state env. One that the program does not have raises
+    QubitRangeError, which names it and `what`, the part of the formula that refers to it."""
+    names = tuple(ref_name(q, env) for q in qs)
+    missing = [n for n in names if n not in ctx.qubits]
+    if missing:
+        refs = ', '.join(ref_show(q, False) for q in qs)
+        raise QubitRangeError(f'{_not_qubits(missing)} (in {what.format(refs)})')
+    return names
+
+
 class RangeError(Exception):
     """A bit, a bounded integer or a nat can leave its declared domain, or the value analysis cannot show that it
     stays there (see check_domains). Every check assumes the declared domains, so generation stops."""
@@ -1172,7 +1206,10 @@ class Context:
         payload (matrix_notes). A matrix that is not 2^n × 2^n for the n qubits of the program stops generation.
         used: a set that receives the key of the instance in self.legal (check_quantum reads its `inexact`)."""
         p = self.preds[name]
-        m = p(*args) if callable(p) else p
+        try:
+            m = p(*args) if callable(p) else p
+        except QubitRangeError as e:
+            raise QubitRangeError(f'{e}, in the predicate {pred_label(name, args)}') from e
         self.check_size('predicate', name, args, [m])
         key = ('predicate', name, tuple(args))
         self._classify(key, m, classify_matrix)
@@ -1503,7 +1540,7 @@ class Context:
 
     def check_qubits(self, prog, pre, post, annotations, at):
         """Every qubit that a gate, a measurement or a reset names must be a qubit of the program, whether or not a
-        verification condition evaluates it (Context.embed stops with the same HoleError where one does):
+        verification condition evaluates it (Context.embed stops with a QubitRangeError where one does):
         - in a statement, for every classical state the value analysis reaches it in (`at`, from _value_sets); a
           variable of a subscript that the state does not fix takes every value of its finite range;
         - in the specification, the loop invariants and the assertions the program uses (each F_U, F_B and measurement
@@ -1630,7 +1667,7 @@ class Context:
             return self._embed[key]
         missing = [q for q in qs if q not in self.qubits]
         if missing:
-            raise HoleError(f'{", ".join(missing)} is not a qubit of this program')
+            raise QubitRangeError(_not_qubits(missing))
         if len(set(qs)) < len(qs):
             raise ValueError(f'Dist({", ".join(qs)}) is false: an operation on these qubits is not defined')
         pos = [self.qubits.index(q) for q in qs]
@@ -1662,21 +1699,23 @@ class Context:
             vals = [ceval(t, env) for t in a.params]
             g = self.gate(a.gate, vals, used)
             self.check_size('gate', a.gate, vals, [g], len(a.qs))
-            u = self.embed(g, tuple(ref_name(q, env) for q in a.qs))
+            u = self.embed(g, _qubit_names(self, a.qs, env, f'F_{a.gate}[{{}}]'))
             return u.H * self.qeval(a.a, env, used) * u
         if isinstance(a, FB):
             inner = self.qeval(a.a, env, used)
             out = sp.zeros(self.dim(), self.dim())
+            names = _qubit_names(self, (a.q,), env, 'F_B[{}]')
             for n in range(2):
-                kn = self.embed(self._kb[n], (ref_name(a.q, env),))
+                kn = self.embed(self._kb[n], names)
                 out += kn * inner * kn.H
             return out
         if isinstance(a, MSum):
             out = sp.zeros(self.dim(), self.dim())
             ops = self.measurement(a.meas, used)
             self.check_size('measurement', a.meas, (), ops, len(a.qs))
+            names = _qubit_names(self, a.qs, env, f'the measurement sum over {a.meas}[{{}}]')
             for i, b in a.branches:
-                m = self.embed(ops[i], tuple(ref_name(q, env) for q in a.qs))
+                m = self.embed(ops[i], names)
                 out += m.H * self.qeval(b, env, used) * m
             return out
         if isinstance(a, QCase):
@@ -2375,14 +2414,17 @@ def qeval_np(ctx, a, env, S):
         g = ctx.gates[name]
         op = g(S, *args) if callable(g) else g
         ctx.note_np_op('gate', name, args if callable(g) else (), [op], constant=not callable(g), k=len(qs))
-        return _embed_np(op, [ctx.qubits.index(ref_name(q, env)) for q in qs], n)
+        return _embed_np(op, [ctx.qubits.index(x) for x in _qubit_names(ctx, qs, env, f'F_{name}[{{}}]')], n)
     if isinstance(a, QHole):
         raise HoleError(a.reason or 'quantum part is a hole')
     if isinstance(a, QId):
         return np.eye(2 ** n, dtype=complex)
     if isinstance(a, QName):
         p, args = ctx.preds[a.name], [ceval(t, env) for t in a.args]
-        m = np.asarray(p(S, *args) if callable(p) else p, dtype=complex)
+        try:
+            m = np.asarray(p(S, *args) if callable(p) else p, dtype=complex)
+        except QubitRangeError as e:
+            raise QubitRangeError(f'{e}, in the predicate {pred_label(a.name, args)}') from e
         ctx.note_np(a.name, args, m, constant=not callable(p))
         return m
     if isinstance(a, FU):
@@ -2394,7 +2436,7 @@ def qeval_np(ctx, a, env, S):
         for m in range(2):
             k = np.zeros((2, 2))
             k[m, 0] = 1
-            kn = _embed_np(k, [ctx.qubits.index(ref_name(a.q, env))], n)
+            kn = _embed_np(k, [ctx.qubits.index(x) for x in _qubit_names(ctx, (a.q,), env, 'F_B[{}]')], n)
             out += kn @ inner @ kn.conj().T
         return out
     if isinstance(a, MSum):
@@ -2403,7 +2445,8 @@ def qeval_np(ctx, a, env, S):
         ops = [mi(S) if callable(mi) else mi for mi in ms]
         ctx.note_np_op('measurement', a.meas, (), ops, constant=not any(callable(mi) for mi in ms), k=len(a.qs))
         for i, b in a.branches:
-            m = _embed_np(ops[i], [ctx.qubits.index(ref_name(q, env)) for q in a.qs], n)
+            m = _embed_np(ops[i], [ctx.qubits.index(x) for x in
+                                   _qubit_names(ctx, a.qs, env, f'the measurement sum over {a.meas}[{{}}]')], n)
             out += m.conj().T @ qeval_np(ctx, b, env, S) @ m
         return out
     if isinstance(a, QCase):
@@ -2461,7 +2504,10 @@ def check_quantum(ctx, phi, a, b):
                 undefined.append(w)
             continue
         used = set()  # the predicates, gates and measurements evaluated here, as keys of ctx.legal
-        raw = ctx.qeval(b, env, used) - ctx.qeval(a, env, used)
+        try:
+            raw = ctx.qeval(b, env, used) - ctx.qeval(a, env, used)
+        except QubitRangeError as e:
+            raise QubitRangeError(f'{e}{", for " + where if where else ""}') from e
         # SymPy's arithmetic on floating-point entries rounds, so what it shows with them is evidence, not a proof
         loose = sorted(f'{key[0]} {pred_label(*key[1:])}' for key in used if getattr(ctx.legal.get(key), 'inexact', False))
         rounded = f'not proved: the entries of {", ".join(loose)} are floating-point numbers' if loose else ''
@@ -2553,7 +2599,10 @@ def _check_numeric(ctx, phi, a, b):
             # Every input matrix and sample is finite (check_finite, draw), so a nan or inf here comes from an overflow
             # in the products or the sums. A comparison with it would never fail, so it is a hole, not a pass.
             with np.errstate(all='ignore'):
-                d = qeval_np(ctx, b, env, S) - qeval_np(ctx, a, env, S)
+                try:
+                    d = qeval_np(ctx, b, env, S) - qeval_np(ctx, a, env, S)
+                except QubitRangeError as e:
+                    raise QubitRangeError(f'{e}{", for " + where if where else ""}') from e
                 h = (d + d.conj().T) / 2
                 try:
                     low = float(np.linalg.eigvalsh(h).min()) if np.isfinite(h).all() else math.nan
@@ -2745,8 +2794,13 @@ class Generator:
         self.proved.setdefault(id(s), n['id'])
         return n
 
-    def entail(self, lhs, rhs, rule='Conseq'):
-        status, detail = check_entail(self.ctx, lhs, rhs)
+    def entail(self, lhs, rhs, rule='Conseq', where=''):
+        """The verification condition lhs ⊨ rhs. where: its place in the program, for the message of a
+        QubitRangeError, such as 'before line 4'."""
+        try:
+            status, detail = check_entail(self.ctx, lhs, rhs)
+        except QubitRangeError as e:
+            raise QubitRangeError(f'{e}, in the verification condition {where}' if where else str(e)) from e
         return {'id': self.nid('ent'), 'rule': rule, 'entail': True, 'lhs': lhs, 'rhs': rhs,
                 'kids': [], 'status': status, 'note': detail}
 
@@ -2762,9 +2816,9 @@ class Generator:
         return {'id': self.nid('dist'), 'rule': 'Dist', 'entail': True, 'lhs': (lhs[0], None), 'rhs': (goal, None),
                 'kids': [], 'status': {'proved': 'checked'}.get(status, status), 'note': f'different qubits: {detail}'}
 
-    def conseq_kids(self, lhs, rhs):
+    def conseq_kids(self, lhs, rhs, where=''):
         d = self.dist_node(lhs, rhs)
-        return [self.entail(lhs, rhs)] + ([d] if d else [])
+        return [self.entail(lhs, rhs, where=where)] + ([d] if d else [])
 
     def mark(self, n, post, x, values, apply):
         """Display only: the same substitution once more with the inserted values wrapped in Mark('sb'), and
@@ -2781,7 +2835,7 @@ class Generator:
         a fragment that is only assertions (assertion_only)."""
         if need_pre == derived['pre']:
             return derived
-        ents = self.conseq_kids(need_pre, derived['pre'])
+        ents = self.conseq_kids(need_pre, derived['pre'], f'before line {s.line}')
         if derived['rule'] == 'Seq' or assertion_only(derived):
             n = self.node('Seq + Conseq' if derived['rule'] == 'Seq' else 'Conseq', need_pre, s, post, ents + derived['kids'])
             if self.proved.get(id(s)) == derived['id']:
@@ -2793,12 +2847,9 @@ class Generator:
         """The assertion that `assert P` names. A name missing from the annotations raises KeyError, in every position."""
         return self.annotations[s.name]
 
-    def gen(self, s, post, in_term=False, total=False):
+    def gen(self, s, post, in_term=False):
         """Apply the rules backwards to s with postcondition post. in_term: s is part of the body of a termination
-        premise of Rule-Loop-tot, {φ ∧ b ∧ t = z, I} S {t < z, I} (see gen_while). total: s is inside a premise of an
-        application of Rule-Loop-tot (the body premise or the termination premise), whose conclusion is a
-        total-correctness triple, so every loop in s needs Rule-Loop-tot as well (in_term implies total)."""
-        total = total or in_term
+        premise of Rule-Loop-tot, {φ ∧ b ∧ t = z, I} S {t < z, I} (see gen_while)."""
         phi, a = post
         if isinstance(s, Skip):
             return self.node('Skip', post, s, post)
@@ -2809,7 +2860,7 @@ class Generator:
             if in_term:
                 return self.node('Skip', post, s, post)
             ann = self.annotation(s)
-            return self.node('Conseq', ann, s, post, self.conseq_kids(ann, post))
+            return self.node('Conseq', ann, s, post, self.conseq_kids(ann, post, f'after the assertion at line {s.line}'))
         if isinstance(s, Assign):
             pre = (csubst(phi, s.x, s.e), qsubst(a, s.x, s.e))
             n = self.node('Ass', pre, s, post)
@@ -2828,9 +2879,9 @@ class Generator:
                       lambda v: (conj(*[csubst(phi, s.x, w) for w in v]), MSum(s.meas, s.qs, tuple((i, qsubst(a, s.x, w)) for i, w in zip(outs, v)))))
             return n
         if isinstance(s, Seq):
-            return self.gen_seq(s, post, in_term=in_term, total=total)
+            return self.gen_seq(s, post, in_term=in_term)
         if isinstance(s, If):
-            n1, n0 = self.gen(s.s1, post, in_term=in_term, total=total), self.gen(s.s0, post, in_term=in_term, total=total)
+            n1, n0 = self.gen(s.s1, post, in_term=in_term), self.gen(s.s0, post, in_term=in_term)
             (p1, a1), (p0, a0) = n1['pre'], n0['pre']
             pre_phi = conj(Bin('or', conj(s.b, p1), conj(Not(s.b), p0))) if (p1, p0) != (TRUE, TRUE) else TRUE
             pre = (pre_phi, a1 if a1 == a0 else QCase(s.b, a1, a0))
@@ -2838,10 +2889,10 @@ class Generator:
             k0 = self.with_conseq((conj(pre[0], Not(s.b)), pre[1]), n0, s.s0, post)
             return self.node('Cond', pre, s, post, [k1, k0])
         if isinstance(s, While):
-            return self.gen_while(s, post, in_term=in_term, total=total)
+            return self.gen_while(s, post, in_term=in_term)
         raise TypeError(s)
 
-    def gen_seq(self, s, post, in_term=False, total=False):
+    def gen_seq(self, s, post, in_term=False):
         """A sequence, cut at its last `assert P`: the part before is derived against P, the part after it from P,
         and Rule-Conseq links P to what the part after needs, or to post when nothing follows. Several assertions in
         a row are linked by entailments, P₁ ⊨ P₂, each one kept. In a termination premise (in_term) the assertions are
@@ -2855,7 +2906,7 @@ class Generator:
         if cut is None:
             kids, cur = [], post
             for t in reversed(items):
-                n = self.gen(t, cur, in_term=in_term, total=total)
+                n = self.gen(t, cur, in_term=in_term)
                 kids.insert(0, n)
                 cur = n['pre']
             return self.node('Seq', cur, s, post, kids)
@@ -2863,27 +2914,24 @@ class Generator:
         before, after = items[:cut], items[cut + 1:]
         if after:
             astmt = after[0] if len(after) == 1 else Seq(after[0].line, after)
-            ans = [self.with_conseq(ann, self.gen(astmt, post, in_term=in_term, total=total), astmt, post)]
+            ans = [self.with_conseq(ann, self.gen(astmt, post, in_term=in_term), astmt, post)]
         else:
-            ans = self.conseq_kids(ann, post)
+            ans = self.conseq_kids(ann, post, f'after the assertion at line {items[cut].line}')
         if not before:
             return ans[0] if len(ans) == 1 and not ans[0].get('entail') else self.node('Conseq', ann, s, post, ans)
         synthetic = len(before) > 1
         bstmt = before[0] if not synthetic else Seq(before[0].line, before)
-        bn = self.gen(bstmt, ann, in_term=in_term, total=total)
+        bn = self.gen(bstmt, ann, in_term=in_term)
         # a Seq of the part before, or the Conseq node of an assertion just before this one, joins this Seq
         flat = (synthetic and bn['rule'] == 'Seq') or assertion_only(bn)
         kids = (bn['kids'] if flat else [bn]) + ans
         return self.node('Seq', bn['pre'], s, post, kids)
 
-    def gen_while(self, s, post, in_term=False, total=False):
-        """Rule-Loop-tot when the loop has a bound function (s.rank), otherwise Rule-Loop-par. A total-correctness
-        derivation may not contain Rule-Loop-par: inside a premise of Rule-Loop-tot (total) a loop without a bound
-        function is a hole. Its node keeps the key Loop-tot and the invariant premise, which can still be checked; the
-        termination premise and φ → t ≥ 0 are missing, and the node has status 'hole' with a note saying so. An
-        outermost loop without a bound function gets Rule-Loop-par: the derivation is then one of partial correctness.
-        A Rule-Loop-par node has a second premise, the entailment (φ, A) ⊨ (true, I) for its invariant (φ, A)."""
-        total = total or in_term
+    def gen_while(self, s, post, in_term=False):
+        """Rule-Loop-tot. Derivations are for total correctness, so a loop without a bound function (s.rank) is a hole,
+        wherever it stands: its node keeps the key Loop-tot and the invariant premise, which is still derived and
+        checked; the termination premise and φ → t ≥ 0 are missing, and the node has status 'hole' with a note saying
+        that the bound function that proves termination is missing."""
         if s.invariant is None:
             hole = (CHole('loop invariant needed'), QHole('loop invariant needed'))
             return self.node('Loop', hole, s, post, status='hole', note='no loop invariant given')
@@ -2898,20 +2946,14 @@ class Generator:
             inv_a = QId()
             if not (cfree(post[0]) & assigned(s.body)):
                 inv_phi = conj(inv_phi, post[0])
-        body = self.gen(s.body, (inv_phi, inv_a), in_term=in_term, total=total or s.rank is not None)
+        body = self.gen(s.body, (inv_phi, inv_a), in_term=in_term)
         kids = [self.with_conseq((conj(inv_phi, s.b), inv_a), body, s.body, (inv_phi, inv_a))]
-        rule, status, note = 'Loop-par', 'rule', ''
-        if s.rank is None and total:
-            rule, status = 'Loop-tot', 'hole'
-            note = ('no bound function given: Rule-Loop-tot of the enclosing loop needs the total correctness of its '
-                    'body, so this loop needs Rule-Loop-tot too; its termination premise and φ → t ≥ 0 are missing')
-        if s.rank is None and not total:
-            # Rule-Loop-par: partial correctness counts the probability of non-termination as satisfying the
-            # postcondition, with the weight of the predicate I, so the invariant must be at most I where its classical
-            # part holds (Ying's predicates are effects, 0 ≤ A ≤ I). Total correctness needs no such bound.
-            kids.append(self.entail((inv_phi, inv_a), (TRUE, QId())))
+        rule, status, note = 'Loop-tot', 'rule', ''
+        if s.rank is None:
+            status = 'hole'
+            note = ('no bound function given: the bound function that proves termination is missing, so the '
+                    'termination premise of Rule-Loop-tot and φ → t ≥ 0 are missing')
         if s.rank is not None:
-            rule = 'Loop-tot'
             z = self.fresh_z()
             rbody = self.gen(s.body, (Bin('<', s.rank, z), QId()), in_term=True)
             kids.append(self.with_conseq((conj(inv_phi, s.b, Bin('=', s.rank, z)), QId()), rbody, s.body,
@@ -2921,7 +2963,8 @@ class Generator:
         loop = self.node(rule, (inv_phi, inv_a), s, loop_post, kids, status=status, note=note)
         if loop_post == post:
             return loop
-        return self.node('Conseq', loop['pre'], s, post, [loop] + self.conseq_kids(loop_post, post))
+        return self.node('Conseq', loop['pre'], s, post, [loop] + self.conseq_kids(loop_post, post,
+                                                                                f'after the loop at line {s.line}'))
 
     def generate(self, prog, pre, post):
         at, violations = _value_sets(self.ctx, prog)  # check_domains, and the reachable states for audit_matrices

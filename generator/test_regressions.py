@@ -380,8 +380,8 @@ class LegalityTests(unittest.TestCase):
 
 
 class TotalCorrectnessTests(unittest.TestCase):
-    """Rule-Loop-par may not occur under Rule-Loop-tot. The program below never leaves its inner loop, and that loop
-    has no bound function, so under Rule-Loop-tot it is a hole."""
+    """Derivations are for total correctness, so a loop without a bound function is a hole wherever it stands. The
+    program below never leaves its inner loop, and that loop has no bound function."""
 
     SOURCE = 'x := 1; while x > 0 do while true do skip od; x := x - 1 od'
 
@@ -415,11 +415,14 @@ class TotalCorrectnessTests(unittest.TestCase):
         self.assertIn('no bound function given', qhlview.failures(data))
         self.assertEqual(data['counts'].get('hole'), 2)
 
-    def test_outermost_loop_without_bound_function_stays_partial(self):
+    def test_outermost_loop_without_bound_function_is_a_hole(self):
         _, _, root = self.derive(None)
         loops = [(r, st) for r, st in self.rules(root, []) if r.startswith('Loop')]
-        self.assertEqual(loops, [('Loop-par', 'rule'), ('Loop-par', 'rule')])
-        self.assertNotIn('hole', q.summarize(root))
+        # the outer loop and the inner loop in its body premise; neither has a termination premise
+        self.assertEqual(loops, [('Loop-tot', 'hole'), ('Loop-tot', 'hole')])
+        self.assertEqual(q.summarize(root).get('hole'), 2)
+        holes = [n for n in q.index_nodes(root).values() if n['status'] == 'hole']
+        self.assertTrue(all('the bound function that proves termination is missing' in n['note'] for n in holes))
 
 
 class GeneratorReuseTests(unittest.TestCase):
@@ -553,7 +556,8 @@ class AssertPositionTests(unittest.TestCase):
 
     def test_assert_as_loop_body(self):
         _, _, root = self.derive('i := 0; while i < 2 do assert A od', {'i': (0, 2)})
-        self.assertEqual(q.summarize(root), {'rule': 5, 'checked': 4})
+        # without a bound function the loop is a hole, and its invariant premise around the assertion is checked
+        self.assertEqual(q.summarize(root), {'rule': 4, 'hole': 1, 'checked': 3})
         # under Rule-Loop-tot the loop never ends; the termination premise ignores the assertion and fails on its own
         _, _, root = self.derive('i := 0; while i < 2 do assert A od', {'i': (0, 2)}, rank=q.parse_expr('2 - i'))
         self.assertEqual(q.summarize(root).get('fails'), 1)
@@ -702,6 +706,54 @@ class QubitExistenceTests(unittest.TestCase):
             derive(ctx, 'skip', (q.TRUE, gate), TRIVIAL)
 
 
+class QubitRangeTests(unittest.TestCase):
+    """A qubit that does not exist in a classical state that a verification condition compares, such as q[l] at l = 2
+    in a program with two qubits, stops generation with a QubitRangeError. Its message names the qubit, the formula or
+    the named predicate, the classical values and the verification condition. Other errors of a script stay as they are."""
+
+    def test_formula_subscript(self):
+        ctx = context(qubits=['q[0]', 'q[1]'], cvars={'l': (0, 3)}, gates={'X': X})
+        gate = q.FU('X', (q.QRef('q', q.Var('l')),), q.QId())
+        with self.assertRaisesRegex(q.QubitRangeError,
+                                    r'^q\[2\] is not a qubit of this program \(in F_X\[q\[l\]\]\), for l=2$'):
+            q.check_entail(ctx, (q.TRUE, q.QId()), (q.TRUE, gate))
+
+    def test_formula_subscript_numeric(self):
+        ctx = context(qubits=['q[0]', 'q[1]'], cvars={'l': (0, 3)}, sampler=lambda rng: {})
+        reset = q.FB(q.QRef('q', q.Var('l')), q.QId())
+        with self.assertRaisesRegex(q.QubitRangeError,
+                                    r'^q\[2\] is not a qubit of this program \(in F_B\[q\[l\]\]\), for l=2$'):
+            q.check_entail(ctx, (q.TRUE, q.QId()), (q.TRUE, reset))
+
+    def test_named_predicate_in_a_verification_condition(self):
+        ctx = context(qubits=['q[0]', 'q[1]'], cvars={'l': (0, 5)})
+        ctx.preds['P'] = lambda l: ctx.embed(sp.Matrix([[1, 0], [0, 0]]), (f'q[{l}]',))
+        prog = with_loop('l := 0; while l < 2 do l := l + 1 od', (q.TRUE, q.QName('P', (q.Var('l'),))),
+                         q.parse_expr('2 - l'))
+        with self.assertRaisesRegex(q.QubitRangeError, r'^q\[2\] is not a qubit of this program, in the predicate '
+                                                       r'P\(2\), for l=1, in the verification condition before line 1$'):
+            q.Generator(ctx).generate(prog, (q.TRUE, q.QName('P', (q.Num(0),))), (q.TRUE, q.QId()))
+
+    def test_numeric_predicate_with_qubit_index(self):
+        qubits = ['q[0]', 'q[1]']
+
+        def proj(S, l):
+            return q._embed_np(np.diag([1., 0.]), [q.qubit_index(qubits, f'q[{l}]')], 2)
+        ctx = context(qubits=qubits, cvars={'l': (0, 3)}, preds={'P': proj}, sampler=lambda rng: {})
+        with self.assertRaisesRegex(q.QubitRangeError,
+                                    r'^q\[2\] is not a qubit of this program, in the predicate P\(2\), for l=2$'):
+            q.check_entail(ctx, (q.TRUE, q.QName('P', (q.Var('l'),))), (q.TRUE, q.QId()))
+
+    def test_other_script_errors_stay(self):
+        def broken(S, l):
+            raise ValueError('a mistake in the script')
+        ctx = context(qubits=['q[0]', 'q[1]'], cvars={'l': (0, 3)}, preds={'P': broken}, sampler=lambda rng: {})
+        with self.assertRaises(ValueError) as caught:
+            q.check_entail(ctx, (q.TRUE, q.QName('P', (q.Var('l'),))), (q.TRUE, q.QId()))
+        self.assertNotIsInstance(caught.exception, q.HoleError)
+        self.assertEqual(str(caught.exception), 'a mistake in the script')
+
+
 class SimulatorResetTests(unittest.TestCase):
     """A reset keeps the norm of the state on every input: |j⟩ is reset to |0⟩ for j = 0 and for j = 1, and the
     measurement after U(j) gives outcome j."""
@@ -763,34 +815,20 @@ class SimulatorScaleTests(unittest.TestCase):
         self.assertFalse(sim._prop(sp.zeros(2, 1), sp.Matrix([1, 0])))
 
 
-def bound_premises(node, acc=None):
-    """(Loop-par node, its premise (φ, A) ⊨ (true, I)) for every Rule-Loop-par node of the tree."""
-    acc = [] if acc is None else acc
-    if node['rule'] == 'Loop-par':
-        acc.append((node, [k for k in node['kids'] if k.get('entail') and k['rhs'] == (q.TRUE, q.QId())]))
-    for k in node['kids']:
-        bound_premises(k, acc)
-    return acc
-
-
 COIN = [sp.eye(2) / sp.sqrt(2), sp.eye(2) / sp.sqrt(2)]  # complete and leaves q alone: the loop below runs forever on m = 0
 
 
 class EffectBoundTests(unittest.TestCase):
-    """Rule-Loop-par needs its invariant to be at most I: partial correctness counts non-termination with the weight
-    of I, and an invariant with eigenvalue 2 would prove the false triples below."""
+    """Loop invariants of loops without a bound function. A predicate above I or an illegal measurement sum stops
+    generation, and a loop without a bound function never proves the false triples below: it is a hole."""
 
     def partial(self, source, invariant, pre, post, **kwargs):
         ctx = context(**kwargs)
         prog = with_loop(source, invariant, None)
-        root = q.Generator(ctx).generate(prog, pre, post)
-        (loop, bound), = bound_premises(root)
-        self.assertEqual(len(bound), 1)
-        return root, bound[0]
+        return q.Generator(ctx).generate(prog, pre, post)
 
     def test_invariant_above_identity_is_rejected(self):
-        # A named predicate above I stops generation (UpperBoundTests), so the invariant 2I never reaches the premise
-        # A ≤ I of Rule-Loop-par.
+        # A named predicate above I stops generation (UpperBoundTests).
         two = (q.TRUE, q.QName('Two'))
         with self.assertRaisesRegex(q.IllegalMatrixError, r'^predicate Two is not at most I: it has the eigenvalue 2$'):
             self.partial('while true do skip od', two, two, (q.FALSE, q.QName('Two')), preds={'Two': 2 * sp.eye(2)})
@@ -799,12 +837,13 @@ class EffectBoundTests(unittest.TestCase):
         with self.assertRaisesRegex(q.IllegalMatrixError, 'predicate Two is not at most I'):
             self.partial('m := Coin[q]; while m = 0 do skip od', inv, TRIVIAL, (q.TRUE, q.QName('Zero')), **ctx)
 
-    def test_projector_invariant_is_checked(self):
+    def test_nonterminating_loop_is_a_hole(self):
         inv = (q.TRUE, q.QName('P0'))
-        root, bound = self.partial('while true do skip od', inv, inv, (q.FALSE, q.QName('P0')), preds={'P0': P0})
-        self.assertEqual(bound['status'], 'checked')
-        self.assertIn('c times a projector', bound['note'])
-        self.assertEqual(q.summarize(root), {'rule': 3, 'checked': 2})
+        root = self.partial('while true do skip od', inv, inv, (q.FALSE, q.QName('P0')), preds={'P0': P0})
+        (loop,) = [n for n in q.index_nodes(root).values() if n['rule'].startswith('Loop')]
+        self.assertEqual((loop['rule'], loop['status']), ('Loop-tot', 'hole'))
+        self.assertIn('the bound function that proves termination is missing', loop['note'])
+        self.assertEqual(len(loop['kids']), 1)  # the invariant premise only
 
     def test_predicate_above_identity_is_rejected_where_the_classical_part_excludes_it(self):
         # 2I stands where x = 1, which φ excludes. QHL+ asks every predicate symbol for an effect, so it is rejected too.
@@ -824,7 +863,7 @@ class EffectBoundTests(unittest.TestCase):
         root = q.Generator(ctx).generate(prog, TRIVIAL, TRIVIAL)
         self.assertEqual([(n['rule'], n['kids']) for n in q.index_nodes(root).values() if n['rule'].startswith('Loop')],
                          [('Loop', [])])
-        self.assertEqual(bound_premises(root), [])
+        self.assertFalse(any(n['rule'] == 'Loop-par' for n in q.index_nodes(root).values()))
 
     def test_repeated_outcome_is_rejected(self):
         ctx = dict(cvars={'m': 'bit'}, meas={'Coin': COIN, 'M': [P0, P1]}, preds={'Zero': sp.zeros(2, 2)})

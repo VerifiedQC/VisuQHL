@@ -205,3 +205,11 @@ table scripts write `tables.txt` with the rows as they appear in the paper.
 `measurements/results/` holds the raw results behind the tables of the paper, measured on an Apple M4 Pro.
 The column n = 7 of Table 2 comes from a later run of the same code, whose logs are the files ending in `-n7`
 in `measurements/results/table2/`.
+The mutation results in `measurements/results/mutations/` come from three runs. The first ran all 467 mutants.
+After the generator began to treat a loop without a bound function as a hole (it had proved partial correctness for an
+outermost loop), the 32 mutants without a bound function were rerun with `--rerun bound-missing`. After a qubit that
+does not exist in a compared classical state began to stop generation with a message that names the qubit, the formula,
+the classical values and the verification condition, the 166 mutants of the four operators whose mutants had stopped
+with an error were rerun with `--rerun inv-drop-conjunct-k,inv-weaken-conjunct-k,inv-shift-counter-quantum-1,inv-classical-true`.
+Each record in `all.json` names its run, and `run-info.json` gives the commit and the SHA-256 of the generator sources
+of each run.
