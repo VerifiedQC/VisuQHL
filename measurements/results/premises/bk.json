@@ -6,12 +6,31 @@
   "checked": 33
  },
  "matrix_notes": [
-  "Predicate Ac: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence), 12 samples, for Ac(0, 0), Ac(0, 1), Ac(0, 2), Ac(0, 3) and 6 more.",
-  "Predicate J: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence), 12 samples, for J(0), J(1), J(2).",
-  "Predicate Post: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence), 12 samples.",
-  "Predicate Pre: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence), 12 samples."
+  "Predicate Ac: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence); at most I only tested on random samples (numeric evidence), 12 samples, for Ac(0, 0), Ac(0, 1), Ac(0, 2), Ac(0, 3) and 6 more.",
+  "Predicate J: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence); at most I only tested on random samples (numeric evidence), 12 samples, for J(0), J(1), J(2).",
+  "Predicate Post: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence); at most I only tested on random samples (numeric evidence), 12 samples.",
+  "Predicate Pre: Hermitian proved; positive semidefinite only tested on random samples (numeric evidence); at most I only tested on random samples (numeric evidence), 12 samples."
  ],
- "normalized": [],
+ "normalized": [
+  [
+   "c0",
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6",
+   "c7",
+   "c8",
+   "c9",
+   "c10",
+   "c11",
+   "c12",
+   "c13",
+   "c14",
+   "c15"
+  ]
+ ],
  "params": [
   "c0",
   "c1",
@@ -60,7 +79,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -72,7 +91,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -84,7 +103,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -96,7 +115,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -108,7 +127,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -120,7 +139,7 @@
    "used": false,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -132,7 +151,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -144,7 +163,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -156,7 +175,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -168,7 +187,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -180,7 +199,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -192,7 +211,7 @@
    "used": false,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -204,7 +223,7 @@
    "used": false,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -216,7 +235,7 @@
    "used": false,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -228,7 +247,7 @@
    "used": false,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -240,7 +259,7 @@
    "used": false,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -252,7 +271,7 @@
    "used": false,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -264,7 +283,7 @@
    "used": false,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -275,7 +294,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -286,7 +305,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -297,7 +316,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -308,7 +327,7 @@
    "used": false,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -317,7 +336,7 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   },
   {
    "kind": "predicate",
@@ -326,8 +345,8 @@
    "used": true,
    "lower": "numeric",
    "upper": "proved for a unit state",
-   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2"
+   "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 1), c = |c0|^2+|c1|^2+|c2|^2+|c3|^2+|c4|^2+|c5|^2+|c6|^2+|c7|^2+|c8|^2+|c9|^2+|c10|^2+|c11|^2+|c12|^2+|c13|^2+|c14|^2+|c15|^2"
   }
  ],
- "seconds": 4.13
+ "seconds": 4.08
 }
