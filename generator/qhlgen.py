@@ -14,7 +14,7 @@ import math
 import numbers
 import random
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, fields, is_dataclass
 
 import mpmath
 import sympy as sp
@@ -31,6 +31,12 @@ class Var:
 @dataclass(frozen=True)
 class Num:
     value: int
+
+    def __post_init__(self):
+        # Fixed-width scalar arithmetic can wrap before an argument reaches a predicate.
+        if isinstance(self.value, bool) or not isinstance(self.value, numbers.Integral):
+            raise TypeError('Num requires an integer')
+        object.__setattr__(self, 'value', int(self.value))
 
 
 @dataclass(frozen=True)
@@ -206,12 +212,19 @@ def ceval(e, env):
     if isinstance(e, BoolC):
         return e.value
     if isinstance(e, Var):
-        return env[e.name]
+        v = env[e.name]
+        # Only the quantum state may remain symbolic in a concrete execution.
+        # In particular, SymPy's structural equality j == 0 is not a guard evaluation.
+        if isinstance(v, bool) or not isinstance(v, numbers.Integral):
+            raise HoleError(f'{e.name} needs a concrete integer for classical evaluation')
+        return int(v)
     if isinstance(e, Not):
         return not ceval(e.e, env)
     if isinstance(e, Monus):
         return max(ceval(e.l, env) - ceval(e.r, env), 0)
     a, b = ceval(e.l, env), ceval(e.r, env)
+    if e.op == '^' and (not isinstance(b, numbers.Integral) or b < 0):
+        raise HoleError(f'expected a nonnegative integer exponent, got {b}')
     return {
         '+': lambda: a + b, '-': lambda: a - b, '*': lambda: a * b, '^': lambda: a ** b,
         '=': lambda: a == b, '!=': lambda: a != b, '<': lambda: a < b, '<=': lambda: a <= b,
@@ -233,18 +246,18 @@ def _z3_powers(base):
     return out
 
 
-def to_z3(e, env, exact=frozenset(), abstract=None):
+def to_z3(e, env, exact=frozenset()):
     """The Z3 term of a classical expression. A power b ^ e whose exponent is not a constant is encoded exactly only
     when e is in `exact`, the exponents that pow_ranges has proved to lie in 0..POW_MAX from the hypotheses of the
     formula at hand: it is then a case split over e = 0..POW_MAX, whose last branch cannot be reached. Any other such
-    power raises PowRangeError, unless `abstract` is a dict: then it stands for an arbitrary integer, the same for equal
-    terms, which is sound in a hypothesis (a power is one of its values) and in a goal that is proved for all of them."""
+    power raises PowRangeError. A power cannot be represented by a fresh integer until its exponent is
+    known to be nonnegative. In particular, it cannot justify its own range check."""
     if isinstance(e, CHole):
         raise HoleError('classical part is a hole')
     if isinstance(e, Mark):
-        return to_z3(e.e, env, exact, abstract)
+        return to_z3(e.e, env, exact)
     if isinstance(e, Dist):
-        ps = [to_z3(p, env, exact, abstract) for p in dist_pairs(e.qs)]
+        ps = [to_z3(p, env, exact) for p in dist_pairs(e.qs)]
         return z3.BoolVal(True) if not ps else ps[0] if len(ps) == 1 else z3.And(*ps)
     if isinstance(e, Num):
         return z3.IntVal(e.value)
@@ -253,12 +266,12 @@ def to_z3(e, env, exact=frozenset(), abstract=None):
     if isinstance(e, Var):
         return env(e.name)
     if isinstance(e, Not):
-        return z3.Not(to_z3(e.e, env, exact, abstract))
+        return z3.Not(to_z3(e.e, env, exact))
     if isinstance(e, Monus):
-        d = to_z3(e.l, env, exact, abstract) - to_z3(e.r, env, exact, abstract)
+        d = to_z3(e.l, env, exact) - to_z3(e.r, env, exact)
         return z3.If(d > 0, d, 0)
     if isinstance(e, Bin) and e.op == '^':
-        base = to_z3(e.l, env, exact, abstract)
+        base = to_z3(e.l, env, exact)
         ex = unmark(e.r)
         if isinstance(ex, Num):
             if ex.value < 0:
@@ -268,19 +281,14 @@ def to_z3(e, env, exact=frozenset(), abstract=None):
                 out = out * base
             return out
         if ex in exact:
-            k_z3 = to_z3(ex, env, exact, abstract)
+            k_z3 = to_z3(ex, env, exact)
             powers = _z3_powers(base)
             out = z3.IntVal(0)  # not reached: the exponent was proved to lie in 0..POW_MAX
             for k in range(POW_MAX, -1, -1):
                 out = z3.If(k_z3 == k, powers[k], out)
             return out
-        if abstract is not None:
-            term = unmark(e)
-            if term not in abstract:
-                abstract[term] = z3.FreshInt('pow')
-            return abstract[term]
         raise PowRangeError([ex])
-    a, b = to_z3(e.l, env, exact, abstract), to_z3(e.r, env, exact, abstract)
+    a, b = to_z3(e.l, env, exact), to_z3(e.r, env, exact)
     return {
         '+': lambda: a + b, '-': lambda: a - b, '*': lambda: a * b,
         '=': lambda: a == b, '!=': lambda: a != b, '<': lambda: a < b, '<=': lambda: a <= b,
@@ -311,11 +319,8 @@ def pow_ranges(ctx, hyps, goals=()):
     satisfies the hypotheses: the conjunction of hyps and the declared domains of every variable involved. Nothing is
     added to the hypotheses. Returns (exact, unproved): exact can go to to_z3, unproved is the list of the others.
 
-    Each proof asks Z3 whether the hypotheses allow the exponent outside 0..POW_MAX. In the hypotheses a power whose
-    exponent is not proved yet is an arbitrary integer (sound: the power is one of its values); once proved it is
-    encoded exactly, which may let further exponents be proved, so the proofs repeat until nothing changes. Then, in
-    any state that satisfies the encoded hypotheses, every exact exponent lies in 0..POW_MAX, so every case split
-    gives the true power: a model of the encoding is a real classical state, and the reverse holds too."""
+    Use only conjuncts whose powers were already proved in range. Omitting any other conjunct weakens
+    the hypotheses, so even an exponent occurring inside an assumption cannot justify its own encoding."""
     forms = list(hyps) + list(goals)
     pending = []
     for f in forms:
@@ -326,10 +331,11 @@ def pow_ranges(ctx, hyps, goals=()):
     if not pending:
         return frozenset(), []
     dom = ctx.domain_constraints(set().union(*[cfree(f) for f in forms]))
+    conjuncts = [(h, set(_exponents(h))) for f in hyps for h in conj_parts(f)]
     progress = True
     while pending and progress:
         progress = False
-        hz = dom + [to_z3(h, ctx.zvar, frozenset(exact), {}) for h in hyps]
+        hz = dom + [to_z3(h, ctx.zvar, exact) for h, deps in conjuncts if deps <= exact]
         for x in list(pending):
             try:
                 xz = to_z3(x, ctx.zvar, frozenset(exact))
@@ -362,7 +368,7 @@ def show(e, html=True, names=None, prec=0):
     if isinstance(e, Var):
         return e.name
     if isinstance(e, Num):
-        return str(e.value)
+        return f'({e.value})' if e.value < 0 and prec > PREC['^'] else str(e.value)
     if isinstance(e, BoolC):
         return 'true' if e.value else 'false'
     if isinstance(e, CHole):
@@ -375,8 +381,10 @@ def show(e, html=True, names=None, prec=0):
         s = show(e.l, html, names, 5) + ' ∸ ' + show(e.r, html, names, 6)
         return f'({s})' if prec > 5 else s
     if e.op == '^':  # 2<sup>l + 1</sup>
-        base = show(e.l, html, names, 8)
-        return f'{base}<sup>{show(e.r, html, names, 0)}</sup>' if html else f'{base}^({show(e.r, html, names, 0)})'
+        base = show(e.l, html, names, PREC['^'] + 1)
+        exponent = show(e.r, html, names, 0)
+        s = f'{base}<sup>{exponent}</sup>' if html else f'{base}^({exponent})'
+        return f'({s})' if prec > PREC['^'] else s
     p = PREC['cmp'] if e.op in CMP else PREC[e.op]
     s = show(e.l, html, names, p) + ops[e.op] + show(e.r, html, names, p + (0 if e.op in ('and', 'or') else 1))
     return f'({s})' if prec > p or (e.op in ('and', 'or') and prec == PREC['not']) else s
@@ -423,7 +431,7 @@ def _ref_parts(q):
     """(array, subscript) for q[e] or a fixed element written 'q[3]'; (name, None) for a simple variable."""
     if isinstance(q, QRef):
         return q.arr, q.idx
-    m = re.fullmatch(r'(\w+)\[(\d+)\]', q)
+    m = re.fullmatch(r'(.+)\[(0|-?[1-9][0-9]*)\]', q)
     return (m.group(1), Num(int(m.group(2)))) if m else (q, None)
 
 
@@ -434,8 +442,8 @@ def dist_pairs(qs):
     for i in range(len(qs)):
         for j in range(i + 1, len(qs)):
             (a1, s1), (a2, s2) = _ref_parts(qs[i]), _ref_parts(qs[j])
-            if a1 == a2:
-                out.append(FALSE if s1 is None or s2 is None else Bin('!=', s1, s2))
+            if a1 == a2 and (s1 is None) == (s2 is None):
+                out.append(FALSE if s1 is None else Bin('!=', s1, s2))
     return out
 
 
@@ -605,7 +613,7 @@ def qshow(a, html=True, disp=PLAIN):
         return '?'
     if isinstance(a, FU):
         g = disp.gate(a.gate, html, [show(t, html) for t in a.params])
-        if any(isinstance(q, QRef) for q in a.qs):  # subscripts that are expressions are shown
+        if a.qs:
             g = f'{g}[{", ".join(ref_show(q, html) for q in a.qs)}]'
         return f'{g}{sup("†")}{inner(a.a)}{g}'
     if isinstance(a, FB):
@@ -614,7 +622,9 @@ def qshow(a, html=True, disp=PLAIN):
         return f'{disp.nm("F_B", "F" + sub("B"), html)}[{ref_show(a.q, html)}]({body if atomic or not html else f"<span class=\"sub\">{body}</span>"})'
     if isinstance(a, MSum):
         m = disp.nm(a.meas, a.meas, html)
-        return ' + '.join(f'{m}{sub(str(i))}{sup("†")}{inner(b)}{m}{sub(str(i))}' for i, b in a.branches)
+        targets = '[' + ', '.join(ref_show(q, html) for q in a.qs) + ']'
+        return ' + '.join(f'{m}{sub(str(i))}{targets}{sup("†")}{inner(b)}{m}{sub(str(i))}{targets}'
+                          for i, b in a.branches) or '0'
     if isinstance(a, QCase):
         kw = (lambda w: f'<b>{w}</b>') if html else (lambda w: w)
         part = (lambda b: f'<span class="sub">{qshow(b, html, disp)}</span>') if html else (lambda b: qshow(b, html, disp))
@@ -746,6 +756,56 @@ class While(Stmt):
     end_line: int = 0
     invariant: tuple = None  # (phi, A)
     rank: object = None
+
+
+def _check_source_expressions(ctx, *roots):
+    """Check source expressions before reachability, including specs, subscripts and annotations.
+    Holes are generated internally for missing annotations. In source assertions, matching
+    placeholders could bypass both sides of a syntactic equality check.
+    Negative powers leave the integer language. Check inside out, independently of the formulas
+    being validated. The upper bound on variable exponents applies only to SMT case splits.
+    """
+    seen = set()
+
+    def visit(node):
+        if isinstance(node, (CHole, QHole)):
+            raise HoleError(node.reason or 'placeholder in a source expression')
+        if isinstance(node, (tuple, list)):
+            for item in node:
+                visit(item)
+        elif is_dataclass(node):
+            for field in fields(node):
+                visit(getattr(node, field.name))
+            if isinstance(node, Bin) and node.op == '^' and node.r not in seen:
+                exponent = node.r
+                status, _ = check_classical(ctx, TRUE, Bin('<=', Num(0), exponent))
+                if status != 'proved':
+                    raise HoleError(f'exponent {show(exponent, False)} not shown to be nonnegative '
+                                    'over the declared ranges')
+                seen.add(exponent)
+
+    visit(roots)
+
+
+def check_view_lines(prog):
+    """Line-keyed exports need an unambiguous source location for every step, including joins."""
+    seen = set()
+
+    def visit(s):
+        if isinstance(s, Seq):
+            for t in s.items:
+                visit(t)
+            return
+        for line in ([s.line, s.end_line] if isinstance(s, (If, While)) else [s.line]):
+            if line in seen:
+                raise ValueError(f'line {line}: put each statement, fi and od on a separate line for the viewer')
+            seen.add(line)
+        if isinstance(s, If):
+            visit(s.s1)
+            visit(s.s0)
+        elif isinstance(s, While):
+            visit(s.body)
+    visit(prog)
 
 
 def stmt_lines(s):
@@ -1298,8 +1358,11 @@ class Context:
         self._warned = set()
         self._unchecked_matrices = set()
         self._sized = set()
-        # Gates may be replaced, close over changed values, or be mutated in place between notebook runs.
-        # These caches describe evaluated operators, unlike the content-keyed legality cache above.
+        self.clear_operator_cache()
+
+    def clear_operator_cache(self):
+        """Refresh evaluated gates and embeddings for a new analysis, keeping proof notes intact.
+        Gates may be replaced, close over changed values or be mutated between notebook runs."""
         self._gate.clear()
         self._embed.clear()
 
@@ -1662,7 +1725,7 @@ class Context:
         if tuple(op.shape) != (2 ** k, 2 ** k):
             raise IllegalMatrixError(f'an operator of size {"×".join(map(str, op.shape))} cannot act on {k} qubit'
                                      f'{"s" if k != 1 else ""} (expected {2 ** k}×{2 ** k})')
-        key = (id(op), tuple(qs))
+        key = (_legal_key(op), tuple(qs))
         if key in self._embed:
             return self._embed[key]
         missing = [q for q in qs if q not in self.qubits]
@@ -2367,27 +2430,18 @@ def _classify_isometry(ms, prop, samples=12, seed=0, normalized=()):
 
 
 def check_classical(ctx, phi, psi):
-    """phi ⇒ psi, with Z3. Returns (status, detail). A power with a variable exponent is encoded exactly when
-    pow_ranges proves its exponent in 0..POW_MAX from phi and the declared domains. If one is not proved, the
-    implication is still 'proved' when it holds for every value of those powers, and is a hole otherwise: a
-    counterexample would rest on a value the power cannot have."""
+    """Prove phi ⇒ psi only with an exact encoding of both sides."""
     try:
         exact, unproved = pow_ranges(ctx, [phi], [psi])
         if unproved:
-            abstract = {}
-            f, g = to_z3(phi, ctx.zvar, exact, abstract), to_z3(psi, ctx.zvar, exact, abstract)
-        else:
-            f, g = to_z3(phi, ctx.zvar, exact), to_z3(psi, ctx.zvar, exact)
+            return 'hole', str(PowRangeError(unproved))
+        f, g = to_z3(phi, ctx.zvar, exact), to_z3(psi, ctx.zvar, exact)
     except HoleError as e:
         return 'hole', str(e)
     s = z3.Solver()
     s.add(*ctx.domain_constraints(cfree(phi) | cfree(psi)))
     s.add(f, z3.Not(g))
     r = s.check()
-    if unproved:
-        if r == z3.unsat:
-            return 'proved', f'Z3, for every value of b ^ e where e is {", ".join(show(x, False) for x in unproved)} (not shown to lie in 0..{POW_MAX})'
-        return 'hole', str(PowRangeError(unproved))
     if r == z3.unsat:
         return 'proved', 'Z3'
     if r == z3.sat:
@@ -2460,16 +2514,18 @@ def qeval_np(ctx, a, env, S):
 def _state_possible(ctx, phi, env):
     """Can a classical state that agrees with env satisfy phi? Returns ('no', ''), ('yes', '') or ('maybe', why).
     'maybe': phi has a power whose exponent pow_ranges cannot confine to 0..POW_MAX (with env as an extra
-    hypothesis), and Z3 could not rule the state out with that power left arbitrary. Raises HoleError for a hole."""
+    hypothesis). Raises HoleError for a hole."""
     pins = [Bin('=', Var(v), Num(val)) for v, val in env.items()]
     exact, unproved = pow_ranges(ctx, [phi] + pins)
+    if unproved:
+        return 'maybe', str(PowRangeError(unproved))
     s = z3.Solver()
-    s.add(to_z3(phi, ctx.zvar, exact, {} if unproved else None))
+    s.add(to_z3(phi, ctx.zvar, exact))
     s.add(*ctx.domain_constraints(cfree(phi) | set(env)))
     s.add(*[ctx.zvar(v) == val for v, val in env.items()])
     if s.check() == z3.unsat:
         return 'no', ''
-    return ('maybe', str(PowRangeError(unproved))) if unproved else ('yes', '')
+    return 'yes', ''
 
 
 def check_quantum(ctx, phi, a, b):
@@ -3015,6 +3071,7 @@ class Generator:
                                                                                 f'after the loop at line {s.line}'))
 
     def generate(self, prog, pre, post):
+        _check_source_expressions(self.ctx, prog, pre, post, tuple(self.annotations.values()))
         at, violations = _value_sets(self.ctx, prog)  # check_domains, and the reachable states for audit_matrices
         bad = _domain_messages(self.ctx, violations)
         if bad:
@@ -3135,7 +3192,7 @@ def _fact_formulas(ctx, facts):
         f = b if isinstance(b, (BoolC, Not)) or (isinstance(b, Bin) and b.op in CMP_OPS) else Bin('!=', b, Num(0))
         f = f if held else Not(f)
         try:
-            if z3.is_bool(to_z3(f, ctx.zvar, frozenset(), {})):
+            if z3.is_bool(to_z3(f, ctx.zvar, _exponents(f))):
                 out.append(f)
         except (HoleError, z3.Z3Exception):
             pass
@@ -3477,6 +3534,7 @@ def payload(gen, root, prog, source, title, extra=None):
     """Everything the viewer needs: the derivation, the program, its source lines and the definitions. matrixNotes
     lists what the marks assume and the generator did not prove: the matrix notes, and in a numeric context the note
     that the Γ column (extra['types']) rests on samples."""
+    check_view_lines(prog)
     nodes = index_nodes(root)
     data = {
         'title': title,

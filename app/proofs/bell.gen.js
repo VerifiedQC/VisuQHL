@@ -77,7 +77,7 @@
     ],
     "rhs": [
      "true",
-     "H<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"bell\">Φ<sup>+</sup></span>⟩⟨Φ<sup>+</sup>|</span>)<span class=\"nm\" data-def=\"CNOT\">CNOT</span></span>)H"
+     "H[q[0]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[0], q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"bell\">Φ<sup>+</sup></span>⟩⟨Φ<sup>+</sup>|</span>)<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[0], q[1]]</span>)H[q[0]]"
     ],
     "lines": [],
     "kids": []
@@ -89,11 +89,11 @@
     "note": "",
     "pre": [
      "true",
-     "H<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"bell\">Φ<sup>+</sup></span>⟩⟨Φ<sup>+</sup>|</span>)<span class=\"nm\" data-def=\"CNOT\">CNOT</span></span>)H"
+     "H[q[0]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[0], q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"bell\">Φ<sup>+</sup></span>⟩⟨Φ<sup>+</sup>|</span>)<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[0], q[1]]</span>)H[q[0]]"
     ],
     "post": [
      "true",
-     "<span class=\"nm\" data-def=\"CNOT\">CNOT</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"bell\">Φ<sup>+</sup></span>⟩⟨Φ<sup>+</sup>|</span>)<span class=\"nm\" data-def=\"CNOT\">CNOT</span>"
+     "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[0], q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"bell\">Φ<sup>+</sup></span>⟩⟨Φ<sup>+</sup>|</span>)<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[0], q[1]]"
     ],
     "prog": "H[q[0]]",
     "lines": [
@@ -108,7 +108,7 @@
     "note": "",
     "pre": [
      "true",
-     "<span class=\"nm\" data-def=\"CNOT\">CNOT</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"bell\">Φ<sup>+</sup></span>⟩⟨Φ<sup>+</sup>|</span>)<span class=\"nm\" data-def=\"CNOT\">CNOT</span>"
+     "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[0], q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"bell\">Φ<sup>+</sup></span>⟩⟨Φ<sup>+</sup>|</span>)<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[0], q[1]]"
     ],
     "post": [
      "true",
@@ -237,7 +237,7 @@
    "rule-G-Merge": "(G-Merge, ours; Qafny merges loci with T-Par and the join line of its environment order ⪯) Otherwise the loci of the qubits left merge into one EN locus.",
    "rule-T-Meas": "(T-Meas, adapted from Qafny T-Mea) m := M[q] with every outcome a computational basis state: q leaves its locus and is Nor; the rest of the locus stays EN. When the measured qubits come from several loci, what is left of these loci merges into one EN locus. In Qafny the measured qubits leave the environment; here q stays, in a basis state. Any other measurement merges the loci of the measured qubits.",
    "rule-T-Init": "(T-Init, ours; Qafny's core language has no reset statement) q := |0⟩: q leaves its locus and is Nor(0); the rest of the locus stays EN.",
-   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus; the value of x is tracked.",
+   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus. A variable with an explicit finite interval is tracked.",
    "rule-T-Skip": "(T-Skip, Qafny's rule for skip; the assert case is ours) skip and assertions change nothing.",
    "rule-T-Seq": "(T-Seq, Qafny T-Seq) S₁; S₂: the loci after S₁ are the loci before S₂.",
    "rule-T-If": "(T-If, ours) Classical if (not Qafny's T-If, which types a quantum conditional): each branch is typed in the classical states that take it, and where both run, the results are joined.",

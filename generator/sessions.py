@@ -26,7 +26,7 @@ On one qubit, such a gate changes the index by rules that follow from its entrie
 - a diagonal gate adds its relative phase to Had(r);
 - an anti-diagonal gate flips the bit of Nor(b);
 - a Hadamard-like gate sends Nor(b) to Had(r) with r a combination of b;
-- a Hadamard-like gate sends Had(r) back to Nor(b′) exactly when r is 0 or ½ mod 1 (r ≡ b′/2).
+- a Hadamard-like gate sends Had(r) back to Nor(b′) when r + arg(V₀₁/V₀₀)/(2π) ≡ b′/2 mod 1.
 A Nor(b) control selects the block U_b, so the index the other qubit gets is the one for U₀ or the one for U₁,
 written (1 − b)·i₀ + b·i₁. No quantum state is computed here.
 
@@ -44,12 +44,13 @@ only: nothing here enters the derivation.
 from __future__ import annotations
 
 import itertools
+import numbers
 import random
 import re
 
 import sympy as sp
 
-from qhlgen import Assert, Assign, If, Init, Measure, QRef, Seq, Skip, Unitary, While, ceval, cfree, qeval_np, ref_name
+from qhlgen import check_view_lines, Assert, Assign, If, Init, Measure, QRef, Seq, Skip, Unitary, While, ceval, cfree, qeval_np, ref_name
 
 NOR, HAD, EN = 'Nor', 'Had', 'EN'
 ENT = (EN, None)
@@ -82,7 +83,7 @@ RULES = {
     'T-Init': ('ours; Qafny\'s core language has no reset statement',
                'q := |0⟩: q leaves its locus and is Nor(0); the rest of the locus stays EN.'),
     'T-Assign': ('ours; Qafny substitutes classical values while type checking (T-ExpC)',
-                 'x := e changes no locus; the value of x is tracked.'),
+                 'x := e changes no locus. A variable with an explicit finite interval is tracked.'),
     'T-Skip': ('Qafny\'s rule for skip; the assert case is ours', 'skip and assertions change nothing.'),
     'T-Seq': ('Qafny T-Seq', 'S₁; S₂: the loci after S₁ are the loci before S₂.'),
     'T-If': ('ours', 'Classical if (not Qafny\'s T-If, which types a quantum conditional): each branch is typed in the '
@@ -421,7 +422,11 @@ class Lattice:
 
 class Typer:
     def __init__(self, ctx, pre, samples=3, seed=5):
+        if isinstance(samples, bool) or not isinstance(samples, numbers.Integral) or samples <= 0:
+            raise ValueError('samples must be a positive integer')
+        samples = int(samples)
         self.ctx = ctx
+        ctx.clear_operator_cache()
         self.lat = Lattice(ctx.qubits)
         bits = set()
         for _qs, (_name, idx) in pre:
@@ -436,7 +441,6 @@ class Typer:
         self.at = {}  # row key -> {classical state: Γ after it}, in the order the states first reach it
         self.passes = {}  # row key -> {classical state: the pass in which it first reached the row}, as in self._pass
         self._pass = ()  # the current pass: the worklist round of each enclosing loop, outermost first
-        self.joins = {'post'}  # rows that stand for every way there: od, fi and the postcondition
         self.how = {}  # line -> {classical state: (rules, why, merged qubits, split qubits)}
         self.qlines = set()  # lines of gates, measurements and resets: the only lines that change Γ or the state
         self.samples = samples
@@ -483,7 +487,12 @@ class Typer:
             first.setdefault(e, self._pass)
 
     def _note(self, line, e, how):
-        self.how.setdefault(line, {})[e] = how
+        # Several predecessors can give the same output key, e.g. m := M[q[m]].
+        # Keep an explanation only if it holds for all the contributions to this Γ.
+        notes = self.how.setdefault(line, {})
+        if e in notes and notes[e] != how:
+            how = (['Join'], ['different transitions reach this row, so their types are joined'], None, None)
+        notes[e] = how
 
     def _values(self, exprs, env):
         """Every tuple of values the expressions can take in env; None if a variable has no finite range."""
@@ -590,7 +599,7 @@ class Typer:
         if t[0] == NOR and t2[0] == HAD:
             return f'{q} goes from {a} to {b}: a Hadamard-like gate on a basis state'
         if t[0] == HAD and t2[0] == NOR:
-            return f'{q} goes from {a} to {b}: its phase is 0 or ½, and a Hadamard-like gate takes it back to a basis state'
+            return f'{q} goes from {a} to {b}: the input phase plus the relative phase of the first row is 0 or ½ modulo one turn'
         return f'{q} goes from {a} to {b}: the gate maps basis states to basis states'
 
     def _basis_outputs(self, m, ins):
@@ -732,7 +741,7 @@ class Typer:
                         if len(lat.session(out, q)[0]) > 1:
                             split.append(q)
                         out = lat.isolate(out, q, (NOR, None))
-                    why = f'{", ".join(qs)} measured in the computational basis: Nor, out of its locus'
+                    why = f'{", ".join(qs)} has a computational basis output for each outcome and is typed Nor'
                     left = [x for s_qs, _ in g if set(s_qs) & set(qs) for x in s_qs if x not in qs]
                     if len({lat.session(out, x)[0] for x in left}) > 1:
                         # an outcome |b⟩⟨v| with v entangled across the loci entangles what is left of them
@@ -742,7 +751,7 @@ class Typer:
                     outs.append((out, (['T-Meas'], [why], merged, split or None)))
                 else:
                     out = lat.merge(g, qs)
-                    outs.append((out, (['T-Meas'], ['the measurement is not in the computational basis: the '
+                    outs.append((out, (['T-Meas'], ['a basis output is not established for every outcome, so the '
                                                      'loci of the measured qubits merge'], None, None)))
         if not outs:
             return None, (['T-Skip'], ['no transition: Dist fails'], None, None)
@@ -797,7 +806,6 @@ class Typer:
             out = {}
             for e, g in st.items():
                 res, how = self._apply(s, e, g)
-                self._note(s.line, e, how)
                 if res is None:
                     continue
                 keys = [e]
@@ -805,8 +813,7 @@ class Typer:
                     keys = [self._key({**dict(e), s.x: i}) for i in range(len(self.ctx.meas[s.meas]))]
                 for k in keys:
                     out[k] = self.lat.join(out.get(k), res)
-                    if k != e:
-                        self._note(s.line, k, how)
+                    self._note(s.line, k, how)
             self._record(s.line, out)
             return out
         if isinstance(s, If):
@@ -815,7 +822,6 @@ class Typer:
             self._record(s.line, st)
             t, f = self._split(s.b, st)
             out = self._join_st(self.run(s.s1, t), self.run(s.s0, f))
-            self.joins.add(s.end_line)
             self._record(s.end_line, out)
             return out
         if isinstance(s, While):
@@ -832,12 +838,11 @@ class Typer:
                 t, _ = self._split(s.b, grown)
                 for e in t:
                     self._note(s.line, e, (['T-While'], [], None, None))
+                self._pass = outer + (rounds,)  # the header and its body share a round
                 self._record(s.line, t)
-                self._pass = outer + (rounds,)  # round 0 is the first pass through the body
                 todo = self.run(s.body, t)
                 self._pass, rounds = outer, rounds + 1
             _, f = self._split(s.b, head)
-            self.joins.add(s.end_line)
             self._record(s.end_line, f)
             return f
         raise TypeError(s)
@@ -971,7 +976,7 @@ def check(typer, sim):
         if line not in typer.qlines:
             continue  # other lines change neither the state nor Γ
         per = typer.at.get(line, {})
-        for (sig, _path), (env, vec, _p) in sigs.items():  # keyed by classical values and outcome history
+        for sig, _path, vec in sigs:
             if vec is None:
                 continue
             gs = sim.groups_of(vec)
@@ -989,14 +994,11 @@ def check(typer, sim):
 
 
 def _row_envs(typer, key):
-    """The classical states a row stands for. The row of a loop exit (od), of the join of a conditional (fi) and 'post'
-    stand for every way there: every classical state that reaches them in the first pass of the enclosing loops that
-    reaches them at all (outside a loop, every one). Any other row shows the first classical state to reach it."""
+    """All keys reaching this row in its first pass, including alternative measurement outcomes.
+    A loop exit uses the enclosing pass. Outside loops every key is in the same pass."""
     rec = typer.at.get(key)
     if not rec:
         return []
-    if key not in typer.joins:
-        return [next(iter(rec))]
     passes = typer.passes[key]
     first = min(passes.values())
     return [e for e in rec if passes[e] == first]
@@ -1037,6 +1039,7 @@ def session_types(ctx, prog, pre, sim=None, precondition=None):
     pre: the declared input (declare()). sim: a Simulator that has run, to check the rules against the computed
     states and to check the declared input. precondition: (phi, A), to check the declared input in a numeric
     context without a simulation (A must be a rank-one projector there)."""
+    check_view_lines(prog)
     typer = Typer(ctx, pre)
     lat = typer.lat
     if sim is not None and 'pre' in sim.records:
@@ -1076,7 +1079,11 @@ def session_types(ctx, prog, pre, sim=None, precondition=None):
             row['env'] = common  # the classical values of the pass the row shows, those every state it joins shares
         how = typer.how.get(key)
         if how:
-            rules, why, merged, split = next(iter(how.values()))
+            reasons = [how[e] for e in _row_envs(typer, key) if e in how]
+            if not reasons or any(reason != reasons[0] for reason in reasons[1:]):
+                rules, why, merged, split = ['Join'], ['the row joins the possible classical states'], None, None
+            else:
+                rules, why, merged, split = reasons[0]
             row.update(rule=rules, why=why)
             if merged:
                 row['merge'] = list(merged)
@@ -1096,7 +1103,8 @@ def session_types(ctx, prog, pre, sim=None, precondition=None):
                         p['split'] = list(h[3])
                 passes.append(p)
             if any(p['gamma'] != passes[0]['gamma'] or p.get('rule') != passes[0].get('rule')
-                   or p.get('why') != passes[0].get('why') for p in passes[1:]):
+                   or p.get('why') != passes[0].get('why') or p.get('split') != passes[0].get('split')
+                   or p.get('merge') != passes[0].get('merge') for p in passes[1:]):
                 by_env[str(key)] = passes
     out = {'rows': rows, 'prev': _prev_rows(prog), 'defs': defs(), 'input': input_checked}
     if by_env:

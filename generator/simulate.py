@@ -14,11 +14,12 @@ from __future__ import annotations
 import cmath
 import itertools
 import math
+import numbers
 import random
 
 import sympy as sp
 
-from qhlgen import Assert, Assign, HoleError, If, Init, Measure, QRef, Seq, Skip, Unitary, While, ceval, ref_name
+from qhlgen import _param_values, check_view_lines, Assert, Assign, HoleError, If, Init, Measure, QRef, Seq, Skip, Unitary, While, ceval, ref_name
 
 ZERO = 1e-12  # an amplitude below this fraction of the norm of the state it belongs to is rounding error (_zero, _prop)
 
@@ -56,6 +57,12 @@ def measure_vars(prog):
 class Simulator:
     def __init__(self, ctx, names, scalars=None, inputs=None, max_iters=3, samples=4, seed=11):
         """names: list of (display, 2-vector) for single qubits; scalars: list of (sympy expr, display)."""
+        if isinstance(samples, bool) or not isinstance(samples, numbers.Integral) or samples <= 0:
+            raise ValueError('samples must be a positive integer')
+        samples = int(samples)
+        if isinstance(max_iters, bool) or not isinstance(max_iters, numbers.Integral) or max_iters < 0:
+            raise ValueError('max_iters must be a nonnegative integer')
+        max_iters = int(max_iters)
         self.ctx = ctx
         self.q = ctx.qubits
         self.n = len(self.q)
@@ -76,7 +83,7 @@ class Simulator:
             self.samples = [self._sample() for _ in range(samples)]
         # A path is the outcome history of a run: a tuple of (line, variable, outcome), one per measurement so far.
         self.records = {}  # line -> {path: (env, vector)}: the first pass that reaches the line along each history
-        self.by_env = {}  # line -> {(classical values, path): (env, vector, path)}: every pass, for the viewer's run
+        self.by_env = {}  # line -> visits in execution order, including repeated (classical values, path)
         self.events = {}  # (line, path before it) -> one execution of a measurement statement (see _run, probabilities)
         self.quiet = False
         self.always = set()
@@ -86,17 +93,20 @@ class Simulator:
 
     # ------------------------------------------------------------ numeric helpers
     def _sample(self):
-        sub = {}
-        syms = set(self.ctx.params) | set(self.inputs.values())
+        # Use the proof checker's parameter domain, including jointly normalized amplitudes.
+        bits = set(self.inputs.values())
+        if any(bits.intersection(group) for group in self.ctx.normalized):
+            raise ValueError('a classical input bit cannot also be a normalized amplitude')
+        syms = set(self.ctx.params)
         for _, v in self.names:
             syms |= v.free_symbols
-        for s in syms:
-            if s in self.inputs.values():
-                sub[s] = self.rng.randint(0, 1)
-            elif s.is_real:
-                sub[s] = self.rng.uniform(0.3, 2.8)
-            else:
-                sub[s] = complex(self.rng.gauss(0, 1), self.rng.gauss(0, 1))
+        ordered = sorted(syms - bits, key=sp.default_sort_key)
+        values = _param_values(ordered, self.rng, self.ctx.normalized)
+        if any(v is None for v in values):
+            raise ValueError('cannot sample the declared assumptions for simulation')
+        sub = dict(zip(ordered, values))
+        for bit in sorted(bits, key=sp.default_sort_key):
+            sub[bit] = self.rng.randint(0, 1)
         return sub
 
     def _num(self, v, sub):
@@ -169,24 +179,34 @@ class Simulator:
             out[idx] = part[r] * restvec[c]
         return out
 
+    def _representative(self, parts, vec):
+        """A factor must not vanish on a sampled input for which the joint state is nonzero."""
+        def live(u):
+            return all(self._norm_num(vec, s) == 0 or self._norm_num(u, s) > ZERO ** 2 * self._norm_num(vec, s)
+                       for s in self.samples)
+        for u in parts:
+            if live(u):
+                return u
+        # The other factor can have disjoint support across inputs. Even the sum can
+        # cancel on one input, so check it and a second linear combination too.
+        for step in (1, 2):
+            u = sum(((1 + (step - 1) * i) * v for i, v in enumerate(parts[1:], 1)), parts[0])
+            if live(u):
+                return u
+        return None
+
     def _factor(self, vec, qs):
-        """If vec = u(qs) ⊗ w(rest), return (u, w) up to scalars, else None: u is a column and w a row of vec split at qs,
-        each one that is not zero on every sample, so either can carry a factor of the other that vanishes on some
-        inputs. Fine for showing a group's state (show_group), which works up to scalars; a reset needs the exact norm
-        (_reset). When the first such column vanishes on some input, the product is tested by the rank across the cut on
-        each sample (_cut), and u and w are the sums of the columns and of the rows."""
+        """Return factors up to nonzero scalars on sampled inputs, or None if inconclusive."""
+        pos = [self.q.index(x) for x in qs]
+        if not all(self._cut(self._num(vec, s), pos) for s in self.samples):
+            return None
         m, _ = self._split(vec, qs)
         cols = [m[:, c] for c in range(m.cols) if not self._zero(m[:, c], vec)]
-        if not cols:
-            return None
-        u = cols[0]
         rows = [m[r, :].T for r in range(m.rows) if not self._zero(m[r, :].T, vec)]
-        if all(self._prop(c, u) for c in cols[1:]):
-            return u, rows[0]
-        pos = [self.q.index(x) for x in qs]
-        if all(self._cut(self._num(vec, s), pos) for s in self.samples):
-            return sum(cols[1:], u), sum(rows[1:], rows[0])
-        return None
+        if not cols or not rows:
+            return None
+        u, w = self._representative(cols, vec), self._representative(rows, vec)
+        return (u, w) if u is not None and w is not None else None
 
     def _reset(self, vec, q):
         """The state after q := |0⟩. When vec = u(q) ⊗ w(rest), it is |0⟩ ⊗ w′ with w′ ∝ w and ‖w′‖ = ‖vec‖ = ‖u‖·‖w‖,
@@ -197,7 +217,7 @@ class Simulator:
           for |j⟩ with an input bit j, or a qubit that was just measured;
         - otherwise w′ = m_r·√(‖vec‖²/‖m_r‖²) for a row that vanishes on no sample, the squared norms simplified with
           b² = b for each input bit b.
-        None (the state is unknown, shown as mixed) when q does not factor out of vec, or when neither formula holds."""
+        None (the pure-state simulation lost the state) when q does not factor out of vec, or when neither formula holds."""
         if self._factor(vec, [q]) is None:
             return None
         m, _ = self._split(vec, [q])
@@ -252,7 +272,7 @@ class Simulator:
             m[r, c] = amp
         r0, c0 = max(m, key=lambda rc: abs(m[rc]))
         piv = m[r0, c0]
-        if abs(piv) < 1e-12:
+        if piv == 0:
             return True
         tol = 1e-7 * abs(piv) ** 2
         return all(abs(m[r, c] * piv - m[r, c0] * m[r0, c]) <= tol for (r, c) in m)
@@ -295,12 +315,22 @@ class Simulator:
 
     def _rec(self, key, env, vec, path):
         if isinstance(key, int):  # every visit, keyed by the classical values and the outcome history, for the run
-            self.by_env.setdefault(key, {}).setdefault((self._sig(env), path), (dict(env), vec, path))
+            self.by_env.setdefault(key, []).append((self._sig(env), path, vec))
         if self.quiet and key not in self.always:
             return
         self.records.setdefault(key, {}).setdefault(path, (dict(env), vec))
 
     def run(self, prog, env, vec):
+        self.ctx.clear_operator_cache()
+        self._groups.clear()
+        self._nums.clear()
+        self._fns.clear()
+        # Event and line keys are local to an execution, even when reusing this Simulator.
+        self.records = {}
+        self.by_env = {}
+        self.events = {}
+        self.quiet = False
+        self.always = set()
         self._rec('pre', env, vec, ())
         finals = self._run(prog, [(env, vec, ())], 0)
         for env2, vec2, path in finals:
@@ -387,7 +417,7 @@ class Simulator:
             return out
         for env, vec, path in states:
             if vec is None and not isinstance(s, Assign):
-                # The state is unknown (a reset of a qubit that did not factor out; it is shown as mixed). A gate or a
+                # The state is unknown (a reset of a qubit that did not factor out; it is shown as unknown). A gate or a
                 # reset keeps it unknown. A measurement cannot branch on its outcomes without the state, so the path
                 # stops there, recorded with the unknown state. Assignments still run, so later guards read the
                 # classical state of this path.
@@ -474,7 +504,7 @@ class Simulator:
 
     def _name1(self, u):
         for disp, v in self.names:
-            if self._prop(u, v):
+            if u.shape == v.shape and self._prop(u, v):
                 return disp
         return None
 
@@ -491,6 +521,11 @@ class Simulator:
             txt = txt.replace(a, b)
         return txt
 
+    def _coefficient(self, c):
+        c = sp.simplify(c)
+        text = self._scalar(c)
+        return f'({text})' if c.is_Add else text
+
     def show_group(self, vec, group):
         """Display the factor of vec on the qubits in group (vec must factor across group | rest)."""
         named = [self._named_qubit(vec, q) for q in group]
@@ -505,27 +540,29 @@ class Simulator:
         for disp, v in self.names:  # a state named as a whole, e.g. W|ψ⟩ on all three qubits
             if v.shape[0] == len(u) and self._prop(u, v):
                 return disp
-        sub = group[1:]
         g = self._factor_local(u, group)
         if g is not None:
             return ' ⊗ '.join(g)
-        terms = []
-        for b in range(2):
-            part = sp.Matrix([u[b * 2 ** (len(group) - 1) + i] for i in range(2 ** (len(group) - 1))])
-            if self._zero(part, u):
-                continue
-            inner = self._local_show(part, sub)
-            terms.append((b, part, inner))
-        if all(t[2] for t in terms):
-            refs = [self._ref_vec(inner[1]) for _, _, inner in terms]
-            coefs = [sp.simplify(self._ratio(part, ref)) if ref is not None else sp.Integer(1)
-                     for (_, part, _), ref in zip(terms, refs)]
-            common = coefs[0]
-            for c in coefs[1:]:
-                common = sp.gcd(common, c)
-            if common != 0:
-                coefs = [sp.simplify(c / common) for c in coefs]
-            return ' + '.join(f'{self._scalar(c)}|{b}⟩{inner[0]}' for (b, _, inner), c in zip(terms, coefs))
+        # A product of *names* fixes each factor only up to a scalar. Those scalars become
+        # relative amplitudes inside a sum. Use the actual vector whenever we cannot recover them.
+        if len(group) == 2:
+            terms = []
+            for bit in range(2):
+                part = u[2 * bit:2 * bit + 2, :]
+                if self._zero(part, u):
+                    continue
+                ref = next(((name, v) for name, v in self.names if v.shape == (2, 1) and self._prop(part, v)), None)
+                if ref is None:
+                    break
+                name, v = ref
+                # No pivot chosen at one sample: its denominator might vanish at another input.
+                coef = sp.simplify((v.H * part)[0] / (v.H * v)[0])
+                terms.append((bit, name, coef))
+            else:
+                if terms:
+                    common = sp.gcd_list([c for _, _, c in terms])
+                    if common != 0:
+                        return ' + '.join(f'{self._coefficient(c / common)}|{b}⟩{name}' for b, name, c in terms)
         return self._basis(u, len(group))
 
     def _factor_local(self, u, group):
@@ -538,38 +575,24 @@ class Simulator:
         if not cols or not all(self._prop(c, cols[0]) for c in cols[1:]):
             return None
         rows = [m[r, :].T for r in range(2) if not self._zero(m[r, :].T, u)]
-        head = self._name1(cols[0])
-        tail = self._factor_local(rows[0], group[1:])
+        if not rows:
+            return None
+        left, right = self._representative(cols, u), self._representative(rows, u)
+        if left is None or right is None:
+            return None
+        head = self._name1(left)
+        tail = self._factor_local(right, group[1:])
         if head and tail:
             return [head] + tail
         return None
-
-    def _local_show(self, part, sub):
-        if len(sub) == 1:
-            nm = self._name1(part)
-            if nm:
-                return (nm, nm)
-            return None
-        g = self._factor_local(part, sub)
-        return (' ⊗ '.join(g), None) if g else None
-
-    def _ref_vec(self, disp):
-        for d, v in self.names:
-            if d == disp:
-                return v
-        return None
-
-    def _ratio(self, a, b):
-        k = max(range(len(b)), key=lambda i: abs(complex(b[i].evalf(subs=self.samples[0]))))
-        return a[k] / b[k]
 
     def _basis(self, u, k):
         terms = []
         for i in range(2 ** k):
             c = sp.simplify(u[i])
             if c != 0:
-                terms.append(f'{self._scalar(c)}|{format(i, f"0{k}b")}⟩')
-        return ' + '.join(terms) or '0'
+                terms.append(f'{self._coefficient(c)}|{format(i, f"0{k}b")}⟩')
+        return ' + '.join(terms).replace(' + -', ' − ') or '0'
 
 
 def join_groups(order, gss):
@@ -592,7 +615,7 @@ def join_groups(order, gss):
 
 def line_groups(sim):
     """The qubit groups after each recorded line: the finest groups of each state recorded there, joined over
-    the outcomes shown on that line. Lines whose states are all unknown (mixed) get none."""
+    the outcomes shown on that line. Lines whose states are all unknown get none."""
     out = {}
     for key, recs in sim.records.items():
         gss = [g for g in (sim.groups_of(vec) for env, vec in recs.values()) if g is not None]
@@ -631,9 +654,9 @@ def states_payload(sim, ctx, prog, measured=None, prob_names=None):
           {"m": the last outcome on the path (of a variable in measured), "label": the history as shown, e.g.
            "m=1, m=0", "path": its path key, "<qubits>": state, ...}.
         A line inside a loop shows the first pass along each history; the loop's od and 'post' show every way out.
-      - "byEnv": {"<line>": [row, ...]} for a gate, reset or measurement line where a later pass shows a different
-        state than the Γ column: one row per pass, {"env": {classical values}, "path": its path key (left out when
-        empty), "<qubits>": state, ...}. The viewer's run picks the row whose env and path match the run.
+      - "byEnv": {"<line>": [row, ...]} for a gate, reset or measurement line inside a loop or with multiple visits,
+        one row per visit in execution order, {"env": {classical values}, "path": its path key (left out when
+        empty), "<qubits>": state, ...}. The viewer's run matches path, visit number and classical values.
 
     EVO: {"<line>": text}, what a gate, reset or measurement line does, in words (first pass).
 
@@ -648,6 +671,7 @@ def states_payload(sim, ctx, prog, measured=None, prob_names=None):
       measurement is an event of its own, so the same measurement on two lines, the same line in two loop passes and
       the same line after different earlier outcomes each keep their own probabilities. The viewer's run looks up
       PROBS[line][key of the run's history] and multiplies the probabilities of the outcomes it takes."""
+    check_view_lines(prog)
     if measured is None:
         measured = measure_vars(prog)
     elif isinstance(measured, str):
@@ -657,13 +681,19 @@ def states_payload(sim, ctx, prog, measured=None, prob_names=None):
     single = [[x] for x in ctx.qubits]
     states, evo = {}, {}
 
+    def group_key(g):
+        # A qubit called m or path must not overwrite branch metadata (see app.js).
+        key = ','.join(g)
+        return '@' + key if key in ('m', 'label', 'path', 'env', 'branches', '__proto__') else key
+
     def show_all(gs, vec):
         if vec is None:
-            return {','.join(g): 'mixed' for g in gs}
+            # A lost joint state says nothing about the purity of each subsystem.
+            return {group_key(g): 'unknown' for g in gs}
         out = {}
         for g in gs:
             d = sim.show_group(vec, g)
-            out[','.join(g)] = d if d is not None else '–'
+            out[group_key(g)] = d if d is not None else '–'
         return out
 
     for key, recs in sim.records.items():
@@ -681,54 +711,62 @@ def states_payload(sim, ctx, prog, measured=None, prob_names=None):
             states[str(key)] = {'branches': brs}
     order = sorted([k for k in sim.records if isinstance(k, int)])
 
+    def fmt_groups(st):
+        parts = []
+        for key, value in st.items():
+            if key in ('m', 'label', 'path'):
+                continue
+            name = key.removeprefix('@').replace(',', ', ')
+            parts.append(f'({name}) : {value}' if ',' in name else f'{name} : {value}')
+        return ', '.join(parts)
+
     def fmt(st):
         if 'branches' in st:
-            return '; '.join(f"{b['label']}: " + ', '.join(f'{k.replace(",", ", ")} : {v}' if ',' not in k else f'({k.replace(",", ", ")}) : {v}'
-                                                         for k, v in b.items() if k not in ('m', 'label', 'path')) for b in st['branches'])
-        return ', '.join(f'({k.replace(",", ", ")}) : {v}' if ',' in k else f'{k} : {v}' for k, v in st.items())
+            return '; '.join(f"{b['label']}: {fmt_groups(b)}" for b in st['branches'])
+        return fmt_groups(st)
 
     stmts = {}
     before = {}  # line -> the record key of the state just before it on the same control path
 
-    def index(t, prev):
+    in_loop = set()
+
+    def index(t, prev, loop=False):
         if isinstance(t, Seq):
             for u in t.items:
-                prev = index(u, prev)
+                prev = index(u, prev, loop)
             return prev
         before[t.line] = prev
         if isinstance(t, While):
-            index(t.body, t.line)
+            index(t.body, t.line, True)
             return t.end_line
         if isinstance(t, If):
-            index(t.s1, t.line)
-            index(t.s0, t.line)
+            index(t.s1, t.line, loop)
+            index(t.s0, t.line, loop)
             return t.end_line
+        if loop:
+            in_loop.add(t.line)
         stmts[t.line] = t
         return t.line
     index(prog, 'pre')
 
-    # The Γ column shows the first pass through a loop. When a later pass shows a different state (the
-    # rotations of the QFT loop), the run needs that pass's state: list them by their classical values.
+    # Even equal states need separate visits. The next pass may lie beyond the simulation bound.
     by_env = {}
     for line, sigs in sim.by_env.items():
-        if len(sigs) < 2 or not isinstance(stmts.get(line), (Init, Unitary, Measure)):
+        if (line not in in_loop and len(sigs) < 2) or not isinstance(stmts.get(line), (Init, Unitary, Measure)):
             continue
         gs = groups.get(line) or single
         recs = sim.records.get(line, {})
-        rows, differs = [], False
-        for (sig, path), (env, vec, _path) in sigs.items():
+        rows = []
+        for sig, path, vec in sigs:
             ref = _ref_record(recs, path)
             if ref is not None and vec is not None and ref[1] is not None and sim._prop(vec, ref[1]):
                 vec = ref[1]  # the same state up to a scalar (e.g. an earlier outcome's amplitude): show it the same way
-            else:
-                differs = True
             row = {'env': dict(sig)}
             if path:
                 row['path'] = path_key(path)
             row.update(show_all(sim.groups_of(vec) or gs, vec))  # this pass's own groups
             rows.append(row)
-        if differs:
-            by_env[str(line)] = rows
+        by_env[str(line)] = rows
     if by_env:
         states['byEnv'] = by_env
 

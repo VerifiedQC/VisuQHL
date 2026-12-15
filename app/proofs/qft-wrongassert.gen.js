@@ -247,7 +247,7 @@
     ],
     "rhs": [
      "true",
-     "H<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"phi\">φ</span><sub>1</sub>⟩⟨φ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)H"
+     "H[q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"phi\">φ</span><sub>1</sub>⟩⟨φ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)H[q[1]]"
     ],
     "lines": [],
     "kids": []
@@ -259,7 +259,7 @@
     "note": "",
     "pre": [
      "true",
-     "H<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"phi\">φ</span><sub>1</sub>⟩⟨φ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)H"
+     "H[q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"phi\">φ</span><sub>1</sub>⟩⟨φ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)H[q[1]]"
     ],
     "post": [
      "true",
@@ -282,7 +282,7 @@
       "note": "",
       "pre": [
        "true",
-       "H<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"phi\">φ</span><sub>1</sub>⟩⟨φ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)H"
+       "H[q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"phi\">φ</span><sub>1</sub>⟩⟨φ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)H[q[1]]"
       ],
       "post": [
        "true",
@@ -325,7 +325,7 @@
         ],
         "rhs": [
          "true",
-         "<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span></span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>"
+         "<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>[q[2], q[1]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>[q[3], q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>[q[3], q[1]]</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>[q[2], q[1]]"
         ],
         "lines": [],
         "kids": []
@@ -337,11 +337,11 @@
         "note": "",
         "pre": [
          "true",
-         "<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span></span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>"
+         "<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>[q[2], q[1]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>[q[3], q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>[q[3], q[1]]</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>[q[2], q[1]]"
         ],
         "post": [
          "true",
-         "<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>"
+         "<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>[q[3], q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>[q[3], q[1]]"
         ],
         "prog": "<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>[q[2], q[1]]",
         "lines": [
@@ -356,7 +356,7 @@
         "note": "",
         "pre": [
          "true",
-         "<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>"
+         "<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>[q[3], q[1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 2 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>3</sub>)</span>[q[3], q[1]]"
         ],
         "post": [
          "true",
@@ -402,7 +402,7 @@
         ],
         "rhs": [
          "true",
-         "H<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ |<span class=\"nm\" data-def=\"psi\">ψ</span><sub>2</sub>⟩⟨ψ<sub>2</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 3 : 3)</span>)H"
+         "H[q[2]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ |<span class=\"nm\" data-def=\"psi\">ψ</span><sub>2</sub>⟩⟨ψ<sub>2</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 3 : 3)</span>)H[q[2]]"
         ],
         "lines": [],
         "kids": []
@@ -414,7 +414,7 @@
         "note": "",
         "pre": [
          "true",
-         "H<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ |<span class=\"nm\" data-def=\"psi\">ψ</span><sub>2</sub>⟩⟨ψ<sub>2</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 3 : 3)</span>)H"
+         "H[q[2]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ |<span class=\"nm\" data-def=\"psi\">ψ</span><sub>2</sub>⟩⟨ψ<sub>2</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 3 : 3)</span>)H[q[2]]"
         ],
         "post": [
          "true",
@@ -456,7 +456,7 @@
           ],
           "rhs": [
            "true",
-           "<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ |<span class=\"nm\" data-def=\"psi\">ψ</span><sub>2</sub>⟩⟨ψ<sub>2</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 3 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>"
+           "<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>[q[3], q[2]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ |<span class=\"nm\" data-def=\"psi\">ψ</span><sub>2</sub>⟩⟨ψ<sub>2</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 3 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>[q[3], q[2]]"
           ],
           "lines": [],
           "kids": []
@@ -468,7 +468,7 @@
           "note": "",
           "pre": [
            "true",
-           "<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span><sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ |<span class=\"nm\" data-def=\"psi\">ψ</span><sub>2</sub>⟩⟨ψ<sub>2</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 3 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>"
+           "<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>[q[3], q[2]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"psi\">ψ</span><sub>1</sub>⟩⟨ψ<sub>1</sub>| ⊗ |<span class=\"nm\" data-def=\"psi\">ψ</span><sub>2</sub>⟩⟨ψ<sub>2</sub>| ⊗ <span class=\"nm\" data-def=\"A\">A</span>(j, 3 : 3)</span>)<span class=\"nm\" data-def=\"CR\">C(R<sub>2</sub>)</span>[q[3], q[2]]"
           ],
           "post": [
            "true",
@@ -512,7 +512,7 @@
           ],
           "rhs": [
            "true",
-           "H<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Bstar\">B*</span>(j, 1 : 3)</span>)H"
+           "H[q[3]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Bstar\">B*</span>(j, 1 : 3)</span>)H[q[3]]"
           ],
           "lines": [],
           "kids": []
@@ -524,7 +524,7 @@
           "note": "",
           "pre": [
            "true",
-           "H<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Bstar\">B*</span>(j, 1 : 3)</span>)H"
+           "H[q[3]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Bstar\">B*</span>(j, 1 : 3)</span>)H[q[3]]"
           ],
           "post": [
            "true",
@@ -572,7 +572,7 @@
       ],
       "rhs": [
        "true",
-       "SWAP<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"B\">B</span>(j, 1 : 3)</span>)SWAP"
+       "SWAP[q[1], q[3]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"B\">B</span>(j, 1 : 3)</span>)SWAP[q[1], q[3]]"
       ],
       "lines": [],
       "kids": []
@@ -584,7 +584,7 @@
       "note": "",
       "pre": [
        "true",
-       "SWAP<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"B\">B</span>(j, 1 : 3)</span>)SWAP"
+       "SWAP[q[1], q[3]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"B\">B</span>(j, 1 : 3)</span>)SWAP[q[1], q[3]]"
       ],
       "post": [
        "true",
@@ -1124,7 +1124,7 @@
    "rule-G-Merge": "(G-Merge, ours; Qafny merges loci with T-Par and the join line of its environment order ⪯) Otherwise the loci of the qubits left merge into one EN locus.",
    "rule-T-Meas": "(T-Meas, adapted from Qafny T-Mea) m := M[q] with every outcome a computational basis state: q leaves its locus and is Nor; the rest of the locus stays EN. When the measured qubits come from several loci, what is left of these loci merges into one EN locus. In Qafny the measured qubits leave the environment; here q stays, in a basis state. Any other measurement merges the loci of the measured qubits.",
    "rule-T-Init": "(T-Init, ours; Qafny's core language has no reset statement) q := |0⟩: q leaves its locus and is Nor(0); the rest of the locus stays EN.",
-   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus; the value of x is tracked.",
+   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus. A variable with an explicit finite interval is tracked.",
    "rule-T-Skip": "(T-Skip, Qafny's rule for skip; the assert case is ours) skip and assertions change nothing.",
    "rule-T-Seq": "(T-Seq, Qafny T-Seq) S₁; S₂: the loci after S₁ are the loci before S₂.",
    "rule-T-If": "(T-If, ours) Classical if (not Qafny's T-If, which types a quantum conditional): each branch is typed in the classical states that take it, and where both run, the results are joined.",

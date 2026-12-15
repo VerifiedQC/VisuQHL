@@ -42,19 +42,19 @@ This prints the derivation of the repeat-until-success (RUS) program with a mark
 writes its data file to `app/proofs/`. Then open `app/index.html` in a browser and pick an example from the menu. The
 data files of all examples are already in the repository, so the viewer also works before you run anything.
 
-The marks are ✓ for checked exactly, ≈ for tested on random samples, ✗ for fails and ? for a hole. A classical part
-fails with a counterexample, a model from Z3. A quantum part fails with a numerical violation, a sampled value at
-which B − A has an eigenvalue below the tolerance. In the exact (SymPy) examples the eigenvalue is computed in floating
-point and again with 50 digits, with the tolerance −10^-9. In the three numeric (NumPy) examples trotter, hubbardlcu and
-hubbardqsp it is computed once in double precision, with the tolerance −10^-8. A violation is strong numerical evidence
-but not a proof: with parameters as large as 10^60, 50 digits can lose the small terms.
+The marks are ✓ for checked exactly, ≈ for tested on samples, ✗ for failed and ? for a hole.
+A failure can be a Z3 counterexample, an exact matrix refutation or a numerical violation.
+For a sampled SymPy violation the checker repeats the comparison at 50 digits against −10^-9.
+Trotter and the two Hubbard examples use NumPy in double precision against −10^-8.
+A numerical violation is evidence and can be affected by rounding. The viewer reports the sampled
+values or a sample number and the lowest eigenvalue.
 
 ## What the marks guarantee
 
-A derivation is a proof in QHL+ when every verification condition has the mark ✓ and the bar at the bottom of the
-viewer has no Notes line. The generator stops with an error when a named predicate is not a Hermitian matrix between
-0 and I, when a gate is not unitary or when a measurement is not complete. Where it can only test one of these
-properties on samples, the Notes line lists the matrix.
+A total-correctness proof requires a complete tree without holes, every verification condition checked
+exactly, and exact evidence for the matrix premises over their full domains. The rules extend QHL+ with
+conditional predicates and QEDIA's measurement axiom. A missing Notes line alone does not establish
+these premises. The generator rejects illegal matrices and lists inconclusive checks in Notes.
 
 Two points are left to the author of a program.
 
@@ -99,6 +99,11 @@ line too early, and `qftloop.py` one whose loop invariant admits `l = 0`.
 | Derivation tree | The whole derivation with the rule names of QHL+ |
 | Steps | The same derivation split into smaller steps |
 
+For viewer exports put each statement, `fi` and `od` on its own line. Proof checking alone allows several statements per line.
+
+The quantum state may contain symbolic inputs. For simulation, provide concrete integers for classical variables read by the program.
+Run matches each simulated state to the exact outcome history and visit to a line. It stops if an integer calculation exceeds the safe integer range of JavaScript.
+
 Clicking a line, a box, a tree node or a step selects it in every view. The bar at the bottom shows how the selected
 verification condition was checked, and its counterexample or violation when it fails. Run steps through one execution of the
 program and asks for the outcome at each measurement. Export saves the automaton as SVG and the steps as LaTeX.
@@ -125,6 +130,9 @@ S ::= skip | x := e | q := |0> | m := M[q1, ..., qk] | U[q1, ..., qk] | U(e1, ..
 ```
 
 Classical variables hold integers. Expressions use `+ - * ^`, `monus(e1, e2)`, comparisons and `and`, `or`, `not`.
+The generator requires the declared ranges to imply that every exponent in the program, specification
+and annotations is nonnegative. If this cannot be established, generation stops. A variable exponent
+that cannot be bounded by 64 for an SMT case split leaves the corresponding obligation open.
 A qubit is a name or an array element `q[e]`. A gate can take classical parameters, as in `U(e1, ..., ej)`.
 
 `Context` takes the qubits, the domain of each classical variable (`'bit'`, `'nat'`, `'int'` or a range) and the

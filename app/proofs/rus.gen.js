@@ -326,7 +326,7 @@
         ],
         "rhs": [
          "true",
-         "<span class=\"nm\" data-def=\"F_B\">F<sub>B</sub></span>[a](<span class=\"sub\"><span class=\"nm\" data-def=\"W\">W</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub></span>)<span class=\"nm\" data-def=\"W\">W</span></span>)"
+         "<span class=\"nm\" data-def=\"F_B\">F<sub>B</sub></span>[a](<span class=\"sub\"><span class=\"nm\" data-def=\"W\">W</span>[a, d]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]</span>)<span class=\"nm\" data-def=\"W\">W</span>[a, d]</span>)"
         ],
         "lines": [],
         "kids": []
@@ -338,11 +338,11 @@
         "note": "",
         "pre": [
          "true",
-         "<span class=\"nm\" data-def=\"F_B\">F<sub>B</sub></span>[a](<span class=\"sub\"><span class=\"nm\" data-def=\"W\">W</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub></span>)<span class=\"nm\" data-def=\"W\">W</span></span>)"
+         "<span class=\"nm\" data-def=\"F_B\">F<sub>B</sub></span>[a](<span class=\"sub\"><span class=\"nm\" data-def=\"W\">W</span>[a, d]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]</span>)<span class=\"nm\" data-def=\"W\">W</span>[a, d]</span>)"
         ],
         "post": [
          "true",
-         "<span class=\"nm\" data-def=\"W\">W</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub></span>)<span class=\"nm\" data-def=\"W\">W</span>"
+         "<span class=\"nm\" data-def=\"W\">W</span>[a, d]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]</span>)<span class=\"nm\" data-def=\"W\">W</span>[a, d]"
         ],
         "prog": "a := |0⟩",
         "lines": [
@@ -357,11 +357,11 @@
         "note": "",
         "pre": [
          "true",
-         "<span class=\"nm\" data-def=\"W\">W</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub></span>)<span class=\"nm\" data-def=\"W\">W</span>"
+         "<span class=\"nm\" data-def=\"W\">W</span>[a, d]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]</span>)<span class=\"nm\" data-def=\"W\">W</span>[a, d]"
         ],
         "post": [
          "true",
-         "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>"
+         "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]"
         ],
         "prog": "<span class=\"nm\" data-def=\"W\">W</span>[a, d]",
         "lines": [
@@ -376,7 +376,7 @@
         "note": "",
         "pre": [
          "true",
-         "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>"
+         "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(0)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(1)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]"
         ],
         "post": [
          "true",
@@ -389,7 +389,7 @@
         "marks": {
          "pre": [
           "true",
-          "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(<span class=\"sb\">0</span>)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup><span class=\"nm\" data-def=\"J\">J(<span class=\"sb\">1</span>)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>"
+          "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(<span class=\"sb\">0</span>)</span><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup><span class=\"nm\" data-def=\"J\">J(<span class=\"sb\">1</span>)</span><span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]"
          ],
          "post": [
           "true",
@@ -453,7 +453,7 @@
         ],
         "rhs": [
          "N ∸ (k + 1) &lt; z1",
-         "<span class=\"nm\" data-def=\"F_B\">F<sub>B</sub></span>[a](<span class=\"sub\"><span class=\"nm\" data-def=\"W\">W</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub></span>)<span class=\"nm\" data-def=\"W\">W</span></span>)"
+         "<span class=\"nm\" data-def=\"F_B\">F<sub>B</sub></span>[a](<span class=\"sub\"><span class=\"nm\" data-def=\"W\">W</span>[a, d]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]</span>)<span class=\"nm\" data-def=\"W\">W</span>[a, d]</span>)"
         ],
         "lines": [],
         "kids": []
@@ -465,11 +465,11 @@
         "note": "",
         "pre": [
          "N ∸ (k + 1) &lt; z1",
-         "<span class=\"nm\" data-def=\"F_B\">F<sub>B</sub></span>[a](<span class=\"sub\"><span class=\"nm\" data-def=\"W\">W</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub></span>)<span class=\"nm\" data-def=\"W\">W</span></span>)"
+         "<span class=\"nm\" data-def=\"F_B\">F<sub>B</sub></span>[a](<span class=\"sub\"><span class=\"nm\" data-def=\"W\">W</span>[a, d]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]</span>)<span class=\"nm\" data-def=\"W\">W</span>[a, d]</span>)"
         ],
         "post": [
          "N ∸ (k + 1) &lt; z1",
-         "<span class=\"nm\" data-def=\"W\">W</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub></span>)<span class=\"nm\" data-def=\"W\">W</span>"
+         "<span class=\"nm\" data-def=\"W\">W</span>[a, d]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]</span>)<span class=\"nm\" data-def=\"W\">W</span>[a, d]"
         ],
         "prog": "a := |0⟩",
         "lines": [
@@ -484,11 +484,11 @@
         "note": "",
         "pre": [
          "N ∸ (k + 1) &lt; z1",
-         "<span class=\"nm\" data-def=\"W\">W</span><sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub></span>)<span class=\"nm\" data-def=\"W\">W</span>"
+         "<span class=\"nm\" data-def=\"W\">W</span>[a, d]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]</span>)<span class=\"nm\" data-def=\"W\">W</span>[a, d]"
         ],
         "post": [
          "N ∸ (k + 1) &lt; z1",
-         "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>"
+         "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]"
         ],
         "prog": "<span class=\"nm\" data-def=\"W\">W</span>[a, d]",
         "lines": [
@@ -503,7 +503,7 @@
         "note": "",
         "pre": [
          "N ∸ (k + 1) &lt; z1",
-         "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub> + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub><sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>"
+         "<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>0</sub>[a] + <span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]<sup>†</sup>I<span class=\"nm\" data-def=\"M\">M</span><sub>1</sub>[a]"
         ],
         "post": [
          "N ∸ (k + 1) &lt; z1",
@@ -699,6 +699,129 @@
      "d": "|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
     }
    ]
+  },
+  "byEnv": {
+   "4": [
+    {
+     "env": {
+      "N": 3,
+      "k": 0,
+      "m": 1
+     },
+     "a": "|0⟩",
+     "d": "|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    },
+    {
+     "env": {
+      "N": 3,
+      "k": 1,
+      "m": 1
+     },
+     "path": "6:m=1",
+     "a": "|0⟩",
+     "d": "|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    },
+    {
+     "env": {
+      "N": 3,
+      "k": 2,
+      "m": 1
+     },
+     "path": "6:m=1 6:m=1",
+     "a": "|0⟩",
+     "d": "|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    }
+   ],
+   "5": [
+    {
+     "env": {
+      "N": 3,
+      "k": 0,
+      "m": 1
+     },
+     "a,d": "<span class=\"nm\" data-def=\"W\">α</span>|0⟩<span class=\"nm\" data-def=\"V\">V</span>|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩ + <span class=\"nm\" data-def=\"W\">β</span>|1⟩|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    },
+    {
+     "env": {
+      "N": 3,
+      "k": 1,
+      "m": 1
+     },
+     "path": "6:m=1",
+     "a,d": "<span class=\"nm\" data-def=\"W\">α</span>|0⟩<span class=\"nm\" data-def=\"V\">V</span>|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩ + <span class=\"nm\" data-def=\"W\">β</span>|1⟩|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    },
+    {
+     "env": {
+      "N": 3,
+      "k": 2,
+      "m": 1
+     },
+     "path": "6:m=1 6:m=1",
+     "a,d": "<span class=\"nm\" data-def=\"W\">α</span>|0⟩<span class=\"nm\" data-def=\"V\">V</span>|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩ + <span class=\"nm\" data-def=\"W\">β</span>|1⟩|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    }
+   ],
+   "6": [
+    {
+     "env": {
+      "N": 3,
+      "k": 0,
+      "m": 0
+     },
+     "path": "6:m=0",
+     "a": "|0⟩",
+     "d": "<span class=\"nm\" data-def=\"V\">V</span>|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    },
+    {
+     "env": {
+      "N": 3,
+      "k": 0,
+      "m": 1
+     },
+     "path": "6:m=1",
+     "a": "|1⟩",
+     "d": "|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    },
+    {
+     "env": {
+      "N": 3,
+      "k": 1,
+      "m": 0
+     },
+     "path": "6:m=1 6:m=0",
+     "a": "|0⟩",
+     "d": "<span class=\"nm\" data-def=\"V\">V</span>|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    },
+    {
+     "env": {
+      "N": 3,
+      "k": 1,
+      "m": 1
+     },
+     "path": "6:m=1 6:m=1",
+     "a": "|1⟩",
+     "d": "|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    },
+    {
+     "env": {
+      "N": 3,
+      "k": 2,
+      "m": 0
+     },
+     "path": "6:m=1 6:m=1 6:m=0",
+     "a": "|0⟩",
+     "d": "<span class=\"nm\" data-def=\"V\">V</span>|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    },
+    {
+     "env": {
+      "N": 3,
+      "k": 2,
+      "m": 1
+     },
+     "path": "6:m=1 6:m=1 6:m=1",
+     "a": "|1⟩",
+     "d": "|<span class=\"nm\" data-def=\"psi\">ψ</span>⟩"
+    }
+   ]
   }
  },
  "types": {
@@ -854,7 +977,7 @@
      "T-Meas"
     ],
     "why": [
-     "a measured in the computational basis: Nor, out of its locus"
+     "a has a computational basis output for each outcome and is typed Nor"
     ],
     "split": [
      "a"
@@ -939,7 +1062,7 @@
    "rule-G-Merge": "(G-Merge, ours; Qafny merges loci with T-Par and the join line of its environment order ⪯) Otherwise the loci of the qubits left merge into one EN locus.",
    "rule-T-Meas": "(T-Meas, adapted from Qafny T-Mea) m := M[q] with every outcome a computational basis state: q leaves its locus and is Nor; the rest of the locus stays EN. When the measured qubits come from several loci, what is left of these loci merges into one EN locus. In Qafny the measured qubits leave the environment; here q stays, in a basis state. Any other measurement merges the loci of the measured qubits.",
    "rule-T-Init": "(T-Init, ours; Qafny's core language has no reset statement) q := |0⟩: q leaves its locus and is Nor(0); the rest of the locus stays EN.",
-   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus; the value of x is tracked.",
+   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus. A variable with an explicit finite interval is tracked.",
    "rule-T-Skip": "(T-Skip, Qafny's rule for skip; the assert case is ours) skip and assertions change nothing.",
    "rule-T-Seq": "(T-Seq, Qafny T-Seq) S₁; S₂: the loci after S₁ are the loci before S₂.",
    "rule-T-If": "(T-If, ours) Classical if (not Qafny's T-If, which types a quantum conditional): each branch is typed in the classical states that take it, and where both run, the results are joined.",

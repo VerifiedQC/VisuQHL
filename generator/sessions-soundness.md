@@ -76,7 +76,7 @@ Corollary. Let $c$ be reached at row $\ell$ and let $\Gamma = A[\ell][\mathrm{ke
 
 Proof. Both follow from $\psi \models \Gamma$. The factor of a single-qubit locus is the qubit's state up to a scalar.
 
-The viewer's row for a line $\ell$ shows $A[\ell][e]$ for the first key $e$ that reached $\ell$. A `fi`, `od` or `post` row shows the join over the keys of the first pass (`_row_envs` and `_row_gamma`, lines 991–1010). The corollary holds for the configurations with these keys.
+The static row for a line joins all keys that first reached it in the earliest recorded pass, including different measurement outcomes (`_row_envs`, `_row_gamma`). The loop header and body share a round. A loop exit belongs to the enclosing pass. Outside loops the join includes all keys. By weakening, the corollary applies to each configuration represented by these keys. The check against simulation compares loci and single-qubit indices on samples. It does not certify displayed amplitudes.
 
 ## 3. Lattice and classical part
 

@@ -114,7 +114,9 @@ def summary(p):
 
 
 def _plain(s):
-    return html.unescape(re.sub(r'<[^>]+>', '', s or ''))
+    s = (s or '').replace('<sup>†</sup>', '†')
+    s = s.replace('<sup>', '^(').replace('<sub>', '_(').replace('</sup>', ')').replace('</sub>', ')')
+    return html.unescape(re.sub(r'<[^>]+>', '', s))
 
 
 def failures(p):

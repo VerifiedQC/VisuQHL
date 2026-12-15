@@ -1753,6 +1753,16 @@
    "q[2]": "|<span class=\"nm\" data-def=\"x\">x₂</span>⟩"
   },
   "byEnv": {
+   "3": [
+    {
+     "env": {
+      "s": 0
+     },
+     "q[0]": "<span class=\"nm\" data-def=\"ph\">ph</span>(0.x₀x₁x₂)",
+     "q[1]": "<span class=\"nm\" data-def=\"ph\">ph</span>(0.x₁x₂)",
+     "q[2]": "<span class=\"nm\" data-def=\"ph\">ph</span>(0.x₂)"
+    }
+   ],
    "13": [
     {
      "env": {
@@ -2189,7 +2199,7 @@
      "G-One"
     ],
     "why": [
-     "q[2] goes from Had(0.x₂) to Nor(x₂): its phase is 0 or ½, and a Hadamard-like gate takes it back to a basis state"
+     "q[2] goes from Had(0.x₂) to Nor(x₂): the input phase plus the relative phase of the first row is 0 or ½ modulo one turn"
     ]
    },
    "14": {
@@ -2375,7 +2385,7 @@
    "rule-G-Merge": "(G-Merge, ours; Qafny merges loci with T-Par and the join line of its environment order ⪯) Otherwise the loci of the qubits left merge into one EN locus.",
    "rule-T-Meas": "(T-Meas, adapted from Qafny T-Mea) m := M[q] with every outcome a computational basis state: q leaves its locus and is Nor; the rest of the locus stays EN. When the measured qubits come from several loci, what is left of these loci merges into one EN locus. In Qafny the measured qubits leave the environment; here q stays, in a basis state. Any other measurement merges the loci of the measured qubits.",
    "rule-T-Init": "(T-Init, ours; Qafny's core language has no reset statement) q := |0⟩: q leaves its locus and is Nor(0); the rest of the locus stays EN.",
-   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus; the value of x is tracked.",
+   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus. A variable with an explicit finite interval is tracked.",
    "rule-T-Skip": "(T-Skip, Qafny's rule for skip; the assert case is ours) skip and assertions change nothing.",
    "rule-T-Seq": "(T-Seq, Qafny T-Seq) S₁; S₂: the loci after S₁ are the loci before S₂.",
    "rule-T-If": "(T-If, ours) Classical if (not Qafny's T-If, which types a quantum conditional): each branch is typed in the classical states that take it, and where both run, the results are joined.",
@@ -2810,7 +2820,7 @@
       "G-One"
      ],
      "why": [
-      "q[2] goes from Had(0.x₂) to Nor(x₂): its phase is 0 or ½, and a Hadamard-like gate takes it back to a basis state"
+      "q[2] goes from Had(0.x₂) to Nor(x₂): the input phase plus the relative phase of the first row is 0 or ½ modulo one turn"
      ]
     },
     {
@@ -2845,7 +2855,7 @@
       "G-One"
      ],
      "why": [
-      "q[1] goes from Had(0.x₁) to Nor(x₁): its phase is 0 or ½, and a Hadamard-like gate takes it back to a basis state"
+      "q[1] goes from Had(0.x₁) to Nor(x₁): the input phase plus the relative phase of the first row is 0 or ½ modulo one turn"
      ]
     },
     {
@@ -2880,7 +2890,7 @@
       "G-One"
      ],
      "why": [
-      "q[0] goes from Had(0.x₀) to Nor(x₀): its phase is 0 or ½, and a Hadamard-like gate takes it back to a basis state"
+      "q[0] goes from Had(0.x₀) to Nor(x₀): the input phase plus the relative phase of the first row is 0 or ½ modulo one turn"
      ]
     }
    ],

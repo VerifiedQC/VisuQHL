@@ -926,18 +926,18 @@
    "q[2]": "|+⟩"
   },
   "8": {
-   "q[0],q[1]": "√(2)/4|00⟩ + √(2)/4|01⟩ + √(2)/4|10⟩ + -√(2)/4|11⟩",
+   "q[0],q[1]": "√(2)/4|00⟩ + √(2)/4|01⟩ + √(2)/4|10⟩ − √(2)/4|11⟩",
    "q[2]": "|+⟩"
   },
   "9": {
-   "q[0],q[1]": "√(2)/4|00⟩ + √(2)/4|01⟩ + √(2)/4|10⟩ + -√(2)/4|11⟩",
+   "q[0],q[1]": "√(2)/4|00⟩ + √(2)/4|01⟩ + √(2)/4|10⟩ − √(2)/4|11⟩",
    "q[2]": "|+⟩"
   },
   "10": {
-   "q[0],q[1],q[2]": "√(2)/4|000⟩ + √(2)/4|001⟩ + √(2)/4|010⟩ + -√(2)/4|011⟩ + √(2)/4|100⟩ + √(2)/4|101⟩ + -√(2)/4|110⟩ + √(2)/4|111⟩"
+   "q[0],q[1],q[2]": "√(2)/4|000⟩ + √(2)/4|001⟩ + √(2)/4|010⟩ − √(2)/4|011⟩ + √(2)/4|100⟩ + √(2)/4|101⟩ − √(2)/4|110⟩ + √(2)/4|111⟩"
   },
   "post": {
-   "q[0],q[1],q[2]": "√(2)/4|000⟩ + √(2)/4|001⟩ + √(2)/4|010⟩ + -√(2)/4|011⟩ + √(2)/4|100⟩ + √(2)/4|101⟩ + -√(2)/4|110⟩ + √(2)/4|111⟩"
+   "q[0],q[1],q[2]": "√(2)/4|000⟩ + √(2)/4|001⟩ + √(2)/4|010⟩ − √(2)/4|011⟩ + √(2)/4|100⟩ + √(2)/4|101⟩ − √(2)/4|110⟩ + √(2)/4|111⟩"
   },
   "byEnv": {
    "3": [
@@ -971,14 +971,14 @@
      "env": {
       "c": 0
      },
-     "q[0],q[1]": "√(2)/4|00⟩ + √(2)/4|01⟩ + √(2)/4|10⟩ + -√(2)/4|11⟩",
+     "q[0],q[1]": "√(2)/4|00⟩ + √(2)/4|01⟩ + √(2)/4|10⟩ − √(2)/4|11⟩",
      "q[2]": "|+⟩"
     },
     {
      "env": {
       "c": 1
      },
-     "q[0],q[1],q[2]": "√(2)/4|000⟩ + √(2)/4|001⟩ + √(2)/4|010⟩ + -√(2)/4|011⟩ + √(2)/4|100⟩ + √(2)/4|101⟩ + -√(2)/4|110⟩ + √(2)/4|111⟩"
+     "q[0],q[1],q[2]": "√(2)/4|000⟩ + √(2)/4|001⟩ + √(2)/4|010⟩ − √(2)/4|011⟩ + √(2)/4|100⟩ + √(2)/4|101⟩ − √(2)/4|110⟩ + √(2)/4|111⟩"
     }
    ]
   }
@@ -1341,7 +1341,7 @@
    "rule-G-Merge": "(G-Merge, ours; Qafny merges loci with T-Par and the join line of its environment order ⪯) Otherwise the loci of the qubits left merge into one EN locus.",
    "rule-T-Meas": "(T-Meas, adapted from Qafny T-Mea) m := M[q] with every outcome a computational basis state: q leaves its locus and is Nor; the rest of the locus stays EN. When the measured qubits come from several loci, what is left of these loci merges into one EN locus. In Qafny the measured qubits leave the environment; here q stays, in a basis state. Any other measurement merges the loci of the measured qubits.",
    "rule-T-Init": "(T-Init, ours; Qafny's core language has no reset statement) q := |0⟩: q leaves its locus and is Nor(0); the rest of the locus stays EN.",
-   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus; the value of x is tracked.",
+   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus. A variable with an explicit finite interval is tracked.",
    "rule-T-Skip": "(T-Skip, Qafny's rule for skip; the assert case is ours) skip and assertions change nothing.",
    "rule-T-Seq": "(T-Seq, Qafny T-Seq) S₁; S₂: the loci after S₁ are the loci before S₂.",
    "rule-T-If": "(T-If, ours) Classical if (not Qafny's T-If, which types a quantum conditional): each branch is typed in the classical states that take it, and where both run, the results are joined.",
@@ -1879,7 +1879,7 @@
  },
  "evo": {
   "3": "q[0] : |0⟩, q[1] : |0⟩, q[2] : |0⟩ ↦ q[0] : |+⟩, q[1] : |0⟩, q[2] : |0⟩",
-  "8": "q[0] : |+⟩, q[1] : |+⟩, q[2] : |+⟩ ↦ (q[0], q[1]) : √(2)/4|00⟩ + √(2)/4|01⟩ + √(2)/4|10⟩ + -√(2)/4|11⟩, q[2] : |+⟩"
+  "8": "q[0] : |+⟩, q[1] : |+⟩, q[2] : |+⟩ ↦ (q[0], q[1]) : √(2)/4|00⟩ + √(2)/4|01⟩ + √(2)/4|10⟩ − √(2)/4|11⟩, q[2] : |+⟩"
  },
  "probs": {},
  "statesNote": "computed by symbolic simulation",

@@ -2765,7 +2765,7 @@
           ],
           "rhs": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5",
-           "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span><sup>†</sup>(<span class=\"sub\">X<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, 0</sub>⟩⟨⋯|</span>)X</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>"
+           "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]<sup>†</sup>(<span class=\"sub\">X[a[0]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, 0</sub>⟩⟨⋯|</span>)X[a[0]]</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]"
           ],
           "lines": [],
           "kids": []
@@ -2777,11 +2777,11 @@
           "note": "",
           "pre": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5",
-           "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span><sup>†</sup>(<span class=\"sub\">X<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, 0</sub>⟩⟨⋯|</span>)X</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>"
+           "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]<sup>†</sup>(<span class=\"sub\">X[a[0]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, 0</sub>⟩⟨⋯|</span>)X[a[0]]</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]"
           ],
           "post": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5",
-           "X<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, 0</sub>⟩⟨⋯|</span>)X"
+           "X[a[0]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, 0</sub>⟩⟨⋯|</span>)X[a[0]]"
           ],
           "prog": "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]",
           "lines": [
@@ -2796,7 +2796,7 @@
           "note": "",
           "pre": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5",
-           "X<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, 0</sub>⟩⟨⋯|</span>)X"
+           "X[a[0]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, 0</sub>⟩⟨⋯|</span>)X[a[0]]"
           ],
           "post": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5",
@@ -4039,7 +4039,7 @@
           ],
           "post": [
            "0 ≤ k + 1 ∧ k + 1 ≤ 2",
-           "X<sup>†</sup>(<span class=\"sub\">Z<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z</span>)X"
+           "X[a[0]]<sup>†</sup>(<span class=\"sub\">Z[a[0]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z[a[0]]</span>)X[a[0]]"
           ],
           "prog": "<b>while</b> c &lt; 5 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]; c := c + 1</span> <b>od</b>",
           "lines": [
@@ -4309,7 +4309,7 @@
             ],
             "rhs": [
              "0 ≤ k + 1 ∧ k + 1 ≤ 2",
-             "X<sup>†</sup>(<span class=\"sub\">Z<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z</span>)X"
+             "X[a[0]]<sup>†</sup>(<span class=\"sub\">Z[a[0]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z[a[0]]</span>)X[a[0]]"
             ],
             "lines": [],
             "kids": []
@@ -4323,11 +4323,11 @@
           "note": "",
           "pre": [
            "0 ≤ k + 1 ∧ k + 1 ≤ 2",
-           "X<sup>†</sup>(<span class=\"sub\">Z<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z</span>)X"
+           "X[a[0]]<sup>†</sup>(<span class=\"sub\">Z[a[0]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z[a[0]]</span>)X[a[0]]"
           ],
           "post": [
            "0 ≤ k + 1 ∧ k + 1 ≤ 2",
-           "Z<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z"
+           "Z[a[0]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z[a[0]]"
           ],
           "prog": "X[a[0]]",
           "lines": [
@@ -4342,7 +4342,7 @@
           "note": "",
           "pre": [
            "0 ≤ k + 1 ∧ k + 1 ≤ 2",
-           "Z<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z"
+           "Z[a[0]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"qsp\">qsp</span><sub>k + 1</sub>⟩⟨⋯|</span>)Z[a[0]]"
           ],
           "post": [
            "0 ≤ k + 1 ∧ k + 1 ≤ 2",
@@ -4440,7 +4440,7 @@
           ],
           "rhs": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
-           "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span><sup>†</sup>(<span class=\"sub\">X<sup>†</sup>IX</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>"
+           "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]<sup>†</sup>(<span class=\"sub\">X[a[0]]<sup>†</sup>IX[a[0]]</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]"
           ],
           "lines": [],
           "kids": []
@@ -4452,11 +4452,11 @@
           "note": "",
           "pre": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
-           "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span><sup>†</sup>(<span class=\"sub\">X<sup>†</sup>IX</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>"
+           "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]<sup>†</sup>(<span class=\"sub\">X[a[0]]<sup>†</sup>IX[a[0]]</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]"
           ],
           "post": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
-           "X<sup>†</sup>IX"
+           "X[a[0]]<sup>†</sup>IX[a[0]]"
           ],
           "prog": "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]",
           "lines": [
@@ -4471,7 +4471,7 @@
           "note": "",
           "pre": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
-           "X<sup>†</sup>IX"
+           "X[a[0]]<sup>†</sup>IX[a[0]]"
           ],
           "post": [
            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
@@ -5714,7 +5714,7 @@
           ],
           "post": [
            "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
-           "X<sup>†</sup>(<span class=\"sub\">Z<sup>†</sup>IZ</span>)X"
+           "X[a[0]]<sup>†</sup>(<span class=\"sub\">Z[a[0]]<sup>†</sup>IZ[a[0]]</span>)X[a[0]]"
           ],
           "prog": "<b>while</b> c &lt; 5 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]; c := c + 1</span> <b>od</b>",
           "lines": [
@@ -5984,7 +5984,7 @@
             ],
             "rhs": [
              "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
-             "X<sup>†</sup>(<span class=\"sub\">Z<sup>†</sup>IZ</span>)X"
+             "X[a[0]]<sup>†</sup>(<span class=\"sub\">Z[a[0]]<sup>†</sup>IZ[a[0]]</span>)X[a[0]]"
             ],
             "lines": [],
             "kids": []
@@ -5998,11 +5998,11 @@
           "note": "",
           "pre": [
            "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
-           "X<sup>†</sup>(<span class=\"sub\">Z<sup>†</sup>IZ</span>)X"
+           "X[a[0]]<sup>†</sup>(<span class=\"sub\">Z[a[0]]<sup>†</sup>IZ[a[0]]</span>)X[a[0]]"
           ],
           "post": [
            "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
-           "Z<sup>†</sup>IZ"
+           "Z[a[0]]<sup>†</sup>IZ[a[0]]"
           ],
           "prog": "X[a[0]]",
           "lines": [
@@ -6017,7 +6017,7 @@
           "note": "",
           "pre": [
            "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
-           "Z<sup>†</sup>IZ"
+           "Z[a[0]]<sup>†</sup>IZ[a[0]]"
           ],
           "post": [
            "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
@@ -8057,7 +8057,7 @@
    "rule-G-Merge": "(G-Merge, ours; Qafny merges loci with T-Par and the join line of its environment order ⪯) Otherwise the loci of the qubits left merge into one EN locus.",
    "rule-T-Meas": "(T-Meas, adapted from Qafny T-Mea) m := M[q] with every outcome a computational basis state: q leaves its locus and is Nor; the rest of the locus stays EN. When the measured qubits come from several loci, what is left of these loci merges into one EN locus. In Qafny the measured qubits leave the environment; here q stays, in a basis state. Any other measurement merges the loci of the measured qubits.",
    "rule-T-Init": "(T-Init, ours; Qafny's core language has no reset statement) q := |0⟩: q leaves its locus and is Nor(0); the rest of the locus stays EN.",
-   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus; the value of x is tracked.",
+   "rule-T-Assign": "(T-Assign, ours; Qafny substitutes classical values while type checking (T-ExpC)) x := e changes no locus. A variable with an explicit finite interval is tracked.",
    "rule-T-Skip": "(T-Skip, Qafny's rule for skip; the assert case is ours) skip and assertions change nothing.",
    "rule-T-Seq": "(T-Seq, Qafny T-Seq) S₁; S₂: the loci after S₁ are the loci before S₂.",
    "rule-T-If": "(T-If, ours) Classical if (not Qafny's T-If, which types a quantum conditional): each branch is typed in the classical states that take it, and where both run, the results are joined.",

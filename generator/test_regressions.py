@@ -292,6 +292,35 @@ class CacheTests(unittest.TestCase):
         change(ctx)
         self.assertEqual(q.summarize(derive(ctx, 'U(0)[q]', pair, pair)).get('fails'), 1)
 
+    def test_simulation_refreshes_mutable_operators_and_inputs(self):
+        op = sp.eye(2)
+        ctx = context(gates={'U': op})
+        p = q.parse_program('U[q]')
+        v = sp.Matrix([1, 0])
+        sim = Simulator(ctx, names=[])
+        for state, flip in [(0, False), (1, True), (0, True)]:
+            if flip:
+                op[:, :] = X
+            sim.run(p, {}, v)
+            states, _, _ = states_payload(sim, ctx, p)
+            self.assertEqual(states['post']['q'], f'|{state}⟩')
+            if state == 1:
+                v[:, :] = sp.Matrix([0, 1])
+
+    def test_independent_analyses_refresh_gate_closures(self):
+        op = [sp.eye(2)]
+        ctx = context(gates={'U': lambda _: op[0]})
+        p = q.parse_program('U(0)[q]')
+        pre = declare(ctx, ('Nor', {'q': 0}))
+        for i in (0, 1):
+            op[0] = (sp.eye(2), X)[i]
+            rows = session_types(ctx, p, pre)['rows']
+            self.assertEqual(rows['post']['gamma'], [[['q'], 'Nor', str(i)]])
+        op[0] = sp.eye(2)
+        sim = Simulator(ctx, names=[])
+        sim.run(p, {}, sp.Matrix([1, 0]))
+        self.assertEqual(states_payload(sim, ctx, p)[0]['post']['q'], '|0⟩')
+
     def test_replaced_gate_function(self):
         self.check_gate_change(lambda _: sp.eye(2), lambda ctx: ctx.gates.update(U=lambda _: X))
 
@@ -383,7 +412,7 @@ class TotalCorrectnessTests(unittest.TestCase):
     """Derivations are for total correctness, so a loop without a bound function is a hole wherever it stands. The
     program below never leaves its inner loop, and that loop has no bound function."""
 
-    SOURCE = 'x := 1; while x > 0 do while true do skip od; x := x - 1 od'
+    SOURCE = 'x := 1;\nwhile x > 0 do\nwhile true do\nskip\nod;\nx := x - 1\nod'
 
     @staticmethod
     def rules(node, acc):
@@ -401,6 +430,13 @@ class TotalCorrectnessTests(unittest.TestCase):
         inner.invariant = (q.parse_expr('x > 0'), q.QId())
         gen = q.Generator(ctx)
         return gen, prog, gen.generate(prog, TRIVIAL, TRIVIAL)
+
+    def test_identical_placeholders_are_not_a_proof_of_skip(self):
+        ctx = context()
+        for pair in ((q.CHole(), q.QId()), (q.TRUE, q.QHole()),
+                     (q.TRUE, q.QCase(q.TRUE, q.QHole(), q.QId()))):
+            with self.assertRaisesRegex(q.HoleError, 'placeholder'):
+                derive(ctx, 'skip', pair, pair)
 
     def test_loop_without_bound_function_under_loop_tot_is_a_hole(self):
         gen, prog, root = self.derive(q.Var('x'))
@@ -467,7 +503,8 @@ class SimulatorUnknownStateTests(unittest.TestCase):
         self.assertEqual(sim.records[8], {(): ({'x': 1}, None)})
         self.assertEqual(sim.events, {})
         states, _evo, probs = states_payload(sim, ctx, prog)
-        self.assertEqual(states['4'], {'a': 'mixed', 'b': 'mixed'})
+        for key in ('1', '4'):
+            self.assertEqual(states[key], {'a': 'unknown', 'b': 'unknown'})
         self.assertEqual(probs, {})
         types = session_types(ctx, prog, declare(ctx, ('EN', 'a', 'b')), sim=sim)
         self.assertEqual(types['check']['conservative'], 0)
@@ -1178,7 +1215,7 @@ class SessionAnalysisTests(unittest.TestCase):
         import sessions
         ctx = context(qubits=['a'], cvars={'m': 'bit', 'k': (0, 2)}, gates={'H': sp.Matrix([[1, 1], [1, -1]]) / sp.sqrt(2)},
                       meas={'M': [P0, P1]})
-        prog = q.parse_program('m := 1; k := 0; while m = 1 and k < 2 do H[a]; m := M[a]; k := k + 1 od')
+        prog = q.parse_program('m := 1;\nk := 0;\nwhile m = 1 and k < 2 do\nH[a];\nm := M[a];\nk := k + 1\nod')
 
         def late(*_):
             raise TimeoutError('the locus analysis did not return')
@@ -1319,6 +1356,266 @@ class ReviewOfDecember14Tests(unittest.TestCase):
         ctx = context(gates={'G': sp.diag(1, sp.exp(sp.I * t))}, preds={'P': plus * plus.H}, params=[t])
         root = derive(ctx, 'G[q]', (q.TRUE, q.QName('P')), (q.TRUE, q.QName('P')))
         self.assertIn('fails', q.summarize(root))
+
+
+
+class IntegerPowerTests(unittest.TestCase):
+    def test_nested_power_bases_remain_grouped_in_proof_text(self):
+        with_base = q.parse_expr('(2 ^ 3) ^ 2 = 64')
+        self.assertEqual(q.show(with_base), '(2<sup>3</sup>)<sup>2</sup> = 64')
+        self.assertEqual(q.show(with_base, False), '(2^(3))^(2) = 64')
+        self.assertEqual(qhlview._plain(q.show(with_base)), q.show(with_base, False))
+        self.assertEqual(qhlview._plain('U<sup>2<sup>2 − c</sup></sup>'), 'U^(2^(2 − c))')
+        self.assertEqual(q.show(q.Bin('^', q.Num(-2), q.Num(2))), '(-2)<sup>2</sup>')
+        self.assertEqual(q.show(q.parse_expr('2 ^ 3 ^ 2')), '2<sup>3<sup>2</sup></sup>')
+
+    def test_numpy_integer_cannot_wrap_a_predicate_argument(self):
+        ctx = context(preds={'A': lambda k: sp.eye(2) if k else sp.zeros(2), 'B': sp.zeros(2)})
+        arg = q.Bin('^', q.Num(np.int64(2)), q.Num(64))
+        self.assertEqual(q.ceval(arg, {}), 2 ** 64)
+        self.assertEqual(q.ceval(q.parse_expr('n ^ 64'), {'n': np.int64(2)}), 2 ** 64)
+        root = derive(ctx, 'skip', (q.TRUE, q.QName('A', (arg,))), (q.TRUE, q.QName('B')))
+        self.assertIn('fails', q.summarize(root))
+        for value in (False, 0.5, sp.Rational(1, 3)):
+            with self.assertRaises(TypeError):
+                q.Num(value)
+
+    def test_fractional_power_cannot_prove_the_wrong_branch(self):
+        ctx = context(cvars={'x': 'bit', 'i': 'bit'})
+        guard = '2 * 2 ^ (0-i) = 1'
+        prog = q.parse_program(f'if {guard} then x := 1 else x := 0 fi')
+        with self.assertRaisesRegex(q.HoleError, 'nonnegative'):
+            q.Generator(ctx).generate(prog, TRIVIAL, (q.parse_expr('x = 0'), q.QId()))
+        with self.assertRaisesRegex(q.HoleError, 'nonnegative'):
+            q.ceval(prog.b, {'i': 1})
+        # An impossible equality in the *integer* abstraction used to justify its own encoding.
+        self.assertEqual(q.check_classical(ctx, prog.b, q.FALSE)[0], 'hole')
+        self.assertEqual(q.check_classical(ctx, q.TRUE, q.Not(prog.b))[0], 'hole')
+        self.assertNotEqual(q._state_possible(ctx, prog.b, {'i': 1})[0], 'no')
+
+    def test_hidden_negative_exponents_and_nested_powers(self):
+        ctx = context(cvars={'i': 'bit'})
+        for source in ['if false then x := 2 ^ (0-i) else skip fi', 'x := 2 ^ (2 ^ (0-i))',
+                       'q[2 ^ (0-i)] := |0>', 'G(2 ^ (0-i))[q]']:
+            with self.subTest(source=source), self.assertRaisesRegex(q.HoleError, 'nonnegative'):
+                derive(ctx, source, TRIVIAL, TRIVIAL)
+        with self.assertRaisesRegex(q.HoleError, 'nonnegative'):
+            derive(ctx, 'skip', (q.TRUE, q.QName('A', (q.parse_expr('2 ^ (0-i)'),))), TRIVIAL)
+        with self.assertRaisesRegex(q.HoleError, 'nonnegative'):
+            derive(ctx, 'skip', TRIVIAL, (q.parse_expr('2 ^ (0-i) > 0'), q.QId()))
+
+    def test_exact_case_split_and_unresolved_exponent(self):
+        ctx = context(cvars={'i': 'bit', 'n': 'nat'})
+        for expr in ['2 ^ (2 ^ i) <= 4', '2 ^ monus(0,i) = 1']:
+            self.assertEqual(q.check_classical(ctx, q.TRUE, q.parse_expr(expr))[0], 'proved')
+        self.assertEqual(q.check_classical(ctx, q.TRUE, q.parse_expr('2 ^ n = 2 ^ n'))[0], 'hole')
+
+
+class DisplaySoundnessTests(unittest.TestCase):
+    cx = sp.Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]])
+    plus = sp.Matrix([1, 1]) / sp.sqrt(2)
+    zero = sp.Matrix([1, 0])
+
+    def test_prime_in_fixed_target_must_not_hide_an_alias(self):
+        ctx = context(qubits=["q'[0]", "q'[1]"], cvars={'x': 'bit'})
+        d = q.Dist(q.parse_program("U[q'[0], q'[x]]").qs)
+        self.assertFalse(q.ceval(d, {'x': 0}))
+        self.assertIn('fails', q.summarize(derive(ctx, 'skip', TRIVIAL, (d, q.QId()))))
+        for fixed in ["q'[0]", "q'[1]", "q'", "q'[01]", "q'[-1]"]:
+            for pair in [(fixed, d.qs[1]), (d.qs[1], fixed)]:
+                cond = q.Dist(pair)
+                for x in (0, 1):
+                    expected = q.ceval(cond, {'x': x})
+                    self.assertEqual(q.ceval(q.csimp(cond), {'x': x}), expected)
+                    status = q.check_classical(ctx, q.parse_expr(f'x = {x}'), cond)[0]
+                    self.assertEqual(status, 'proved' if expected else 'fails')
+
+    def test_formula_shows_targets_and_substitutions(self):
+        P = q.QName('P')
+        m = q.MSum('M', (q.QRef('q', q.Var('x')),), ((0, P), (1, P)))
+        self.assertIn('M_0[q[x]]†', q.qshow(m, False))
+        marked = q.qsubst(m, 'x', q.Mark(q.Num(0), 'sb'))
+        self.assertIn('q[<span class="sb">0</span>]', q.qshow(marked))
+        for op in (lambda t: q.FU('X', (t,), P), lambda t: q.MSum('M', (t,), m.branches)):
+            self.assertNotEqual(q.qshow(op('a')), q.qshow(op('b')))
+
+    def test_colliding_viewer_rows_do_not_overwrite_states(self):
+        ctx = context(gates={'X': X})
+        source = 'X[q]; X[q]'
+        p = q.parse_program(source)
+        g = q.Generator(ctx)
+        root = g.generate(p, TRIVIAL, TRIVIAL)
+        sim = Simulator(ctx, names=[])
+        sim.run(p, {}, self.zero)
+        with self.assertRaisesRegex(ValueError, 'separate line'):
+            states_payload(sim, ctx, p)
+        with self.assertRaisesRegex(ValueError, 'separate line'):
+            q.payload(g, root, p, source, 'two X gates')
+        for s in (source, 'if true then\nskip\nelse\nskip fi', 'while false do skip\nod'):
+            with self.assertRaisesRegex(ValueError, 'separate line'):
+                session_types(ctx, q.parse_program(s), declare(ctx, ('Nor', {'q': 0})))
+        p = q.parse_program('X[q];\nX[q]')
+        sim = Simulator(ctx, names=[('|0⟩', self.zero), ('|1⟩', sp.Matrix([0, 1]))])
+        sim.run(p, {}, self.zero)
+        states, _, _ = states_payload(sim, ctx, p)
+        self.assertEqual([states[k]['q'] for k in ('1', '2', 'post')], ['|1⟩', '|0⟩', '|0⟩'])
+
+    def test_overwriting_a_measurement_index_joins_reasons(self):
+        ctx = context(qubits=['a', 'q[0]', 'q[1]', 'b'], cvars={'m': (0, 1)}, meas={'M': [P0, P1]})
+        p = q.parse_program('m := M[a];\nm := M[q[m]]')
+        pre = declare(ctx, ('Had', {'a': 0, 'q[0]': 0}), ('EN', 'q[1]', 'b'))
+        sim = Simulator(ctx, names=[])
+        bell = sp.Matrix([1, 0, 0, 1]) / sp.sqrt(2)
+        sim.run(p, {}, sp.kronecker_product(self.plus, self.plus, bell))
+        t = session_types(ctx, p, pre, sim=sim)
+        for row in [t['rows']['2'], *t.get('byEnv', {}).get('2', [])]:
+            self.assertIn([['q[1]', 'b'], 'EN', None], row['gamma'])
+            self.assertEqual(row['rule'], ['Join'])
+            self.assertNotIn('split', row)
+
+    def test_measurement_alternatives_join_within_one_pass(self):
+        ctx = context(qubits=['c', 'a', 'b'], cvars={'x': (0, 1)}, meas={'M': [P0, P1]},
+                      gates={'U': lambda x: self.cx if x else sp.eye(4)})
+        p = q.parse_program('x := M[c];\nU(x)[a,b]')
+        pre = declare(ctx, ('Had', {'c': 0, 'a': 0}), ('Nor', {'b': 0}))
+        sim = Simulator(ctx, names=[])
+        sim.run(p, {'x': None}, sp.kronecker_product(self.plus, self.plus, self.zero))
+        for run in (None, sim):
+            t = session_types(ctx, p, pre, sim=run)
+            merged = [['a', 'b'], 'EN', None]
+            self.assertIn(merged, t['rows']['2']['gamma'])
+            self.assertNotIn('env', t['rows']['2'])
+            self.assertEqual(t['rows']['2']['rule'], ['Join'])
+            by_x = {r['env']['x']: r['gamma'] for r in t['byEnv']['2']}
+            self.assertNotIn(merged, by_x[0])
+            self.assertIn(merged, by_x[1])
+
+    def test_header_and_body_retain_first_round(self):
+        ctx = context(cvars={'i': (0, 2)}, gates={'X': X})
+        p = q.parse_program('i := 0;\nwhile i < 2 do\nX[q];\ni := i + 1\nod')
+        t = session_types(ctx, p, declare(ctx, ('Nor', {'q': 0})))
+        self.assertEqual(t['rows']['2']['env'], {'i': 0})
+        self.assertEqual(t['rows']['3']['env'], {'i': 0})
+        self.assertEqual(t['rows']['5']['env'], {'i': 2})
+
+    def test_factor_selection_respects_joint_amplitude_normalization(self):
+        a, b = sp.symbols('a b', real=True)
+        ctx = context(qubits=['q', 'r'], params=[a, b], normalized=[(a, b)])
+        sim = Simulator(ctx, names=[])
+        for sample in sim.samples:
+            self.assertAlmostEqual(sample[a] ** 2 + sample[b] ** 2, 1)
+        p = q.parse_program('skip')
+        sim.run(p, {}, sp.Matrix([a ** 2 + b ** 2 - 1, 0, 1, 0]))
+        self.assertEqual(states_payload(sim, ctx, p)[0]['post']['r'], '|0⟩')
+
+    def test_display_cannot_infer_states_from_zero_samples(self):
+        from sessions import Typer
+        ctx = context(cvars={'m': 'bit'}, meas={'M': [P0, P1]})
+        names = [('|0⟩', self.zero), ('|1⟩', sp.Matrix([0, 1]))]
+        for count in [0, -1, False, 0.5]:
+            with self.assertRaisesRegex(ValueError, 'positive integer'):
+                Simulator(ctx, names, samples=count)
+            with self.assertRaisesRegex(ValueError, 'positive integer'):
+                Typer(ctx, declare(ctx, ('Nor', {'q': 1})), samples=count)
+        sim = Simulator(ctx, names, samples=1)
+        p = q.parse_program('m := M[q]')
+        sim.run(p, {}, names[1][1])
+        states, _, probs = states_payload(sim, ctx, p)
+        self.assertEqual(states['pre']['q'], '|1⟩')
+        self.assertEqual(probs['1']['']['p'], ['0', '1'])
+
+    def test_symbolic_input_cannot_silently_choose_a_classical_branch(self):
+        j = sp.Symbol('j', integer=True)
+        ctx = context(cvars={'j': 'bit'}, gates={'X': X, 'U': lambda n: X if n == 0 else sp.eye(2)})
+        for source in ('if j = 0 then\nX[q]\nelse\nskip\nfi', 'while j != 0 do\nskip\nod', 'U(j)[q]'):
+            sim = Simulator(ctx, names=[], inputs={'j': j})
+            with self.assertRaisesRegex(q.HoleError, 'j needs a concrete integer'):
+                sim.run(q.parse_program(source), {'j': j}, self.zero)
+
+    def test_qubit_name_cannot_overwrite_outcome_history(self):
+        for name in ('m', 'label', 'path', 'env', 'branches'):
+            ctx = context(qubits=[name], cvars={'x': 'bit'}, meas={'M': [P0, P1]})
+            prog = q.parse_program(f'x := M[{name}]')
+            sim = Simulator(ctx, names=[])
+            sim.run(prog, {}, self.zero)
+            states, evo, _ = states_payload(sim, ctx, prog)
+            branch = states['post']['branches'][0]
+            self.assertEqual((branch['path'], branch['m']), ('1:x=0', 0))
+            self.assertEqual(branch['@' + name], '|0⟩')
+            self.assertIn(f'{name} : |0⟩', evo['1'])
+
+    def test_reused_simulator_shows_only_the_latest_execution(self):
+        ctx = context(cvars={'j': 'bit'}, gates={'X': X})
+        p = q.parse_program('if j = 0 then\nX[q]\nelse\nskip\nfi')
+        sim = Simulator(ctx, names=[])
+        for j in (1, 0):
+            sim.run(p, {'j': j}, self.zero)
+            states, _, _ = states_payload(sim, ctx, p)
+            self.assertEqual(states['post']['q'], f'|{1 - j}⟩')
+            self.assertNotIn('2' if j else '4', states)
+
+    def test_reasons_distinguish_input_phase_and_measurement_output(self):
+        h = sp.Matrix([[1, 1], [1, -1]]) / sp.sqrt(2)
+        ctx = context(gates={'U': h * sp.diag(1, -sp.I)}, cvars={'x': 'bit'}, meas={'M': [P0 * h, P1 * h]})
+        prog = q.parse_program('U[q];\nx := M[q]')
+        rows = session_types(ctx, prog, declare(ctx, ('Had', {'q': sp.Rational(1, 4)})))['rows']
+        self.assertEqual(rows['1']['gamma'], [[['q'], 'Nor', '0']])
+        self.assertIn('relative phase of the first row', rows['1']['why'][0])
+        self.assertIn('basis output', rows['2']['why'][0])
+        self.assertNotIn('measured in the computational basis', rows['2']['why'][0])
+
+    def test_sampled_factors_must_not_cancel_on_live_inputs(self):
+        ctx = context(qubits=['a', 'b'], cvars={'j': 'bit'})
+        j = sp.Symbol('j', real=True)
+        sim = Simulator(ctx, names=[], inputs={'j': j})
+        v = sp.kronecker_product(self.zero, sp.Matrix([j / sp.sqrt(2), 1 - j - j / sp.sqrt(2)]))
+        p = q.parse_program('skip')
+        sim.run(p, {'j': j}, v)
+        states, _, _ = states_payload(sim, ctx, p)
+        for k in (0, 1):
+            a, b = sim._factor(v, ['a'])
+            self.assertNotEqual(a[0].subs(j, k), 0)
+            self.assertEqual(a[1].subs(j, k), 0)
+            self.assertNotEqual(b.subs(j, k), sp.zeros(2, 1))
+        self.assertNotIn('1 - j|0⟩', states['post']['a'])
+        self.assertEqual(sim._basis(sp.Matrix([1 - j, j]), 1), '(1 - j)|0⟩ + j|1⟩')
+
+    def test_bell_resets_do_not_claim_each_locus_is_mixed(self):
+        ctx = context(qubits=['a', 'b'])
+        p = q.parse_program('a := |0>;\nb := |0>')
+        sim = Simulator(ctx, names=[('|0⟩', self.zero)])
+        sim.run(p, {}, (sp.eye(4)[:, 0] + sp.eye(4)[:, 3]) / sp.sqrt(2))
+        states, evo, _ = states_payload(sim, ctx, p)
+        for key in ('1', '2', 'post'):
+            self.assertEqual(states[key], {'a': 'unknown', 'b': 'unknown'})
+        self.assertNotIn('mixed', str(evo))
+        t = session_types(ctx, p, declare(ctx, ('EN', 'a', 'b')), sim=sim)
+        self.assertTrue(all(entry[1] == 'Nor' for entry in t['rows']['post']['gamma']))
+
+    def test_repeated_identical_classical_keys_keep_separate_visits(self):
+        ctx = context(gates={'X': X})
+        p = q.parse_program('while true do\nX[q]\nod')
+        sim = Simulator(ctx, names=[('|0⟩', self.zero), ('|1⟩', sp.Matrix([0, 1]))], max_iters=2)
+        sim.run(p, {}, self.zero)
+        states, _, _ = states_payload(sim, ctx, p)
+        self.assertEqual([r['q'] for r in states['byEnv']['2']], ['|1⟩', '|0⟩', '|1⟩'])
+
+    def test_ghz_relative_phase_survives_export(self):
+        ctx = context(qubits=['a', 'b', 'c'], gates={'CX': self.cx, 'Z': sp.diag(1, -1),
+                      'H': sp.Matrix([[1, 1], [1, -1]]) / sp.sqrt(2)})
+        p = q.parse_program('H[a];\nCX[a,b];\nCX[a,c];\nZ[a]')
+        sim = Simulator(ctx, names=[('|0⟩', self.zero), ('|1⟩', sp.Matrix([0, 1]))])
+        sim.run(p, {}, sp.eye(8)[:, 0])
+        states, _, _ = states_payload(sim, ctx, p)
+        self.assertNotEqual(states['3'], states['4'])
+        self.assertEqual(states['4'], states['post'])
+        self.assertIn('− √(2)/2|111⟩', states['post']['a,b,c'])
+
+    def test_unequal_complex_amplitudes_survive_export(self):
+        ctx = context(qubits=['a', 'b', 'c'])
+        sim = Simulator(ctx, names=[('|0⟩', self.zero), ('|1⟩', sp.Matrix([0, 1]))])
+        v = sp.eye(8)[:, 0] + 2 * sp.I * sp.eye(8)[:, 7]
+        self.assertEqual(sim.show_group(v, ctx.qubits), '|000⟩ + 2·i|111⟩')
 
 
 if __name__ == '__main__':

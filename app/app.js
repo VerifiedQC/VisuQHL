@@ -195,7 +195,7 @@
   DEFS.gamma = !TY ? 'no loci or types for this example.'
     : `the type environment after each line. ${DEFS.session || ''} Each entry is a locus: its qubits, its type (` +
       ['Nor', 'Had', 'EN'].map((t) => `<span class="nm" data-def="type-${t}">${t}</span>`).join(', ').replace(/, (?=[^,]*$)/, ' or ') +
-      (G.states ? `) and, after ↦, the state it holds, ${esc(G.statesNote || 'computed by symbolic simulation')}.`
+      (G.states ? `) and, after ↦, the state it holds, ${esc(G.statesNote || 'computed by symbolic simulation')}. Factorization, names and probabilities use numerical samples and tolerances. Unknown means the simulator lost track of the state.`
         : `). The states are not shown${G.statesNote ? ` (${esc(G.statesNote)})` : ''}.`);
 
   /* ---------- Γ: loci, types and the example states ---------- */
@@ -211,13 +211,17 @@
   const missing = '<span class="warn" title="no example state given">–</span>';
   function stateOf(g, st) {
     if (!st) return null;
-    const key = g.join(',');
-    if (st[key] != null) return fmtState(st[key]);
-    /* a locus the states know by its parts (the rules merged qubits whose state factors): their product */
-    const parts = Object.keys(st).filter((k) => !NOT_QUBITS.includes(k) && k.split(',').every((q) => g.includes(q)));
-    const covered = parts.flatMap((k) => k.split(','));
+    const keys = Object.keys(st).filter((k) => !NOT_QUBITS.includes(k));
+    const name = (k) => k.replace(/^@/, '');  // escaped metadata names in simulate.group_key
+    const exact = keys.find((k) => name(k) === g.join(','));
+    if (exact != null) return fmtState(st[exact]);
+    const qubits = (k) => name(k).split(',');
+    const parts = keys.filter((k) => qubits(k).every((q) => g.includes(q)));
+    const covered = parts.flatMap(qubits);
     if (parts.length && covered.length === g.length && g.every((q) => covered.includes(q))) {
-      return parts.sort((a, b) => g.indexOf(a.split(',')[0]) - g.indexOf(b.split(',')[0])).map((k) => fmtState(st[k])).join(' ⊗ ');
+      // A product on (a,c) and (b) cannot be read positionally in the order a,b,c.
+      parts.sort((a, b) => g.indexOf(qubits(a)[0]) - g.indexOf(qubits(b)[0]));
+      return parts.map((k) => `(${fmtState(st[k])})<sub>${esc(name(k))}</sub>`).join(' ⊗ ');
     }
     return missing;
   }
@@ -239,18 +243,18 @@
     const coarse = coarseAt(key);
     if (!st || !st.branches) return gammaOf(gm, st, coarse);
     /* The data has one branch per outcome history that reaches the line (label: the outcomes in order, e.g. m=1, m=0).
-       Here histories whose loci and states read the same share one row. A row is labelled by the last outcome of
+       Histories can share a row only for the same final outcome and the same displayed state. A row is labelled by the last outcome of
        its histories when they all end with the same one and no other row of the line ends with it (RUS's od: m=0 for
        every successful round, m=1 for the run that used up its rounds), else by its history's label or its histories'
        labels joined with " / ", so that no two rows of a line carry the same label.
-       Run mode keeps every history apart (byPath, routeOf, eventAt). */
+       Run mode keeps every history apart (stateAt, eventAt). */
     const rows = [];
+    const lastOf = (b) => (b.path ? b.path.split(' ').pop().split(':')[1] : b.label || '–');
     st.branches.forEach((b) => {
       const html = gammaOf(gm, b, coarse);
-      const row = rows.find((r) => r.html === html);
+      const row = rows.find((r) => r.html === html && lastOf(r.bs[0]) === lastOf(b));
       if (row) row.bs.push(b); else rows.push({ html, bs: [b] });
     });
-    const lastOf = (b) => (b.path ? b.path.split(' ').pop().split(':')[1] : b.label || '–');
     const short = rows.map(({ bs }) => { const lasts = [...new Set(bs.map(lastOf))]; return lasts.length === 1 ? lasts[0] : null; });
     return rows.map(({ html, bs }, i) => {
       const own = short[i] != null && short.filter((s) => s === short[i]).length === 1;
@@ -332,15 +336,11 @@
   function typesInfo(r, env) {
     if (!r || r.key == null) return null;
     const passes = env && r.line != null && TY && TY.byEnv ? TY.byEnv[String(r.line)] : null;
-    /* the pass of the run's classical state: no value contradicts it, most values agree, fewest are unknown in the run */
-    let p = null, best = null;
-    (passes || []).forEach((e) => {
-      const xs = Object.keys(e.env);
-      if (xs.some((x) => env[x] != null && env[x] !== e.env[x])) return;
-      const score = [xs.filter((x) => env[x] === e.env[x]).length, -xs.filter((x) => env[x] == null).length];
-      if (!best || score[0] > best[0] || (score[0] === best[0] && score[1] > best[1])) { p = e; best = score; }
-    });
-    return p || TROWS[r.key] || null;
+    if (!passes) return TROWS[r.key] || null;
+    // The analysis tracks exactly the bounded variables already assigned on this path.
+    // A key missing a written variable may describe a different branch.
+    return passes.find((e) => Object.keys(e.env).length === run.tracked.size &&
+      Object.keys(e.env).every((x) => run.tracked.has(x) && env[x] === e.env[x])) || null;
   }
   const rulesOf = (inf) => (inf && inf.rule ? inf.rule.filter((x, k, a) => a.indexOf(x) === k) : []);
   /* the definition behind a tag, registered under a name of its own: the reasons, then the rules with their text */
@@ -417,7 +417,8 @@
     if (r.spec === 'pre') QS.forEach((q) => { out += `<text class="wlab" x="${wx(q) + 5}" y="${H / 2 - 4}">${q}</text>`; });
     if (gate) {
       /* a gate on q[l]: dashed over every qubit it may act on; during a run, solid on the ones it does */
-      const here = gate.dyn && running && run.row === i ? resolveQs(gate, run.env) : null;
+      const here = gate.dyn && running && run.row === i
+        ? resolveQs(gate, gate.kind === 'measure' ? run.beforeMeasurement : run.env) : null;
       const xs = (here || gate.may || gate.qs).map(wx);
       const lo = Math.min(...xs) - 15;
       const hi = Math.max(...xs) + 15;
@@ -483,29 +484,49 @@
   /* ---------- run (classical semantics from the program; quantum states from the example) ---------- */
   /* Reading a variable that has no value throws Unset: the run stops there (runStep) and names the variable, where JS
      would coerce null and take a branch (0 < null is false, null < 3 is true). */
-  class Unset extends Error {
+  class RunError extends Error {}
+  class Unset extends RunError {
     constructor(x) { super(`${x} has no value`); this.x = x; }
+  }
+  function exactInt(x) {
+    if (!Number.isSafeInteger(x)) throw new RunError('integer outside the exact range of Run');
+    return x;
   }
   function ceval(e, env) {
     switch (e.t) {
-      case 'num': return e.v;
+      case 'num': return exactInt(e.v);
       case 'bool': return e.v;
-      case 'var': if (env[e.n] == null) throw new Unset(e.n); return env[e.n];
+      case 'var': if (env[e.n] == null) throw new Unset(e.n); return exactInt(env[e.n]);
       case 'not': return !ceval(e.e, env);
-      case 'monus': return Math.max(ceval(e.l, env) - ceval(e.r, env), 0);
+      case 'monus': return exactInt(Math.max(ceval(e.l, env) - ceval(e.r, env), 0));
       default: {
         const a = ceval(e.l, env);
         const b = ceval(e.r, env);
-        return {
-          '+': a + b, '-': a - b, '*': a * b, '^': a ** b, '=': a === b, '!=': a !== b, '<': a < b, '<=': a <= b,
-          '>': a > b, '>=': a >= b, and: a && b, or: a || b,
-        }[e.op];
+        switch (e.op) {
+          case '+': return exactInt(a + b);
+          case '-': return exactInt(a - b);
+          case '*': return exactInt(a * b);
+          case '^': {
+            if (b < 0 || (Math.abs(a) > 1 && b > 52)) throw new RunError('power outside the exact range of Run');
+            if (Math.abs(a) <= 1) return b === 0 ? 1 : a === -1 && b % 2 === 0 ? 1 : a;
+            return exactInt(Number(BigInt(a) ** BigInt(b)));
+          }
+          case '=': return a === b;
+          case '!=': return a !== b;
+          case '<': return a < b;
+          case '<=': return a <= b;
+          case '>': return a > b;
+          case '>=': return a >= b;
+          case 'and': return a && b;
+          case 'or': return a || b;
+          default: throw new RunError('unsupported expression');
+        }
       }
     }
   }
   /* for drawing: null where a variable has no value */
   function cevalOr(e, env) {
-    try { return ceval(e, env); } catch (err) { if (err instanceof Unset) return null; throw err; }
+    try { return ceval(e, env); } catch (err) { if (err instanceof RunError) return null; throw err; }
   }
   /* compile the program to instructions: {stmt, next} or branch nodes */
   const INSTR = [];
@@ -514,10 +535,9 @@
     if (s.kind === 'while') {
       const head = INSTR.length;
       INSTR.push(null);
-      const end = INSTR.length;
-      INSTR.push({ row: rowOfLine[s.end], kind: 'end', next });
       const body = compile(s.body, head);
-      INSTR[head] = { row: rowOfLine[s.line], kind: 'test', cond: s.cond, yes: body, no: end };
+      // The header is typed under the true guard. Its false branch has the exit row's Γ.
+      INSTR[head] = { row: rowOfLine[s.line], exit: rowOfLine[s.end], kind: 'test', cond: s.cond, yes: body, no: next };
       return head;
     }
     if (s.kind === 'if') {
@@ -535,8 +555,8 @@
   const ENTRY = compile(G.program, POST);
   /* The values the run starts from. An input, a variable that the program reads before assigning it (RUS's bound N)
      or that only the specification mentions, takes the value the generator fixed for the simulation, so that the
-     precomputed states (byEnv, routeOf) belong to this run: the run defaults G.run, else, for a variable the program
-     never assigns, the value that every pass in states.byEnv has (QPE's x, fixed in the simulation). N falls back to 3.
+     precomputed states (stateAt) belong to this run: the run defaults G.run, else, for a variable the program
+     never assigns, the value that every pass in states.byEnv has (QPE's x, fixed in the simulation).
      Every other variable starts without a value; a loop counter is assigned before it is read, so it needs none. */
   const ASSIGNED = new Set();
   (function walk(s) {
@@ -545,7 +565,6 @@
   })(G.program);
   const RUN_IN = {};
   (function () {
-    if ('N' in G.cvars) RUN_IN.N = 3;
     const passes = Object.values(STATES.byEnv || {}).flat();
     Object.keys(G.cvars).filter((x) => !ASSIGNED.has(x) && passes.length).forEach((x) => {
       const vs = [...new Set(passes.map((p) => p.env[x]))];
@@ -558,57 +577,30 @@
   function runReset() {
     const env = {};
     Object.keys(G.cvars).forEach((v) => { env[v] = v in RUN_IN ? RUN_IN[v] : null; });
-    /* unset: the variable whose missing value stopped the run. path: the outcomes taken so far, one "line:x=outcome"
+    /* stopped: reason the run stopped. path: the outcomes taken so far, one "line:x=outcome"
        per measurement, in order (the simulation's path keys, generator/simulate.py). probs: factor -> how often. */
-    run = { pc: ENTRY, row: 0, env, q: Object.assign({}, STATES.pre || {}), probs: {}, path: [], done: false, unset: null };
+    run = { pc: ENTRY, row: 0, env, q: Object.assign({}, STATES.pre || {}), probs: {}, path: [], visits: new Map(), tracked: new Set(), done: false, stopped: null };
   }
   const nextInstr = () => (run.pc === POST ? null : INSTR[run.pc]);
   const pathKey = () => run.path.join(' ');
-  /* Of the entries recorded at a line, the one for the run's history: the same path, else the one whose path is the
-     longest tail of the run's (a later pass through a loop that the Γ column, showing the first pass, shares the
-     last outcomes with), else the first. */
-  function byPath(cands) {
-    const key = pathKey();
-    const mine = run.path;
-    let best = null;
-    let bestN = -1;
-    cands.forEach((c) => {
-      const p = c.path ? c.path.split(' ') : [];
-      let n = 0;
-      if ((c.path || '') === key) n = Infinity;
-      else while (n < p.length && n < mine.length && p[p.length - 1 - n] === mine[mine.length - 1 - n]) n++;
-      if (n > bestN) { best = c; bestN = n; }
-    });
-    return best;
-  }
-  /* a later pass through a loop can show a different state (states.byEnv lists them by their classical
-     values and outcome history); pick the one that matches the run */
-  function byEnv(line) {
-    const rows = STATES.byEnv && STATES.byEnv[String(line)];
-    /* a variable the run has no value for (an input bit that stays symbolic, such as j₁ in the QFT) matches any value */
-    const r = rows && byPath(rows.filter((row) => Object.keys(row.env).every((x) => run.env[x] == null || run.env[x] === row.env[x])));
-    return r ? qubitPart(r) : null;
-  }
-  /* The state after a quantum line in the run's pass. Where states.byEnv lists the passes of the line, it is that
-     pass's own entry, or null when the list has none: the run has gone past the passes the simulation unrolled
-     (generator/simulate.py, max_iters), and no other pass's state may stand in for it. Where the list has no entry for
-     the line (every pass the simulation ran shows the same state, or the line runs once), it is the line's entry in
-     the states, for the run's outcome history (routeOf). */
+  /* A line can be visited repeatedly even with identical classical values. Only the exact
+     history and visit number identify its state. Do not reuse a state beyond the simulation. */
   function stateAt(line) {
-    if (STATES.byEnv && STATES.byEnv[String(line)]) return byEnv(line);
-    return qubitPart(routeOf(STATES[String(line)]));
-  }
-  /* after a measurement the states are recorded per outcome history ("m=1, m=0"); pick the run's. A branch fits when
-     the last outcome its path gives each variable is the run's value of it. */
-  function routeOf(st) {
-    if (!st || !st.branches) return st;
-    const fits = (b) => {
-      const last = {};
-      (b.path ? b.path.split(' ') : []).forEach((step) => { const [x, v] = step.split(':')[1].split('='); last[x] = v; });
-      return Object.keys(last).every((x) => run.env[x] == null || String(run.env[x]) === last[x]);
-    };
-    const exact = st.branches.find((b) => (b.path || '') === pathKey());
-    return exact || byPath(st.branches.filter(fits));
+    const path = pathKey();
+    const key = line + ':' + path;
+    const visit = run.visits.get(key) || 0;
+    run.visits.set(key, visit + 1);
+    const rows = STATES.byEnv && STATES.byEnv[String(line)];
+    if (rows) {
+      const r = rows.filter((row) => (row.path || '') === path)[visit];
+      if (!r || Object.keys(r.env).some((x) => run.env[x] != null && run.env[x] !== r.env[x])) return null;
+      return qubitPart(r);
+    }
+    const st = STATES[String(line)];
+    if (!st || visit) return null;
+    if (!st.branches) return path ? null : st;
+    const branch = st.branches.find((b) => (b.path || '') === path);
+    return branch ? qubitPart(branch) : null;
   }
   /* the measurement event the run is at: the simulation's record of this line reached along the run's outcomes so far
      (G.probs[line][history], generator/simulate.py), with the conditional probability of each outcome; null where the
@@ -618,32 +610,36 @@
     return (evs && evs[pathKey()]) || null;
   }
   function runStep(outcome) {
-    if (run.done || run.unset) return;
+    if (run.done || run.stopped) return;
     if (run.pc === POST) { run.row = ROWS.length - 1; run.done = true; selected = ROOT; render(); return; }
     const ins = INSTR[run.pc];
     if (ins.kind === 'measure' && outcome == null) return;
     try {
       runInstr(ins, outcome);
     } catch (err) {
-      if (!(err instanceof Unset)) throw err;
-      run.unset = err.x;  // the run stays at this instruction, and the run bar names the variable
+      if (!(err instanceof RunError)) throw err;
+      run.stopped = err.message;  // the run stays at this instruction, and the run bar names the variable
     }
     selected = ROWS[run.row].node || selected;
     render();
   }
-  /* one instruction; ceval throws before anything changes but the row */
+  /* one instruction; ceval throws before the run advances */
   function runInstr(ins, outcome) {
     if (ins.kind === 'test') {
-      run.row = ins.row;
-      run.pc = ceval(ins.cond, run.env) ? ins.yes : ins.no;
+      const take = ceval(ins.cond, run.env);
+      run.pc = take ? ins.yes : ins.no;
+      run.row = !take && ins.exit != null ? ins.exit : ins.row;
     } else {
-      run.row = ins.row;
       const s = ins.stmt;
       if (ins.kind === 'assign') run.env[s.x] = ceval(s.e, run.env);
+      if ((ins.kind === 'assign' || ins.kind === 'measure') && Array.isArray(G.cvars[s.x])) run.tracked.add(s.x);
+      run.row = ins.row;
       if (ins.kind === 'measure') {
         /* the factor is this event's probability of the outcome, given the outcomes before it ('?' if not simulated) */
         const ev = eventAt(s);
         const p = ev && ev.p[outcome] != null ? ev.p[outcome] : '?';
+        // A target such as q[m] is resolved before m receives the outcome.
+        run.beforeMeasurement = { ...run.env };
         run.env[s.x] = outcome;
         run.path.push(`${s.line}:${s.x}=${outcome}`);
         if (p !== '1') run.probs[p] = (run.probs[p] || 0) + 1;
@@ -653,6 +649,13 @@
       }
       run.pc = ins.next;
     }
+  }
+  function probabilityProduct(probs) {
+    const factors = Object.entries(probs);
+    return factors.map(([p, count]) => {
+      if (count > 1) return `(${p})<sup>${count}</sup>`;
+      return factors.length > 1 ? `(${p})` : p;
+    }).join('·') || '1';
   }
   /* The run row, shown in run mode only: the controls, then three labelled groups. Variables: the classical values.
      State: the loci of the current pass with their states. Probability: of the outcomes picked so far. */
@@ -670,7 +673,7 @@
     const ins = nextInstr();
     let ctl = '';
     if (run.done) ctl += '<span class="rdone">finished</span>';
-    else if (run.unset) ctl += `<span class="rdone">stopped: <b>${esc(run.unset)}</b> has no value</span>`;
+    else if (run.stopped) ctl += `<span class="rdone">stopped: ${esc(run.stopped)}</span>`;
     else if (ins && ins.kind === 'measure') {
       /* each outcome with its probability given the run's outcomes so far and this pass; one that cannot occur is off */
       const n = G.outcomes[ins.stmt.meas] || 2;
@@ -682,10 +685,10 @@
     } else ctl += '<button type="button" class="btn" data-run="step">next step ▸</button>';
     ctl += '<button type="button" class="btn" data-run="reset">restart</button>';
     const vars = Object.keys(run.env).map((v) => `${v} = ${val(run.env[v])}`).join(', ');
-    const probs = Object.entries(run.probs).map(([p, c]) => (c === 1 ? p : `(${p})<sup>${c}</sup>`)).join('·') || '1';
+    const probs = probabilityProduct(run.probs);
     const row = ROWS[run.row];
     const inf = typesInfo(row, run.env);  // a later pass through a loop has its own loci
-    const gm = inf && inf.gamma ? normGamma(inf.gamma) : row ? row.gamma : INIT_GAMMA;
+    const gm = inf && inf.gamma ? normGamma(inf.gamma) : [];
     /* a pass that the rules type differently from the one the Γ column shows gets its own tag here */
     const first = row ? TROWS[row.key] : null;
     const passTag = inf && first && inf !== first && !sameTyping(inf, first)
@@ -693,7 +696,7 @@
     const group = (label, html, cls) => `<span class="rg${cls ? ' ' + cls : ''}"><span class="rl">${label}</span><span class="rv m">${html}</span></span>`;
     /* a pass the simulation did not reach (run.q null, stateAt): the loci and types, which the rules give for every
        pass, without states, as for an example that is not simulated, and a note where the states would be */
-    const nosim = run.q ? '' : '<span class="nosim">not simulated for this pass</span>';
+    const nosim = !gm.length ? '<span class="nosim">type unavailable for this pass</span>' : run.q ? '' : '<span class="nosim">not simulated for this pass</span>';
     bar.innerHTML = `<span class="rctl">${ctl}</span>${group('Variables', vars || '–')}` +
       (TY ? group('State', gammaOf(gm, run.q) + nosim + passTag, 'rst') : '') + group('Probability', probs);
   }
@@ -705,8 +708,10 @@
   const SUBS = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', a: 'ₐ' };
   function plain(html) {
     return String(html)
-      .replace(/<sub>(.*?)<\/sub>/g, (_, t) => ([...t].every((c) => SUBS[c]) ? [...t].map((c) => SUBS[c]).join('') : '_' + t))
-      .replace(/<sup>(.*?)<\/sup>/g, '$1').replace(/<[^>]+>/g, '')
+      .replace(/<sub>([0-9a]+)<\/sub>/g, (_, t) => [...t].map((c) => SUBS[c]).join(''))
+      .replace(/<sup>†<\/sup>/g, '†')
+      .replace(/<sup>/g, '^(').replace(/<sub>/g, '_(').replace(/<\/su[bp]>/g, ')')
+      .replace(/<[^>]+>/g, '')
       .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;|&ensp;|&emsp;/g, ' ').replace(/&amp;/g, '&');
   }
   const xmlEsc = (s) => esc(s).replace(/"/g, '&quot;');
@@ -775,9 +780,12 @@
      become tspans. Labels on the same lane that would overlap are lifted one lane up. */
   function svgMath(html) {
     return String(html)
-      .replace(/<sub>(.*?)<\/sub>/g, (_, t) => `<tspan baseline-shift="sub" font-size="72%">${t}</tspan>`)
-      .replace(/<sup>(.*?)<\/sup>/g, (_, t) => `<tspan baseline-shift="super" font-size="72%">${t}</tspan>`)
-      .replace(/<(?!\/?tspan)[^>]*>/g, '')
+      // Translate tags separately so each level of U^(2^(n-c)) keeps its own shift.
+      .replace(/<[^>]+>/g, (tag) => {
+        if (tag === '<sub>') return '<tspan baseline-shift="sub" font-size="72%">';
+        if (tag === '<sup>') return '<tspan baseline-shift="super" font-size="72%">';
+        return tag === '</sub>' || tag === '</sup>' ? '</tspan>' : '';
+      })
       .replace(/&nbsp;|&ensp;|&emsp;/g, ' ');
   }
   const pairHTML = (p) => `(${foldHTML(p[0])}, ${foldHTML(p[1])})`;
@@ -790,7 +798,17 @@
   function labelLines(p) {
     const c = foldHTML(p[0]);
     const q = foldHTML(p[1]);
-    const parts = q.split(/ (?=\+ |<b>else<\/b> )/);
+    // Break only outside scripts. Splitting inside an exponent would move terms to the baseline.
+    let start = 0, depth = 0;
+    const parts = [];
+    for (const m of q.matchAll(/<\/?su[bp]>| (?=\+ |<b>else<\/b> )/g)) {
+      if (m[0] !== ' ') depth += m[0][1] === '/' ? -1 : 1;
+      else if (!depth) {
+        parts.push(q.slice(start, m.index));
+        start = m.index + 1;
+      }
+    }
+    parts.push(q.slice(start));
     const lines = [];
     let cur = '';
     parts.forEach((piece) => {
@@ -872,13 +890,20 @@
     /* without a derivation (a loop with no invariant) the routes are still drawn, just without assertions */
     const outs = s.outcomes && s.outcomes.length ? s.outcomes
       : Array.from({ length: (G.outcomes && G.outcomes[s.meas]) || 2 }, (_, i) => ({ m: i, assertion: null }));
-    const lane = Math.max(48, ...outs.map((o) => labW(o.assertion) + 22));
+    const captions = outs.map((o) => o.assertion || [`${s.x} = ${o.m}`, '']);
+    const lane = Math.max(48, ...captions.map((p) => labW(p) + 22));
     const L = hh + 14;
     /* the labels over the upper route and under the lower one belong to the block, so a region around it
        leaves room for them (ltop: how far the upper label reaches above the block's top) */
-    const below = Math.max(L + 13, L + 5 + Math.max(...outs.slice(1).map((o) => labH(o.assertion))));
+    const offsets = [-L];
+    let below = L + 13;
+    for (let i = 1; i < outs.length; i++) {
+      const offset = i === 1 ? L : below + 12;
+      offsets.push(offset);
+      below = Math.max(offset + 13, offset + 5 + labH(captions[i]));
+    }
     return {
-      w: 2 * hw + lane + 14, h: L + 13 + below, y: L + 13, top: L + 13, ltop: Math.min(0, 8 - labH(outs[0].assertion)), diamond: hh, routes: true,
+      w: 2 * hw + lane + 14, h: L + 13 + below, y: L + 13, top: L + 13, ltop: Math.min(0, 8 - labH(captions[0])), diamond: hh, routes: true,
       draw(x, y0, out) {
         const cx = x + hw;
         const cy = y0 + L + 13;
@@ -888,14 +913,18 @@
           `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${text}</text></g>`);
         outs.forEach((o, i) => {
           const up = i === 0;
-          const ly = up ? cy - L : cy + L;
-          const k = `m${Math.min(i, 1)}`;
-          out.push(`<g class="el" data-node="${s.node}"><path class="edge ${k}" d="M${cx} ${up ? cy - hh : cy + hh} V${ly} H${xj} V${up ? cy - 6 : cy + 6}" marker-end="url(#ar-${k})"/></g>`);
-          label(cx + 10, up ? ly - 5 : ly + 1.5 + labH(o.assertion), o.assertion, k, 'start');
+          const ly = cy + offsets[i];
+          const k = i < 2 ? `m${i}` : 'flow';
+          // Give each outcome a distinct lane and arrow, even when all post-states coincide.
+          const route = `M${cx} ${up ? cy - hh : cy + hh} V${ly} H${xj}`;
+          const path = i < 2 ? route + ` V${up ? cy - 6 : cy + 6}` : route;
+          if (i >= 2) out.push(`<path class="edge" d="M${xj} ${ly} V${cy + offsets[i - 1]}"/>`);
+          out.push(`<g class="el" data-node="${s.node}" data-outcome-index="${o.m}"><path class="edge ${k}" d="${path}" marker-end="url(#ar-${k})"/></g>`);
+          label(cx + 10, up ? ly - 5 : ly + 1.5 + labH(captions[i]), captions[i], k, 'start');
         });
         out.push(`<g class="el" data-node="${s.node}"><circle class="dot" cx="${xj}" cy="${cy}" r="4.5"/></g>`);
         out.push(`<path class="edge" d="M${xj + 4} ${cy} H${x + 2 * hw + lane + 14}"/>`);
-        ext(xj + 14, cy + L + 16);
+        ext(xj + 14, cy + below);
       },
     };
   }
@@ -1330,7 +1359,7 @@
     root.querySelectorAll('.sub').forEach((el) => {
       if (el.parentElement.closest('.sub.fold')) return;
       if (el.querySelector('.sb, .sbx')) return;  // keep a marked substitution visible
-      const t = el.textContent;
+      const t = plain(el.innerHTML);
       if (t.length <= FOLD) return;
       el.dataset.fk = t;
       if (openFolds.has(t)) {
