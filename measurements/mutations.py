@@ -27,8 +27,7 @@ body assigns.
     bound-constant-0             t replaced by 0
     bound-counter                t replaced by v, which grows instead of shrinking
     bound-minus-1                t replaced by t - 1
-    bound-missing                no bound function: a hole, since derivations are for total correctness (before the
-                                 generator change of run2 an outermost loop got Rule-Loop-par, partial correctness)
+    bound-missing                no bound function: a hole, since derivations are for total correctness
   intermediate assertion `assert P`, in the outline: precondition, assertions in program order, postcondition
     assert-next                  P replaced by the next assertion of the outline (P written one statement too early)
     assert-previous              P replaced by the previous assertion of the outline (written one statement too late)
@@ -44,8 +43,6 @@ Outcome of a run, from the marks of the whole derivation:
   hole only      no condition fails, and at least one condition or rule application is a hole
   passes all checks  every condition checked (in the numeric examples trotter, hubbardlcu, hubbardqsp: checked or
                  tested). A mutant that passes all checks is a finished proof only when no condition is tested.
-                 drive.log is the raw log; its run1 part printed this outcome as 'still a proof', and all.json was
-                 relabeled.
   tested only    an exact example with no fails and no holes, but a condition only tested on samples
   error          the generator stops with an exception (class and message recorded)
   timeout        the process is killed after --limit seconds (default 120)
@@ -63,12 +60,7 @@ run. --summarize DIR recomputes summary.json and tables.txt from DIR/all.json.
 Runs. --rerun OPERATORS (comma-separated) reruns, in DIR, the mutants of these operators only, together with the base
 derivations and the broken versions, and keeps every other record of DIR/all.json. Each record carries the run that
 produced it ('run' in all.json), and run-info.json lists the runs with their commit, uncommitted changes and the
-SHA-256 of the generator sources. run1 (2026-12-10) ran all mutants; run2 reran bound-missing after the generator made
-a loop without a bound function a hole (code before run2: an outermost loop got Rule-Loop-par); run3 reran
-inv-drop-conjunct-k, inv-weaken-conjunct-k, inv-shift-counter-quantum-1 and inv-classical-true, the operators of the 14
-errors of run1, after a qubit that does not exist in a compared classical state became a QubitRangeError that names the
-qubit, the formula or predicate, the classical values and the verification condition (before run3: a HoleError
-without these, or a ValueError from list.index in the numeric code and in the example script hubbardlcu.py).
+SHA-256 of the generator sources. The results of the paper come from one run of all mutants (run1).
 """
 import argparse
 import collections

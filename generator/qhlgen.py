@@ -1738,6 +1738,7 @@ def _simplify(x):
 
 # ---------------------------------------------------------------- legality of the named predicates, gates, measurements
 
+CONFIRM_DPS = 50  # significant digits of the second evaluation that confirms a sampled counterexample (_psd_counterexample)
 LEGAL_TOL = 1e-9  # relative tolerance of the floating-point tests of Hermiticity, positivity, A ≤ I, unitarity and completeness
 EXACT_PSD_DIM = 8  # a predicate with symbols gets the exact projector test up to this dimension; larger ones are sampled
 LEGAL_KINDS = ('predicate', 'gate', 'measurement')  # the kinds of Context.legal, in the order of matrix_notes
@@ -2701,11 +2702,18 @@ def _psd_counterexample(ctx, d):
     eigenvalues are computed once; no random value is drawn for it, so the stream of ctx.rng is as before.
 
     A value whose eigenvalues are not finite (a nan or an infinity at the point, e.g. 1/x near x = 0) raises HoleError:
-    a comparison with it would never fail, so it must not count as a pass."""
+    a comparison with it would never fail, so it must not count as a pass.
+
+    An eigenvalue below the tolerance is computed once more with CONFIRM_DPS significant digits, from the same
+    parameter values, and only a value that stays below the tolerance is returned. So a sum of large rotation angles
+    that cancels exactly, whose double-precision value has a rounding error far above the tolerance, is not reported."""
     syms = sorted(d.free_symbols, key=str)
     if not syms:
         import numpy as np
-        return '' if _lowest_eigenvalue(mpmath.matrix(np.array(d.evalf(), dtype=complex).tolist())) < -1e-9 else None
+        if _lowest_eigenvalue(mpmath.matrix(np.array(d.evalf(), dtype=complex).tolist())) >= -1e-9:
+            return None
+        with mpmath.workdps(CONFIRM_DPS):
+            return '' if _lowest_eigenvalue(mpmath.matrix(d.evalf(CONFIRM_DPS).tolist())) < -1e-9 else None
     f = sp.lambdify(syms, d, modules='mpmath')
     for _ in range(ctx.samples):
         vals = _param_values(syms, ctx.rng, ctx.normalized)
@@ -2714,7 +2722,9 @@ def _psd_counterexample(ctx, d):
             raise HoleError(f'the samples cannot respect the declared assumptions of {bad}')
         at = ', '.join(f'{s}={v:.3g}' if isinstance(v, float) else f'{s}={v:.2g}' for s, v in zip(syms, vals))
         if _lowest_eigenvalue(mpmath.matrix(f(*vals)), at) < -1e-9:
-            return at
+            with mpmath.workdps(CONFIRM_DPS):
+                if _lowest_eigenvalue(mpmath.matrix(f(*[mpmath.mpmathify(v) for v in vals])), at) < -1e-9:
+                    return at
     return None
 
 
@@ -2820,6 +2830,42 @@ class Generator:
         d = self.dist_node(lhs, rhs)
         return [self.entail(lhs, rhs, where=where)] + ([d] if d else [])
 
+    def range_cond(self, x, e, decided=None):
+        """The condition that the value of e lies in the declared range of x. The precondition of x := e and of a
+        measurement into x contains it, so a derivation also keeps x in its range in the classical states that a
+        premise admits and the program does not reach: every check assumes the declared ranges (Context.
+        domain_constraints), and the value analysis covers the reachable states only. A bound that the declared ranges
+        of the variables of e imply is left out, and so is the whole condition when both are implied. decided: the
+        result for the same e without display marks, so that the marked formula keeps the same bounds."""
+        d = self.ctx.domain(x)
+        lo, hi = ((0, 1) if d == 'bit' else (0, None) if d == 'nat' else tuple(d) if isinstance(d, (tuple, list))
+                  else (None, None))
+
+        def bounds(v):
+            return ([Bin('<=', Num(lo), v)] if lo is not None else []) + ([Bin('<=', v, Num(hi))] if hi is not None else [])
+
+        if decided is not None:
+            kept = conj_parts(decided)
+            return conj(*[csimp(b) for b, u in zip(bounds(e), bounds(unmark(e))) if csimp(u) in kept])
+        keep = []
+        for b in bounds(e):
+            b = csimp(b)
+            if b == TRUE:
+                continue
+            if b == FALSE:
+                return FALSE
+            try:
+                goal = to_z3(b, self.ctx.zvar)
+            except HoleError:  # a power whose exponent is not known to be small: keep the bound, a check decides it
+                keep.append(b)
+                continue
+            sol = z3.Solver()
+            sol.add(*self.ctx.domain_constraints(cfree(b)))
+            sol.add(z3.Not(goal))
+            if sol.check() != z3.unsat:
+                keep.append(b)
+        return conj(*keep)
+
     def mark(self, n, post, x, values, apply):
         """Display only: the same substitution once more with the inserted values wrapped in Mark('sb'), and
         the postcondition with x wrapped in Mark('sbx'). The derivation keeps the unmarked formulas."""
@@ -2862,9 +2908,11 @@ class Generator:
             ann = self.annotation(s)
             return self.node('Conseq', ann, s, post, self.conseq_kids(ann, post, f'after the assertion at line {s.line}'))
         if isinstance(s, Assign):
-            pre = (csubst(phi, s.x, s.e), qsubst(a, s.x, s.e))
+            rc = self.range_cond(s.x, s.e)
+            pre = (conj(csubst(phi, s.x, s.e), rc), qsubst(a, s.x, s.e))
             n = self.node('Ass', pre, s, post)
-            self.mark(n, post, s.x, [s.e], lambda v: (csubst(phi, s.x, v[0]), qsubst(a, s.x, v[0])))
+            self.mark(n, post, s.x, [s.e], lambda v: (conj(csubst(phi, s.x, v[0]), self.range_cond(s.x, v[0], rc)),
+                                                      qsubst(a, s.x, v[0])))
             return n
         if isinstance(s, Init):
             return self.node('Init', (phi, FB(s.q, a)), s, post)
@@ -2872,11 +2920,11 @@ class Generator:
             return self.node('Uni', (phi, FU(s.gate, s.qs, a, s.params)), s, post)
         if isinstance(s, Measure):
             outs = range(len(self.ctx.meas[s.meas]))
-            pre = (conj(*[csubst(phi, s.x, Num(i)) for i in outs]),
+            pre = (conj(*[csubst(phi, s.x, Num(i)) for i in outs], *[self.range_cond(s.x, Num(i)) for i in outs]),
                    MSum(s.meas, s.qs, tuple((i, qsubst(a, s.x, Num(i))) for i in outs)))
             n = self.node('MeasΣ', pre, s, post)
             self.mark(n, post, s.x, [Num(i) for i in outs],
-                      lambda v: (conj(*[csubst(phi, s.x, w) for w in v]), MSum(s.meas, s.qs, tuple((i, qsubst(a, s.x, w)) for i, w in zip(outs, v)))))
+                      lambda v: (conj(*[csubst(phi, s.x, w) for w in v], *[self.range_cond(s.x, Num(i)) for i in outs]), MSum(s.meas, s.qs, tuple((i, qsubst(a, s.x, w)) for i, w in zip(outs, v)))))
             return n
         if isinstance(s, Seq):
             return self.gen_seq(s, post, in_term=in_term)

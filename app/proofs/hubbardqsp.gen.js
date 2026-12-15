@@ -1228,7 +1228,7 @@
            "|0⟩<sub>a</sub> ⊗ |<span class=\"nm\" data-def=\"lev\">L</span><sub>c, i</sub><span class=\"nm\" data-def=\"net\">N</span><sub>c</sub><span class=\"nm\" data-def=\"psi\">ψ</span>⟩⟨⋯|"
           ],
           "post": [
-           "0 ≤ c + 1 ∧ c + 1 ≤ 1",
+           "0 ≤ c + 1 ∧ c + 1 ≤ 1 ∧ c + 1 ≤ 6",
            "|0⟩<sub>a</sub> ⊗ |<span class=\"nm\" data-def=\"net\">N</span><sub>c + 1</sub><span class=\"nm\" data-def=\"psi\">ψ</span>⟩⟨⋯|"
           ],
           "prog": "<b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>; i := i + 1</span> <b>od</b>",
@@ -1556,7 +1556,7 @@
                  "I"
                 ],
                 "rhs": [
-                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12",
+                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                  "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "lines": [],
@@ -1585,11 +1585,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12",
+                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                  "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "post": [
-                 "2 − (i + 1) &lt; z12",
+                 "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>",
@@ -1606,11 +1606,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
+                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
                    "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "2 − (i + 1) &lt; z12",
+                   "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                    "I"
                   ],
                   "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]",
@@ -1625,11 +1625,11 @@
                     "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 1 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
                      "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "2 − (i + 1) &lt; z12",
+                     "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]"
                     ],
                     "lines": [],
@@ -1642,7 +1642,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
                      ""
                     ],
                     "rhs": [
@@ -1658,11 +1658,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "2 − (i + 1) &lt; z12",
+                     "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]"
                     ],
                     "post": [
-                     "2 − (i + 1) &lt; z12",
+                     "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                      "I"
                     ],
                     "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]",
@@ -1679,11 +1679,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
+                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
                    "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "2 − (i + 1) &lt; z12",
+                   "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                    "I"
                   ],
                   "prog": "<b>skip</b>",
@@ -1695,14 +1695,14 @@
                     "id": "n202_ent",
                     "rule": "Conseq",
                     "status": "tested",
-                    "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 20 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
+                    "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 13 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
                      "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "2 − (i + 1) &lt; z12",
+                     "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                      "I"
                     ],
                     "lines": [],
@@ -1715,7 +1715,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
                      ""
                     ],
                     "rhs": [
@@ -1731,11 +1731,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "2 − (i + 1) &lt; z12",
+                     "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                      "I"
                     ],
                     "post": [
-                     "2 − (i + 1) &lt; z12",
+                     "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                      "I"
                     ],
                     "prog": "<b>skip</b>",
@@ -1754,7 +1754,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "2 − (i + 1) &lt; z12",
+                 "2 − (i + 1) &lt; z12 ∧ i + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
@@ -1767,7 +1767,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "2 − <span class=\"sb\">(i + 1)</span> &lt; z12",
+                  "2 − <span class=\"sb\">(i + 1)</span> &lt; z12 ∧ <span class=\"sb\">i + 1</span> ≤ 2",
                   "I"
                  ],
                  "post": [
@@ -1810,7 +1810,7 @@
              "|0⟩<sub>a</sub> ⊗ |<span class=\"nm\" data-def=\"lev\">L</span><sub>c, i</sub><span class=\"nm\" data-def=\"net\">N</span><sub>c</sub><span class=\"nm\" data-def=\"psi\">ψ</span>⟩⟨⋯|"
             ],
             "rhs": [
-             "0 ≤ c + 1 ∧ c + 1 ≤ 1",
+             "0 ≤ c + 1 ∧ c + 1 ≤ 1 ∧ c + 1 ≤ 6",
              "|0⟩<sub>a</sub> ⊗ |<span class=\"nm\" data-def=\"net\">N</span><sub>c + 1</sub><span class=\"nm\" data-def=\"psi\">ψ</span>⟩⟨⋯|"
             ],
             "lines": [],
@@ -1824,7 +1824,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ c + 1 ∧ c + 1 ≤ 1",
+           "0 ≤ c + 1 ∧ c + 1 ≤ 1 ∧ c + 1 ≤ 6",
            "|0⟩<sub>a</sub> ⊗ |<span class=\"nm\" data-def=\"net\">N</span><sub>c + 1</sub><span class=\"nm\" data-def=\"psi\">ψ</span>⟩⟨⋯|"
           ],
           "post": [
@@ -1837,7 +1837,7 @@
           ],
           "marks": {
            "pre": [
-            "0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 1",
+            "0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 1 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
             "|0⟩<sub>a</sub> ⊗ |<span class=\"nm\" data-def=\"net\">N</span><sub><span class=\"sb\">c + 1</span></sub><span class=\"nm\" data-def=\"psi\">ψ</span>⟩⟨⋯|"
            ],
            "post": [
@@ -1887,7 +1887,7 @@
            "I"
           ],
           "rhs": [
-           "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+           "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
            "I"
           ],
           "lines": [],
@@ -1899,11 +1899,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+           "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
            "I"
           ],
           "post": [
-           "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+           "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
            "I"
           ],
           "prog": "i := 0",
@@ -1912,11 +1912,11 @@
           ],
           "marks": {
            "pre": [
-            "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+            "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
             "I"
            ],
            "post": [
-            "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+            "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
             "I"
            ],
            "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">i</span>]"
@@ -1929,11 +1929,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+           "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
            "I"
           ],
           "post": [
-           "1 − (c + 1) &lt; z13",
+           "1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
            "I"
           ],
           "prog": "<b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>; i := i + 1</span> <b>od</b>",
@@ -1953,11 +1953,11 @@
             "status": "rule",
             "note": "",
             "pre": [
-             "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+             "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
              "I"
             ],
             "post": [
-             "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ ¬(i &lt; 2)",
+             "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∧ ¬(i &lt; 2)",
              "I"
             ],
             "prog": "<b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>; i := i + 1</span> <b>od</b>",
@@ -1977,11 +1977,11 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ i &lt; 2",
+               "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∧ i &lt; 2",
                "I"
               ],
               "post": [
-               "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+               "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                "I"
               ],
               "prog": "<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>; i := i + 1",
@@ -2000,11 +2000,11 @@
                 "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 2 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ i &lt; 2",
+                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∧ i &lt; 2",
                  "I"
                 ],
                 "rhs": [
-                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                  "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "lines": [],
@@ -2017,7 +2017,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ i &lt; 2",
+                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∧ i &lt; 2",
                  ""
                 ],
                 "rhs": [
@@ -2033,11 +2033,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                  "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "post": [
-                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>",
@@ -2054,11 +2054,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
+                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
                    "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                   "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                    "I"
                   ],
                   "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]",
@@ -2073,11 +2073,11 @@
                     "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 1 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
                      "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]"
                     ],
                     "lines": [],
@@ -2090,7 +2090,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
                      ""
                     ],
                     "rhs": [
@@ -2106,11 +2106,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]"
                     ],
                     "post": [
-                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                      "I"
                     ],
                     "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]",
@@ -2127,11 +2127,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
+                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
                    "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                   "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                    "I"
                   ],
                   "prog": "<b>skip</b>",
@@ -2146,11 +2146,11 @@
                     "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 1 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
                      "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                      "I"
                     ],
                     "lines": [],
@@ -2163,7 +2163,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
                      ""
                     ],
                     "rhs": [
@@ -2179,11 +2179,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                      "I"
                     ],
                     "post": [
-                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                     "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                      "I"
                     ],
                     "prog": "<b>skip</b>",
@@ -2202,11 +2202,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "i := i + 1",
@@ -2215,11 +2215,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ <span class=\"sb\">i + 1</span> ∧ <span class=\"sb\">i + 1</span> ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                  "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ <span class=\"sb\">i + 1</span> ∧ <span class=\"sb\">i + 1</span> ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+                  "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">i + 1</span>/<span class=\"sbx\">i</span>]"
@@ -2234,7 +2234,7 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ i &lt; 2 ∧ 2 − i = z14",
+               "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∧ i &lt; 2 ∧ 2 − i = z14",
                "I"
               ],
               "post": [
@@ -2257,11 +2257,11 @@
                 "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 2 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ i &lt; 2 ∧ 2 − i = z14",
+                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∧ i &lt; 2 ∧ 2 − i = z14",
                  "I"
                 ],
                 "rhs": [
-                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14",
+                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                  "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "lines": [],
@@ -2274,7 +2274,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ i &lt; 2 ∧ 2 − i = z14",
+                 "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∧ i &lt; 2 ∧ 2 − i = z14",
                  ""
                 ],
                 "rhs": [
@@ -2290,11 +2290,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14",
+                 "(i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                  "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "post": [
-                 "2 − (i + 1) &lt; z14",
+                 "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>",
@@ -2311,11 +2311,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
+                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
                    "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "2 − (i + 1) &lt; z14",
+                   "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                    "I"
                   ],
                   "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]",
@@ -2330,11 +2330,11 @@
                     "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 1 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
                      "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "2 − (i + 1) &lt; z14",
+                     "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]"
                     ],
                     "lines": [],
@@ -2347,7 +2347,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2) ∧ (i + 1)·2<sup>c + 1</sup> ≤ 2",
                      ""
                     ],
                     "rhs": [
@@ -2363,11 +2363,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "2 − (i + 1) &lt; z14",
+                     "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]"
                     ],
                     "post": [
-                     "2 − (i + 1) &lt; z14",
+                     "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                      "I"
                     ],
                     "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]",
@@ -2384,11 +2384,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
+                   "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
                    "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "2 − (i + 1) &lt; z14",
+                   "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                    "I"
                   ],
                   "prog": "<b>skip</b>",
@@ -2400,14 +2400,14 @@
                     "id": "n239_ent",
                     "rule": "Conseq",
                     "status": "tested",
-                    "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 20 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
+                    "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 13 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
                      "(<b>if</b> (i + 1)·2<sup>c + 1</sup> ≤ 2 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[s[i·2<sup>c + 1</sup> + 2<sup>c</sup> − 1], s[i·2<sup>c + 1</sup> + 2<sup>c + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "2 − (i + 1) &lt; z14",
+                     "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                      "I"
                     ],
                     "lines": [],
@@ -2420,7 +2420,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
+                     "((i + 1)·2<sup>c + 1</sup> ≤ 2 ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2 ∨ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2) ∧ 2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2) ∧ ¬((i + 1)·2<sup>c + 1</sup> ≤ 2)",
                      ""
                     ],
                     "rhs": [
@@ -2436,11 +2436,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "2 − (i + 1) &lt; z14",
+                     "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                      "I"
                     ],
                     "post": [
-                     "2 − (i + 1) &lt; z14",
+                     "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                      "I"
                     ],
                     "prog": "<b>skip</b>",
@@ -2459,7 +2459,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "2 − (i + 1) &lt; z14",
+                 "2 − (i + 1) &lt; z14 ∧ i + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
@@ -2472,7 +2472,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "2 − <span class=\"sb\">(i + 1)</span> &lt; z14",
+                  "2 − <span class=\"sb\">(i + 1)</span> &lt; z14 ∧ <span class=\"sb\">i + 1</span> ≤ 2",
                   "I"
                  ],
                  "post": [
@@ -2492,7 +2492,7 @@
               "note": "classical: Z3; quantum: same predicate",
               "entail": true,
               "lhs": [
-               "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13",
+               "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
                "I"
               ],
               "rhs": [
@@ -2511,11 +2511,11 @@
             "note": "classical: Z3; quantum: same predicate",
             "entail": true,
             "lhs": [
-             "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ ¬(i &lt; 2)",
+             "0 ≤ c ∧ c &lt; 1 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6 ∧ ¬(i &lt; 2)",
              "I"
             ],
             "rhs": [
-             "1 − (c + 1) &lt; z13",
+             "1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
              "I"
             ],
             "lines": [],
@@ -2529,7 +2529,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "1 − (c + 1) &lt; z13",
+           "1 − (c + 1) &lt; z13 ∧ c + 1 ≤ 6",
            "I"
           ],
           "post": [
@@ -2542,7 +2542,7 @@
           ],
           "marks": {
            "pre": [
-            "1 − <span class=\"sb\">(c + 1)</span> &lt; z13",
+            "1 − <span class=\"sb\">(c + 1)</span> &lt; z13 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
             "I"
            ],
            "post": [
@@ -2910,7 +2910,7 @@
                  "|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, c</sub>⟩⟨⋯|"
                 ],
                 "rhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, c + 1</sub>⟩⟨⋯|</span>)<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]"
                 ],
                 "lines": [],
@@ -2939,11 +2939,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, c + 1</sub>⟩⟨⋯|</span>)<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ c + 1 ≤ 6",
                  "|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, c + 1</sub>⟩⟨⋯|"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]",
@@ -2958,7 +2958,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ c + 1 ≤ 6",
                  "|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, c + 1</sub>⟩⟨⋯|"
                 ],
                 "post": [
@@ -2971,7 +2971,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 5",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 5 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "|<span class=\"nm\" data-def=\"prepq\">prep</span><sub>k, <span class=\"sb\">c + 1</span></sub>⟩⟨⋯|"
                  ],
                  "post": [
@@ -3014,7 +3014,7 @@
                  "I"
                 ],
                 "rhs": [
-                 "5 − (c + 1) &lt; z5",
+                 "5 − (c + 1) &lt; z5 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]"
                 ],
                 "lines": [],
@@ -3043,11 +3043,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "5 − (c + 1) &lt; z5",
+                 "5 − (c + 1) &lt; z5 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]"
                 ],
                 "post": [
-                 "5 − (c + 1) &lt; z5",
+                 "5 − (c + 1) &lt; z5 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]",
@@ -3062,7 +3062,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "5 − (c + 1) &lt; z5",
+                 "5 − (c + 1) &lt; z5 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
@@ -3075,7 +3075,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "5 − <span class=\"sb\">(c + 1)</span> &lt; z5",
+                  "5 − <span class=\"sb\">(c + 1)</span> &lt; z5 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "I"
                  ],
                  "post": [
@@ -3457,7 +3457,7 @@
                        "I"
                       ],
                       "rhs": [
-                       "2 − (i + 1) &lt; z2",
+                       "2 − (i + 1) &lt; z2 ∧ i + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "lines": [],
@@ -3469,11 +3469,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "2 − (i + 1) &lt; z2",
+                       "2 − (i + 1) &lt; z2 ∧ i + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "post": [
-                       "2 − (i + 1) &lt; z2",
+                       "2 − (i + 1) &lt; z2 ∧ i + 1 ≤ 2",
                        "I"
                       ],
                       "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]",
@@ -3488,7 +3488,7 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "2 − (i + 1) &lt; z2",
+                       "2 − (i + 1) &lt; z2 ∧ i + 1 ≤ 2",
                        "I"
                       ],
                       "post": [
@@ -3501,7 +3501,7 @@
                       ],
                       "marks": {
                        "pre": [
-                        "2 − <span class=\"sb\">(i + 1)</span> &lt; z2",
+                        "2 − <span class=\"sb\">(i + 1)</span> &lt; z2 ∧ <span class=\"sb\">i + 1</span> ≤ 2",
                         "I"
                        ],
                        "post": [
@@ -3619,7 +3619,7 @@
                  "I"
                 ],
                 "rhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]<sup>†</sup>I<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]"
                 ],
                 "lines": [],
@@ -3631,11 +3631,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]<sup>†</sup>I<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]",
@@ -3650,11 +3650,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "i := 0",
@@ -3663,11 +3663,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">i</span>]"
@@ -3680,11 +3680,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
-                 "6 − (c + 1) &lt; z3",
+                 "6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1</span> <b>od</b>",
@@ -3701,11 +3701,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                    "I"
                   ],
                   "post": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ ¬(i &lt; 2)",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6 ∧ ¬(i &lt; 2)",
                    "I"
                   ],
                   "prog": "<b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1</span> <b>od</b>",
@@ -3722,11 +3722,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ i &lt; 2",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6 ∧ i &lt; 2",
                      "I"
                     ],
                     "post": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                      "I"
                     ],
                     "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1",
@@ -3742,11 +3742,11 @@
                       "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 12 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                       "entail": true,
                       "lhs": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ i &lt; 2",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6 ∧ i &lt; 2",
                        "I"
                       ],
                       "rhs": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "lines": [],
@@ -3758,11 +3758,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "post": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                        "I"
                       ],
                       "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]",
@@ -3777,11 +3777,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                        "I"
                       ],
                       "post": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                        "I"
                       ],
                       "prog": "i := i + 1",
@@ -3790,11 +3790,11 @@
                       ],
                       "marks": {
                        "pre": [
-                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">i + 1</span> ∧ <span class=\"sb\">i + 1</span> ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">i + 1</span> ∧ <span class=\"sb\">i + 1</span> ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                         "I"
                        ],
                        "post": [
-                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                         "I"
                        ],
                        "subst": "[<span class=\"sb\">i + 1</span>/<span class=\"sbx\">i</span>]"
@@ -3809,7 +3809,7 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ i &lt; 2 ∧ 2 − i = z4",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6 ∧ i &lt; 2 ∧ 2 − i = z4",
                      "I"
                     ],
                     "post": [
@@ -3829,11 +3829,11 @@
                       "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 12 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                       "entail": true,
                       "lhs": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ i &lt; 2 ∧ 2 − i = z4",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6 ∧ i &lt; 2 ∧ 2 − i = z4",
                        "I"
                       ],
                       "rhs": [
-                       "2 − (i + 1) &lt; z4",
+                       "2 − (i + 1) &lt; z4 ∧ i + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "lines": [],
@@ -3845,11 +3845,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "2 − (i + 1) &lt; z4",
+                       "2 − (i + 1) &lt; z4 ∧ i + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "post": [
-                       "2 − (i + 1) &lt; z4",
+                       "2 − (i + 1) &lt; z4 ∧ i + 1 ≤ 2",
                        "I"
                       ],
                       "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]",
@@ -3864,7 +3864,7 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "2 − (i + 1) &lt; z4",
+                       "2 − (i + 1) &lt; z4 ∧ i + 1 ≤ 2",
                        "I"
                       ],
                       "post": [
@@ -3877,7 +3877,7 @@
                       ],
                       "marks": {
                        "pre": [
-                        "2 − <span class=\"sb\">(i + 1)</span> &lt; z4",
+                        "2 − <span class=\"sb\">(i + 1)</span> &lt; z4 ∧ <span class=\"sb\">i + 1</span> ≤ 2",
                         "I"
                        ],
                        "post": [
@@ -3897,7 +3897,7 @@
                     "note": "classical: Z3; quantum: same predicate",
                     "entail": true,
                     "lhs": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                      "I"
                     ],
                     "rhs": [
@@ -3916,11 +3916,11 @@
                   "note": "classical: Z3; quantum: same predicate",
                   "entail": true,
                   "lhs": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ ¬(i &lt; 2)",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6 ∧ ¬(i &lt; 2)",
                    "I"
                   ],
                   "rhs": [
-                   "6 − (c + 1) &lt; z3",
+                   "6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                    "I"
                   ],
                   "lines": [],
@@ -3934,7 +3934,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "6 − (c + 1) &lt; z3",
+                 "6 − (c + 1) &lt; z3 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
@@ -3947,7 +3947,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "6 − <span class=\"sb\">(c + 1)</span> &lt; z3",
+                  "6 − <span class=\"sb\">(c + 1)</span> &lt; z3 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "I"
                  ],
                  "post": [
@@ -4100,7 +4100,7 @@
                  "|<span class=\"nm\" data-def=\"unprepq\">unprep</span><sub>k, c</sub>⟩⟨⋯|"
                 ],
                 "rhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"unprepq\">unprep</span><sub>k, c + 1</sub>⟩⟨⋯|</span>)<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]"
                 ],
                 "lines": [],
@@ -4129,11 +4129,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]<sup>†</sup>(<span class=\"sub\">|<span class=\"nm\" data-def=\"unprepq\">unprep</span><sub>k, c + 1</sub>⟩⟨⋯|</span>)<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ c + 1 ≤ 6",
                  "|<span class=\"nm\" data-def=\"unprepq\">unprep</span><sub>k, c + 1</sub>⟩⟨⋯|"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]",
@@ -4148,7 +4148,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ c + 1 ≤ 6",
                  "|<span class=\"nm\" data-def=\"unprepq\">unprep</span><sub>k, c + 1</sub>⟩⟨⋯|"
                 ],
                 "post": [
@@ -4161,7 +4161,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 5",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 5 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "|<span class=\"nm\" data-def=\"unprepq\">unprep</span><sub>k, <span class=\"sb\">c + 1</span></sub>⟩⟨⋯|"
                  ],
                  "post": [
@@ -4204,7 +4204,7 @@
                  "I"
                 ],
                 "rhs": [
-                 "5 − (c + 1) &lt; z1",
+                 "5 − (c + 1) &lt; z1 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]"
                 ],
                 "lines": [],
@@ -4233,11 +4233,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "5 − (c + 1) &lt; z1",
+                 "5 − (c + 1) &lt; z1 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]"
                 ],
                 "post": [
-                 "5 − (c + 1) &lt; z1",
+                 "5 − (c + 1) &lt; z1 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]",
@@ -4252,7 +4252,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "5 − (c + 1) &lt; z1",
+                 "5 − (c + 1) &lt; z1 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
@@ -4265,7 +4265,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "5 − <span class=\"sb\">(c + 1)</span> &lt; z1",
+                  "5 − <span class=\"sb\">(c + 1)</span> &lt; z1 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "I"
                  ],
                  "post": [
@@ -4439,7 +4439,7 @@
            "I"
           ],
           "rhs": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span><sup>†</sup>(<span class=\"sub\">X<sup>†</sup>IX</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>"
           ],
           "lines": [],
@@ -4451,11 +4451,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span><sup>†</sup>(<span class=\"sub\">X<sup>†</sup>IX</span>)<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>"
           ],
           "post": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "X<sup>†</sup>IX"
           ],
           "prog": "<span class=\"nm\" data-def=\"PH\">phase(φ<sub>k</sub>)</span>[a[0]]",
@@ -4470,11 +4470,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "X<sup>†</sup>IX"
           ],
           "post": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "prog": "X[a[0]]",
@@ -4489,11 +4489,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 0 ≤ 6 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "prog": "c := 0",
@@ -4502,11 +4502,11 @@
           ],
           "marks": {
            "pre": [
-            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
             "I"
            ],
            "post": [
-            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
             "I"
            ],
            "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">c</span>]"
@@ -4519,11 +4519,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "prog": "<b>while</b> c &lt; 5 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]; c := c + 1</span> <b>od</b>",
@@ -4540,11 +4540,11 @@
             "status": "rule",
             "note": "",
             "pre": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
              "I"
             ],
             "post": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ ¬(c &lt; 5)",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ ¬(c &lt; 5)",
              "I"
             ],
             "prog": "<b>while</b> c &lt; 5 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]; c := c + 1</span> <b>od</b>",
@@ -4561,11 +4561,11 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5",
                "I"
               ],
               "post": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                "I"
               ],
               "prog": "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]; c := c + 1",
@@ -4581,11 +4581,11 @@
                 "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 5 classical state(s), floating point (lowest eigenvalue -1.2e-16)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5",
                  "I"
                 ],
                 "rhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]"
                 ],
                 "lines": [],
@@ -4598,7 +4598,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5",
                  ""
                 ],
                 "rhs": [
@@ -4614,11 +4614,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]",
@@ -4633,11 +4633,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "c := c + 1",
@@ -4646,11 +4646,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">c + 1</span>/<span class=\"sbx\">c</span>]"
@@ -4665,7 +4665,7 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5 ∧ 5 − c = z11",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5 ∧ 5 − c = z11",
                "I"
               ],
               "post": [
@@ -4685,11 +4685,11 @@
                 "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 5 classical state(s), floating point (lowest eigenvalue -1.2e-16)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5 ∧ 5 − c = z11",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5 ∧ 5 − c = z11",
                  "I"
                 ],
                 "rhs": [
-                 "5 − (c + 1) &lt; z11",
+                 "5 − (c + 1) &lt; z11 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]"
                 ],
                 "lines": [],
@@ -4702,7 +4702,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5 ∧ 5 − c = z11",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5 ∧ 5 − c = z11",
                  ""
                 ],
                 "rhs": [
@@ -4718,11 +4718,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "5 − (c + 1) &lt; z11",
+                 "5 − (c + 1) &lt; z11 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]"
                 ],
                 "post": [
-                 "5 − (c + 1) &lt; z11",
+                 "5 − (c + 1) &lt; z11 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"G\">G(θ<sub>c</sub>)</span>[a[c], a[c + 1]]",
@@ -4737,7 +4737,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "5 − (c + 1) &lt; z11",
+                 "5 − (c + 1) &lt; z11 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
@@ -4750,7 +4750,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "5 − <span class=\"sb\">(c + 1)</span> &lt; z11",
+                  "5 − <span class=\"sb\">(c + 1)</span> &lt; z11 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "I"
                  ],
                  "post": [
@@ -4770,7 +4770,7 @@
               "note": "classical: Z3; quantum: same predicate",
               "entail": true,
               "lhs": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                "I"
               ],
               "rhs": [
@@ -4789,11 +4789,11 @@
             "note": "classical: Z3; quantum: same predicate",
             "entail": true,
             "lhs": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ ¬(c &lt; 5)",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ ¬(c &lt; 5)",
              "I"
             ],
             "rhs": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
              "I"
             ],
             "lines": [],
@@ -4807,11 +4807,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "prog": "c := 0",
@@ -4820,11 +4820,11 @@
           ],
           "marks": {
            "pre": [
-            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
             "I"
            ],
            "post": [
-            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
             "I"
            ],
            "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">c</span>]"
@@ -4837,11 +4837,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "prog": "<b>while</b> c &lt; 6 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]; i := 0; <b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1</span> <b>od</b>; c := c + 1</span> <b>od</b>",
@@ -4863,11 +4863,11 @@
             "status": "rule",
             "note": "",
             "pre": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
              "I"
             ],
             "post": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ ¬(c &lt; 6)",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ ¬(c &lt; 6)",
              "I"
             ],
             "prog": "<b>while</b> c &lt; 6 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]; i := 0; <b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1</span> <b>od</b>; c := c + 1</span> <b>od</b>",
@@ -4889,11 +4889,11 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 6",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 6",
                "I"
               ],
               "post": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                "I"
               ],
               "prog": "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]; i := 0; <b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1</span> <b>od</b>; c := c + 1",
@@ -4914,11 +4914,11 @@
                 "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 6 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 6",
                  "I"
                 ],
                 "rhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]<sup>†</sup>I<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]"
                 ],
                 "lines": [],
@@ -4930,11 +4930,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]<sup>†</sup>I<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]",
@@ -4949,11 +4949,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "i := 0",
@@ -4962,11 +4962,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">i</span>]"
@@ -4979,11 +4979,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "<b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1</span> <b>od</b>",
@@ -5000,11 +5000,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                    "I"
                   ],
                   "post": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ ¬(i &lt; 2)",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ ¬(i &lt; 2)",
                    "I"
                   ],
                   "prog": "<b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1</span> <b>od</b>",
@@ -5021,11 +5021,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ i &lt; 2",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ i &lt; 2",
                      "I"
                     ],
                     "post": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                      "I"
                     ],
                     "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1",
@@ -5041,11 +5041,11 @@
                       "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 12 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                       "entail": true,
                       "lhs": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ i &lt; 2",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ i &lt; 2",
                        "I"
                       ],
                       "rhs": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "lines": [],
@@ -5057,11 +5057,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "post": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                        "I"
                       ],
                       "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]",
@@ -5076,11 +5076,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                        "I"
                       ],
                       "post": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                        "I"
                       ],
                       "prog": "i := i + 1",
@@ -5089,11 +5089,11 @@
                       ],
                       "marks": {
                        "pre": [
-                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">i + 1</span> ∧ <span class=\"sb\">i + 1</span> ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">i + 1</span> ∧ <span class=\"sb\">i + 1</span> ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                         "I"
                        ],
                        "post": [
-                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                         "I"
                        ],
                        "subst": "[<span class=\"sb\">i + 1</span>/<span class=\"sbx\">i</span>]"
@@ -5108,7 +5108,7 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ i &lt; 2 ∧ 2 − i = z8",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ i &lt; 2 ∧ 2 − i = z8",
                      "I"
                     ],
                     "post": [
@@ -5128,11 +5128,11 @@
                       "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 12 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                       "entail": true,
                       "lhs": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ i &lt; 2 ∧ 2 − i = z8",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ i &lt; 2 ∧ 2 − i = z8",
                        "I"
                       ],
                       "rhs": [
-                       "2 − (i + 1) &lt; z8",
+                       "2 − (i + 1) &lt; z8 ∧ i + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "lines": [],
@@ -5144,11 +5144,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "2 − (i + 1) &lt; z8",
+                       "2 − (i + 1) &lt; z8 ∧ i + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "post": [
-                       "2 − (i + 1) &lt; z8",
+                       "2 − (i + 1) &lt; z8 ∧ i + 1 ≤ 2",
                        "I"
                       ],
                       "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]",
@@ -5163,7 +5163,7 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "2 − (i + 1) &lt; z8",
+                       "2 − (i + 1) &lt; z8 ∧ i + 1 ≤ 2",
                        "I"
                       ],
                       "post": [
@@ -5176,7 +5176,7 @@
                       ],
                       "marks": {
                        "pre": [
-                        "2 − <span class=\"sb\">(i + 1)</span> &lt; z8",
+                        "2 − <span class=\"sb\">(i + 1)</span> &lt; z8 ∧ <span class=\"sb\">i + 1</span> ≤ 2",
                         "I"
                        ],
                        "post": [
@@ -5196,7 +5196,7 @@
                     "note": "classical: Z3; quantum: same predicate",
                     "entail": true,
                     "lhs": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                      "I"
                     ],
                     "rhs": [
@@ -5215,11 +5215,11 @@
                   "note": "classical: Z3; quantum: same predicate",
                   "entail": true,
                   "lhs": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ ¬(i &lt; 2)",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ ¬(i &lt; 2)",
                    "I"
                   ],
                   "rhs": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                    "I"
                   ],
                   "lines": [],
@@ -5233,11 +5233,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "c := c + 1",
@@ -5246,11 +5246,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">c + 1</span>/<span class=\"sbx\">c</span>]"
@@ -5265,7 +5265,7 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 6 ∧ 6 − c = z9",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 6 ∧ 6 − c = z9",
                "I"
               ],
               "post": [
@@ -5290,11 +5290,11 @@
                 "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 6 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 6 ∧ 6 − c = z9",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 6 ∧ 6 − c = z9",
                  "I"
                 ],
                 "rhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]<sup>†</sup>I<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]"
                 ],
                 "lines": [],
@@ -5306,11 +5306,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]<sup>†</sup>I<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"SGN\">sgn(c<sub>c</sub>)</span>[a[c]]",
@@ -5325,11 +5325,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "i := 0",
@@ -5338,11 +5338,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">i</span>]"
@@ -5355,11 +5355,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
-                 "6 − (c + 1) &lt; z9",
+                 "6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1</span> <b>od</b>",
@@ -5376,11 +5376,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                    "I"
                   ],
                   "post": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ ¬(i &lt; 2)",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6 ∧ ¬(i &lt; 2)",
                    "I"
                   ],
                   "prog": "<b>while</b> i &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1</span> <b>od</b>",
@@ -5397,11 +5397,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ i &lt; 2",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6 ∧ i &lt; 2",
                      "I"
                     ],
                     "post": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                      "I"
                     ],
                     "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]; i := i + 1",
@@ -5417,11 +5417,11 @@
                       "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 12 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                       "entail": true,
                       "lhs": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ i &lt; 2",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6 ∧ i &lt; 2",
                        "I"
                       ],
                       "rhs": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "lines": [],
@@ -5433,11 +5433,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "post": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                        "I"
                       ],
                       "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]",
@@ -5452,11 +5452,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i + 1 ∧ i + 1 ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                        "I"
                       ],
                       "post": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                        "I"
                       ],
                       "prog": "i := i + 1",
@@ -5465,11 +5465,11 @@
                       ],
                       "marks": {
                        "pre": [
-                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">i + 1</span> ∧ <span class=\"sb\">i + 1</span> ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sb\">i + 1</span> ∧ <span class=\"sb\">i + 1</span> ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                         "I"
                        ],
                        "post": [
-                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                        "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ <span class=\"sbx\">i</span> ∧ <span class=\"sbx\">i</span> ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                         "I"
                        ],
                        "subst": "[<span class=\"sb\">i + 1</span>/<span class=\"sbx\">i</span>]"
@@ -5484,7 +5484,7 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ i &lt; 2 ∧ 2 − i = z10",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6 ∧ i &lt; 2 ∧ 2 − i = z10",
                      "I"
                     ],
                     "post": [
@@ -5504,11 +5504,11 @@
                       "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 12 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
                       "entail": true,
                       "lhs": [
-                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ i &lt; 2 ∧ 2 − i = z10",
+                       "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6 ∧ i &lt; 2 ∧ 2 − i = z10",
                        "I"
                       ],
                       "rhs": [
-                       "2 − (i + 1) &lt; z10",
+                       "2 − (i + 1) &lt; z10 ∧ i + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "lines": [],
@@ -5520,11 +5520,11 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "2 − (i + 1) &lt; z10",
+                       "2 − (i + 1) &lt; z10 ∧ i + 1 ≤ 2",
                        "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]<sup>†</sup>I<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]"
                       ],
                       "post": [
-                       "2 − (i + 1) &lt; z10",
+                       "2 − (i + 1) &lt; z10 ∧ i + 1 ≤ 2",
                        "I"
                       ],
                       "prog": "<span class=\"nm\" data-def=\"CP\">C-(P<sub>c</sub>)<sub>i</sub></span>[a[c], s[i]]",
@@ -5539,7 +5539,7 @@
                       "status": "rule",
                       "note": "",
                       "pre": [
-                       "2 − (i + 1) &lt; z10",
+                       "2 − (i + 1) &lt; z10 ∧ i + 1 ≤ 2",
                        "I"
                       ],
                       "post": [
@@ -5552,7 +5552,7 @@
                       ],
                       "marks": {
                        "pre": [
-                        "2 − <span class=\"sb\">(i + 1)</span> &lt; z10",
+                        "2 − <span class=\"sb\">(i + 1)</span> &lt; z10 ∧ <span class=\"sb\">i + 1</span> ≤ 2",
                         "I"
                        ],
                        "post": [
@@ -5572,7 +5572,7 @@
                     "note": "classical: Z3; quantum: same predicate",
                     "entail": true,
                     "lhs": [
-                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9",
+                     "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                      "I"
                     ],
                     "rhs": [
@@ -5591,11 +5591,11 @@
                   "note": "classical: Z3; quantum: same predicate",
                   "entail": true,
                   "lhs": [
-                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ ¬(i &lt; 2)",
+                   "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c &lt; 6 ∧ 0 ≤ i ∧ i ≤ 2 ∧ 6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6 ∧ ¬(i &lt; 2)",
                    "I"
                   ],
                   "rhs": [
-                   "6 − (c + 1) &lt; z9",
+                   "6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                    "I"
                   ],
                   "lines": [],
@@ -5609,7 +5609,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "6 − (c + 1) &lt; z9",
+                 "6 − (c + 1) &lt; z9 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
@@ -5622,7 +5622,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "6 − <span class=\"sb\">(c + 1)</span> &lt; z9",
+                  "6 − <span class=\"sb\">(c + 1)</span> &lt; z9 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "I"
                  ],
                  "post": [
@@ -5642,7 +5642,7 @@
               "note": "classical: Z3; quantum: same predicate",
               "entail": true,
               "lhs": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                "I"
               ],
               "rhs": [
@@ -5661,11 +5661,11 @@
             "note": "classical: Z3; quantum: same predicate",
             "entail": true,
             "lhs": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ ¬(c &lt; 6)",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 6 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ ¬(c &lt; 6)",
              "I"
             ],
             "rhs": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
              "I"
             ],
             "lines": [],
@@ -5679,11 +5679,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "prog": "c := 0",
@@ -5692,11 +5692,11 @@
           ],
           "marks": {
            "pre": [
-            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
             "I"
            ],
            "post": [
-            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+            "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
             "I"
            ],
            "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">c</span>]"
@@ -5709,11 +5709,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+           "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "2 − (k + 1) &lt; z6",
+           "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "X<sup>†</sup>(<span class=\"sub\">Z<sup>†</sup>IZ</span>)X"
           ],
           "prog": "<b>while</b> c &lt; 5 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]; c := c + 1</span> <b>od</b>",
@@ -5730,11 +5730,11 @@
             "status": "rule",
             "note": "",
             "pre": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
              "I"
             ],
             "post": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ ¬(c &lt; 5)",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ ¬(c &lt; 5)",
              "I"
             ],
             "prog": "<b>while</b> c &lt; 5 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]; c := c + 1</span> <b>od</b>",
@@ -5751,11 +5751,11 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5",
                "I"
               ],
               "post": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                "I"
               ],
               "prog": "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]; c := c + 1",
@@ -5771,11 +5771,11 @@
                 "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 5 classical state(s), floating point (lowest eigenvalue -1.2e-16)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5",
                  "I"
                 ],
                 "rhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]"
                 ],
                 "lines": [],
@@ -5788,7 +5788,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5",
                  ""
                 ],
                 "rhs": [
@@ -5804,11 +5804,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]",
@@ -5823,11 +5823,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c + 1 ∧ c + 1 ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "c := c + 1",
@@ -5836,11 +5836,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sb\">c + 1</span> ∧ <span class=\"sb\">c + 1</span> ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+                  "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ <span class=\"sbx\">c</span> ∧ <span class=\"sbx\">c</span> ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">c + 1</span>/<span class=\"sbx\">c</span>]"
@@ -5855,7 +5855,7 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5 ∧ 5 − c = z7",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5 ∧ 5 − c = z7",
                "I"
               ],
               "post": [
@@ -5875,11 +5875,11 @@
                 "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 5 classical state(s), floating point (lowest eigenvalue -1.2e-16)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5 ∧ 5 − c = z7",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5 ∧ 5 − c = z7",
                  "I"
                 ],
                 "rhs": [
-                 "5 − (c + 1) &lt; z7",
+                 "5 − (c + 1) &lt; z7 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]"
                 ],
                 "lines": [],
@@ -5892,7 +5892,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ c &lt; 5 ∧ 5 − c = z7",
+                 "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ c &lt; 5 ∧ 5 − c = z7",
                  ""
                 ],
                 "rhs": [
@@ -5908,11 +5908,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "5 − (c + 1) &lt; z7",
+                 "5 − (c + 1) &lt; z7 ∧ c + 1 ≤ 6",
                  "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]<sup>†</sup>I<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]"
                 ],
                 "post": [
-                 "5 − (c + 1) &lt; z7",
+                 "5 − (c + 1) &lt; z7 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"G\">G(−θ<sub>4 − c</sub>)</span>[a[4 − c], a[5 − c]]",
@@ -5927,7 +5927,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "5 − (c + 1) &lt; z7",
+                 "5 − (c + 1) &lt; z7 ∧ c + 1 ≤ 6",
                  "I"
                 ],
                 "post": [
@@ -5940,7 +5940,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "5 − <span class=\"sb\">(c + 1)</span> &lt; z7",
+                  "5 − <span class=\"sb\">(c + 1)</span> &lt; z7 ∧ <span class=\"sb\">c + 1</span> ≤ 6",
                   "I"
                  ],
                  "post": [
@@ -5960,7 +5960,7 @@
               "note": "classical: Z3; quantum: same predicate",
               "entail": true,
               "lhs": [
-               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6",
+               "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
                "I"
               ],
               "rhs": [
@@ -5979,11 +5979,11 @@
             "note": "classical: Z3; quantum: numeric only: 256-dimensional, 3 random samples in each of 1 classical state(s), floating point (lowest eigenvalue 0.0e+00)",
             "entail": true,
             "lhs": [
-             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ ¬(c &lt; 5)",
+             "0 ≤ k ∧ k &lt; 2 ∧ 0 ≤ c ∧ c ≤ 5 ∧ 2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2 ∧ ¬(c &lt; 5)",
              "I"
             ],
             "rhs": [
-             "2 − (k + 1) &lt; z6",
+             "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
              "X<sup>†</sup>(<span class=\"sub\">Z<sup>†</sup>IZ</span>)X"
             ],
             "lines": [],
@@ -5997,11 +5997,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "2 − (k + 1) &lt; z6",
+           "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "X<sup>†</sup>(<span class=\"sub\">Z<sup>†</sup>IZ</span>)X"
           ],
           "post": [
-           "2 − (k + 1) &lt; z6",
+           "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "Z<sup>†</sup>IZ"
           ],
           "prog": "X[a[0]]",
@@ -6016,11 +6016,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "2 − (k + 1) &lt; z6",
+           "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "Z<sup>†</sup>IZ"
           ],
           "post": [
-           "2 − (k + 1) &lt; z6",
+           "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "prog": "Z[a[0]]",
@@ -6035,7 +6035,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "2 − (k + 1) &lt; z6",
+           "2 − (k + 1) &lt; z6 ∧ k + 1 ≤ 2",
            "I"
           ],
           "post": [
@@ -6048,7 +6048,7 @@
           ],
           "marks": {
            "pre": [
-            "2 − <span class=\"sb\">(k + 1)</span> &lt; z6",
+            "2 − <span class=\"sb\">(k + 1)</span> &lt; z6 ∧ <span class=\"sb\">k + 1</span> ≤ 2",
             "I"
            ],
            "post": [

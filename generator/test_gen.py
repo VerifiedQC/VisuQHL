@@ -210,9 +210,10 @@ def test_nested_in_termination_premise():
     # in the invariant premise the inner loop keeps its own invariant
     (inner_inv,) = loop_tot(outer['kids'][0])
     assert inner_inv['pre'] == (parse_expr(INNER_INV), QName('P')), inner_inv['pre']
-    # in the termination premise it keeps I and the fact 10 − (i + 1) < z of the outer premise, which j := j + 1 cannot change
+    # in the termination premise it keeps I and the facts of the outer premise that j := j + 1 cannot change:
+    # 10 − (i + 1) < z and i + 1 ≤ 2, the declared range of i in the precondition of i := i + 1
     (inner_term,) = loop_tot(outer['kids'][1])
-    fact = Bin('<', parse_expr('10 - (i + 1)'), Var(zo))
+    fact = conj(Bin('<', parse_expr('10 - (i + 1)'), Var(zo)), parse_expr('i + 1 <= 2'))
     assert inner_term['pre'] == (conj(parse_expr(INNER_INV), fact), QId()), inner_term['pre']
     assert len({zo, bound_var(inner_inv), bound_var(inner_term)}) == 3
     assert set(statuses(root)) == {'checked'}, statuses(root)
@@ -604,6 +605,7 @@ def test_projector_rule_marks():
 
 
 # H. The quantum pre-test: a constant difference matrix is evaluated once, one with symbols at ctx.samples values.
+# A counterexample costs one more evaluation, the confirmation with CONFIRM_DPS digits at the same values.
 
 def pretest(d):
     """(result of _psd_counterexample on a fresh context, calls of mpmath.eighe, whether ctx.rng advanced)."""
@@ -622,14 +624,14 @@ def pretest(d):
 
 def test_pretest_constant_once():
     assert pretest(sp.diag(1, 2)) == (None, 1, False), pretest(sp.diag(1, 2))
-    assert pretest(sp.diag(1, -1)) == ('', 1, False), pretest(sp.diag(1, -1))  # a counterexample with no values
+    assert pretest(sp.diag(1, -1)) == ('', 2, False), pretest(sp.diag(1, -1))  # a counterexample with no values
 
 
 def test_pretest_symbolic_samples():
     th, c0 = sp.Symbol('theta', real=True), sp.Symbol('c0')
     assert pretest(sp.diag(c0 * sp.conjugate(c0), 1)) == (None, 12, True)
-    assert pretest(sp.diag(sp.cos(th), 1)) == ('theta=2.03', 1, True)
-    assert pretest(sp.Matrix([[1, c0], [sp.conjugate(c0), 1]])) == ('c0=1.1+0.42j', 4, True)
+    assert pretest(sp.diag(sp.cos(th), 1)) == ('theta=2.03', 2, True)
+    assert pretest(sp.Matrix([[1, c0], [sp.conjugate(c0), 1]])) == ('c0=1.1+0.42j', 5, True)
 
 
 # D. Measurement events: one per execution of a measurement, keyed by line and by the outcomes before it.

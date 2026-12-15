@@ -705,7 +705,7 @@
                  "I"
                 ],
                 "rhs": [
-                 "3 − (j + 1) &lt; z2",
+                 "3 − (j + 1) &lt; z2 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]<sup>†</sup>I<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]"
                 ],
                 "lines": [],
@@ -717,11 +717,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "3 − (j + 1) &lt; z2",
+                 "3 − (j + 1) &lt; z2 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]<sup>†</sup>I<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]"
                 ],
                 "post": [
-                 "3 − (j + 1) &lt; z2",
+                 "3 − (j + 1) &lt; z2 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]",
@@ -736,7 +736,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "3 − (j + 1) &lt; z2",
+                 "3 − (j + 1) &lt; z2 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "post": [
@@ -749,7 +749,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "3 − <span class=\"sb\">(j + 1)</span> &lt; z2",
+                  "3 − <span class=\"sb\">(j + 1)</span> &lt; z2 ∧ <span class=\"sb\">j + 1</span> ≤ 3",
                   "I"
                  ],
                  "post": [
@@ -902,7 +902,7 @@
                  "<span class=\"nm\" data-def=\"c\">c</span>|<span class=\"nm\" data-def=\"Bj\">B</span><sub>j</sub>AW<sup>i</sup>ψ⟩⟨⋯|"
                 ],
                 "rhs": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"c\">c</span>|<span class=\"nm\" data-def=\"Bj\">B</span><sub>j + 1</sub>AW<sup>i</sup>ψ⟩⟨⋯|</span>)<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]"
                 ],
                 "lines": [],
@@ -931,11 +931,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"c\">c</span>|<span class=\"nm\" data-def=\"Bj\">B</span><sub>j + 1</sub>AW<sup>i</sup>ψ⟩⟨⋯|</span>)<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]"
                 ],
                 "post": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"c\">c</span>|<span class=\"nm\" data-def=\"Bj\">B</span><sub>j + 1</sub>AW<sup>i</sup>ψ⟩⟨⋯|"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]",
@@ -950,7 +950,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"c\">c</span>|<span class=\"nm\" data-def=\"Bj\">B</span><sub>j + 1</sub>AW<sup>i</sup>ψ⟩⟨⋯|"
                 ],
                 "post": [
@@ -963,7 +963,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">j + 1</span> ∧ <span class=\"sb\">j + 1</span> ≤ 2",
+                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">j + 1</span> ∧ <span class=\"sb\">j + 1</span> ≤ 2 ∧ <span class=\"sb\">j + 1</span> ≤ 3",
                   "<span class=\"nm\" data-def=\"c\">c</span>|<span class=\"nm\" data-def=\"Bj\">B</span><sub><span class=\"sb\">j + 1</span></sub>AW<sup>i</sup>ψ⟩⟨⋯|"
                  ],
                  "post": [
@@ -1006,7 +1006,7 @@
                  "I"
                 ],
                 "rhs": [
-                 "2 − (j + 1) &lt; z1",
+                 "2 − (j + 1) &lt; z1 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]"
                 ],
                 "lines": [],
@@ -1035,11 +1035,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "2 − (j + 1) &lt; z1",
+                 "2 − (j + 1) &lt; z1 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]"
                 ],
                 "post": [
-                 "2 − (j + 1) &lt; z1",
+                 "2 − (j + 1) &lt; z1 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]",
@@ -1054,7 +1054,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "2 − (j + 1) &lt; z1",
+                 "2 − (j + 1) &lt; z1 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "post": [
@@ -1067,7 +1067,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "2 − <span class=\"sb\">(j + 1)</span> &lt; z1",
+                  "2 − <span class=\"sb\">(j + 1)</span> &lt; z1 ∧ <span class=\"sb\">j + 1</span> ≤ 3",
                   "I"
                  ],
                  "post": [
@@ -1189,7 +1189,7 @@
            "I"
           ],
           "rhs": [
-           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 3 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "lines": [],
@@ -1201,11 +1201,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 3 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "prog": "j := 0",
@@ -1214,11 +1214,11 @@
           ],
           "marks": {
            "pre": [
-            "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+            "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
             "I"
            ],
            "post": [
-            "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sbx\">j</span> ∧ <span class=\"sbx\">j</span> ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+            "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sbx\">j</span> ∧ <span class=\"sbx\">j</span> ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
             "I"
            ],
            "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">j</span>]"
@@ -1231,11 +1231,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "prog": "<b>while</b> j &lt; 3 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]; j := j + 1</span> <b>od</b>",
@@ -1252,11 +1252,11 @@
             "status": "rule",
             "note": "",
             "pre": [
-             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
              "I"
             ],
             "post": [
-             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ ¬(j &lt; 3)",
+             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ ¬(j &lt; 3)",
              "I"
             ],
             "prog": "<b>while</b> j &lt; 3 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]; j := j + 1</span> <b>od</b>",
@@ -1273,11 +1273,11 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 3",
+               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 3",
                "I"
               ],
               "post": [
-               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                "I"
               ],
               "prog": "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]; j := j + 1",
@@ -1293,11 +1293,11 @@
                 "note": "classical: Z3; quantum: numeric only: 8-dimensional, 8 random samples in each of 3 classical state(s), floating point (lowest eigenvalue -1.1e-16)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 3",
                  "I"
                 ],
                 "rhs": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]<sup>†</sup>I<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]"
                 ],
                 "lines": [],
@@ -1309,11 +1309,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]<sup>†</sup>I<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]"
                 ],
                 "post": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]",
@@ -1328,11 +1328,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "j := j + 1",
@@ -1341,11 +1341,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">j + 1</span> ∧ <span class=\"sb\">j + 1</span> ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">j + 1</span> ∧ <span class=\"sb\">j + 1</span> ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sbx\">j</span> ∧ <span class=\"sbx\">j</span> ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sbx\">j</span> ∧ <span class=\"sbx\">j</span> ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">j + 1</span>/<span class=\"sbx\">j</span>]"
@@ -1360,7 +1360,7 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 3 ∧ 3 − j = z5",
+               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 3 ∧ 3 − j = z5",
                "I"
               ],
               "post": [
@@ -1380,11 +1380,11 @@
                 "note": "classical: Z3; quantum: numeric only: 8-dimensional, 8 random samples in each of 3 classical state(s), floating point (lowest eigenvalue -1.1e-16)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 3 ∧ 3 − j = z5",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 3 ∧ 3 − j = z5",
                  "I"
                 ],
                 "rhs": [
-                 "3 − (j + 1) &lt; z5",
+                 "3 − (j + 1) &lt; z5 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]<sup>†</sup>I<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]"
                 ],
                 "lines": [],
@@ -1396,11 +1396,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "3 − (j + 1) &lt; z5",
+                 "3 − (j + 1) &lt; z5 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]<sup>†</sup>I<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]"
                 ],
                 "post": [
-                 "3 − (j + 1) &lt; z5",
+                 "3 − (j + 1) &lt; z5 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"RX\">R<sub>x</sub>(2a<sub>j</sub>θ/N)</span>[q[j]]",
@@ -1415,7 +1415,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "3 − (j + 1) &lt; z5",
+                 "3 − (j + 1) &lt; z5 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "post": [
@@ -1428,7 +1428,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "3 − <span class=\"sb\">(j + 1)</span> &lt; z5",
+                  "3 − <span class=\"sb\">(j + 1)</span> &lt; z5 ∧ <span class=\"sb\">j + 1</span> ≤ 3",
                   "I"
                  ],
                  "post": [
@@ -1448,7 +1448,7 @@
               "note": "classical: Z3; quantum: same predicate",
               "entail": true,
               "lhs": [
-               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                "I"
               ],
               "rhs": [
@@ -1467,11 +1467,11 @@
             "note": "classical: Z3; quantum: same predicate",
             "entail": true,
             "lhs": [
-             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ ¬(j &lt; 3)",
+             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 3 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ ¬(j &lt; 3)",
              "I"
             ],
             "rhs": [
-             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
              "I"
             ],
             "lines": [],
@@ -1485,11 +1485,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "prog": "j := 0",
@@ -1498,11 +1498,11 @@
           ],
           "marks": {
            "pre": [
-            "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+            "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
             "I"
            ],
            "post": [
-            "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sbx\">j</span> ∧ <span class=\"sbx\">j</span> ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+            "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sbx\">j</span> ∧ <span class=\"sbx\">j</span> ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
             "I"
            ],
            "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">j</span>]"
@@ -1515,11 +1515,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+           "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "2 − (i + 1) &lt; z3",
+           "2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "prog": "<b>while</b> j &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]; j := j + 1</span> <b>od</b>",
@@ -1536,11 +1536,11 @@
             "status": "rule",
             "note": "",
             "pre": [
-             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
              "I"
             ],
             "post": [
-             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ ¬(j &lt; 2)",
+             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ ¬(j &lt; 2)",
              "I"
             ],
             "prog": "<b>while</b> j &lt; 2 <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]; j := j + 1</span> <b>od</b>",
@@ -1557,11 +1557,11 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 2",
+               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 2",
                "I"
               ],
               "post": [
-               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                "I"
               ],
               "prog": "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]; j := j + 1",
@@ -1577,11 +1577,11 @@
                 "note": "classical: Z3; quantum: numeric only: 8-dimensional, 8 random samples in each of 2 classical state(s), floating point (lowest eigenvalue -2.2e-16)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 2",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 2",
                  "I"
                 ],
                 "rhs": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]"
                 ],
                 "lines": [],
@@ -1594,7 +1594,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 2",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 2",
                  ""
                 ],
                 "rhs": [
@@ -1610,11 +1610,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]"
                 ],
                 "post": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]",
@@ -1629,11 +1629,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j + 1 ∧ j + 1 ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "j := j + 1",
@@ -1642,11 +1642,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">j + 1</span> ∧ <span class=\"sb\">j + 1</span> ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sb\">j + 1</span> ∧ <span class=\"sb\">j + 1</span> ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ <span class=\"sb\">j + 1</span> ≤ 3",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sbx\">j</span> ∧ <span class=\"sbx\">j</span> ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+                  "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ <span class=\"sbx\">j</span> ∧ <span class=\"sbx\">j</span> ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">j + 1</span>/<span class=\"sbx\">j</span>]"
@@ -1661,7 +1661,7 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 2 ∧ 2 − j = z4",
+               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 2 ∧ 2 − j = z4",
                "I"
               ],
               "post": [
@@ -1681,11 +1681,11 @@
                 "note": "classical: Z3; quantum: numeric only: 8-dimensional, 8 random samples in each of 2 classical state(s), floating point (lowest eigenvalue -3.3e-16)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 2 ∧ 2 − j = z4",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 2 ∧ 2 − j = z4",
                  "I"
                 ],
                 "rhs": [
-                 "2 − (j + 1) &lt; z4",
+                 "2 − (j + 1) &lt; z4 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]"
                 ],
                 "lines": [],
@@ -1698,7 +1698,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ j &lt; 2 ∧ 2 − j = z4",
+                 "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ j &lt; 2 ∧ 2 − j = z4",
                  ""
                 ],
                 "rhs": [
@@ -1714,11 +1714,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "2 − (j + 1) &lt; z4",
+                 "2 − (j + 1) &lt; z4 ∧ j + 1 ≤ 3",
                  "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]"
                 ],
                 "post": [
-                 "2 − (j + 1) &lt; z4",
+                 "2 − (j + 1) &lt; z4 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"RZZ\">R<sub>zz</sub>(2b<sub>j</sub>θ/N)</span>[q[j], q[j + 1]]",
@@ -1733,7 +1733,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "2 − (j + 1) &lt; z4",
+                 "2 − (j + 1) &lt; z4 ∧ j + 1 ≤ 3",
                  "I"
                 ],
                 "post": [
@@ -1746,7 +1746,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "2 − <span class=\"sb\">(j + 1)</span> &lt; z4",
+                  "2 − <span class=\"sb\">(j + 1)</span> &lt; z4 ∧ <span class=\"sb\">j + 1</span> ≤ 3",
                   "I"
                  ],
                  "post": [
@@ -1766,7 +1766,7 @@
               "note": "classical: Z3; quantum: same predicate",
               "entail": true,
               "lhs": [
-               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3",
+               "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
                "I"
               ],
               "rhs": [
@@ -1785,11 +1785,11 @@
             "note": "classical: Z3; quantum: same predicate",
             "entail": true,
             "lhs": [
-             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ ¬(j &lt; 2)",
+             "0 ≤ i ∧ i &lt; 2 ∧ 0 ≤ j ∧ j ≤ 2 ∧ 2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2 ∧ ¬(j &lt; 2)",
              "I"
             ],
             "rhs": [
-             "2 − (i + 1) &lt; z3",
+             "2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
              "I"
             ],
             "lines": [],
@@ -1803,7 +1803,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "2 − (i + 1) &lt; z3",
+           "2 − (i + 1) &lt; z3 ∧ i + 1 ≤ 2",
            "I"
           ],
           "post": [
@@ -1816,7 +1816,7 @@
           ],
           "marks": {
            "pre": [
-            "2 − <span class=\"sb\">(i + 1)</span> &lt; z3",
+            "2 − <span class=\"sb\">(i + 1)</span> &lt; z3 ∧ <span class=\"sb\">i + 1</span> ≤ 2",
             "I"
            ],
            "post": [

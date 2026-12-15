@@ -1,5 +1,5 @@
 {
- "commit": "57381f6f94da33c85bfd1f9edf73e24bf95763ff",
+ "commit": "4262168e66fd95c20a866b9711c7476842734f60",
  "uncommitted_changes": "",
  "interpreter": "generator/.venv/bin/python",
  "versions": {
@@ -9,7 +9,7 @@
   "z3": "5.1.0"
  },
  "machine": "Apple M4 Pro",
- "started": "2026-12-10 02:50:13",
+ "started": "2026-12-14 21:56:05",
  "what": "identical ['bell', 'parh', 'cluster', 'rus', 'qft', 'tgate', 'qftloop', 'hubbardlcu', 'hubbardqsp', 'qpe', 'qftq', 'bk', 'trotter', 'iqft']",
- "waited_for_quiet_s": 95
+ "waited_for_quiet_s": 30
 }

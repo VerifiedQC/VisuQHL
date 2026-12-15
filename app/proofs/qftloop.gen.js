@@ -17,7 +17,7 @@
   "j2": "bit",
   "j3": "bit",
   "l": [
-   1,
+   0,
    3
   ]
  },
@@ -383,7 +383,7 @@
            "I"
           ],
           "rhs": [
-           "3 − (l + 1) &lt; z1",
+           "3 − (l + 1) &lt; z1 ∧ l + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CR\">C(R<sub>l + 1</sub>)</span>[q[l + 1], q[1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CR\">C(R<sub>l + 1</sub>)</span>[q[l + 1], q[1]]"
           ],
           "lines": [],
@@ -412,7 +412,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 − (l + 1) &lt; z1",
+           "3 − (l + 1) &lt; z1 ∧ l + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CR\">C(R<sub>l + 1</sub>)</span>[q[l + 1], q[1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CR\">C(R<sub>l + 1</sub>)</span>[q[l + 1], q[1]]"
           ],
           "post": [
@@ -425,7 +425,7 @@
           ],
           "marks": {
            "pre": [
-            "3 − <span class=\"sb\">(l + 1)</span> &lt; z1",
+            "3 − <span class=\"sb\">(l + 1)</span> &lt; z1 ∧ <span class=\"sb\">l + 1</span> ≤ 3",
             "<span class=\"nm\" data-def=\"CR\">C(R<sub><span class=\"sb\">l + 1</span></sub>)</span>[q[<span class=\"sb\">l + 1</span>], q[1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CR\">C(R<sub><span class=\"sb\">l + 1</span></sub>)</span>[q[<span class=\"sb\">l + 1</span>], q[1]]"
            ],
            "post": [

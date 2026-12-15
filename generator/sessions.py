@@ -960,7 +960,7 @@ def check(typer, sim):
         if not _blocks_inside(groups, g):
             raise AssertionError(f'the loci are finer than the computed state after line {key}: '
                                  f'rules {typer.gamma_json(g)}, state groups {groups}')
-        if key != 'post' and key in typer.at:  # the first pass, as the row shows it
+        if key in typer.at:  # the first pass, as the row shows it; the post row joins every final state
             for _env, vec in sim.records[key].values():
                 if vec is not None:
                     for s in sim.samples:

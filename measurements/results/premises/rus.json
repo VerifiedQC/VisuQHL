@@ -66,5 +66,5 @@
    "note": "eigenvalues 0 and c (r * P*P = tr(P) * P with r = 2), c = |c0|^2+|c1|^2"
   }
  ],
- "seconds": 0.33
+ "seconds": 0.31
 }

@@ -13,13 +13,22 @@
   "j2": "bit",
   "j3": "bit",
   "l": [
-   1,
+   0,
    3
   ]
  },
  "references": 7,
  "not_enumerated": [],
  "instances": [
+  {
+   "kind": "gate",
+   "name": "CR",
+   "args": [
+    "0"
+   ],
+   "used": false,
+   "unitary": "proved"
+  },
   {
    "kind": "gate",
    "name": "CR",
@@ -55,6 +64,118 @@
    ],
    "used": false,
    "unitary": "proved"
+  },
+  {
+   "kind": "predicate",
+   "name": "Inv",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Inv",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Inv",
+   "args": [
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Inv",
+   "args": [
+    "0",
+    "0",
+    "1",
+    "1"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Inv",
+   "args": [
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Inv",
+   "args": [
+    "0",
+    "1",
+    "0",
+    "1"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Inv",
+   "args": [
+    "0",
+    "1",
+    "1",
+    "0"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
+  },
+  {
+   "kind": "predicate",
+   "name": "Inv",
+   "args": [
+    "0",
+    "1",
+    "1",
+    "1"
+   ],
+   "used": false,
+   "lower": "proved",
+   "upper": "proved",
+   "note": ""
   },
   {
    "kind": "predicate",
@@ -713,5 +834,5 @@
    "note": ""
   }
  ],
- "seconds": 0.06
+ "seconds": 0.07
 }

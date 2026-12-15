@@ -1269,5 +1269,57 @@ class UpperBoundTests(unittest.TestCase):
                 self.assertEqual(q.SAMPLED_SESSIONS in notes, expect and bool(extra))
 
 
+def walk(n):
+    yield n
+    for k in n.get('kids', []):
+        yield from walk(k)
+
+
+class ReviewOfDecember14Tests(unittest.TestCase):
+    """The precondition of an assignment or a measurement keeps the variable in its declared range, also in states that
+    a premise admits and the program does not reach. A sampled counterexample is confirmed with more digits."""
+
+    def test_unreachable_loop_cannot_leave_the_range(self):
+        # {true} while x = 1 do x := x + 1 od {x = 0} is a sub-triple of the tree: from x = 1 it ends in x = 2.
+        ctx = context(cvars={'x': (0, 1)})
+        prog = with_loop('x := 0; while x = 1 do x := x + 1 od', TRIVIAL, q.parse_expr('1 - x'))
+        root = q.Generator(ctx).generate(prog, TRIVIAL, (q.parse_expr('x = 0'), q.QId()))
+        self.assertEqual(q.summarize(root).get('fails'), 2)
+
+    def test_range_bound_only_when_not_implied(self):
+        ctx = context(cvars={'k': 'nat', 'l': (1, 3), 'b': 'bit'})
+        gen = q.Generator(ctx)
+        self.assertEqual(gen.range_cond('k', q.parse_expr('k + 1')), q.TRUE)  # k >= 0 gives k + 1 >= 0
+        self.assertEqual(q.show(gen.range_cond('l', q.parse_expr('l + 1')), False), 'l + 1 ≤ 3')
+        self.assertEqual(gen.range_cond('b', q.Num(2)), q.FALSE)
+        self.assertEqual(gen.range_cond('l', q.Num(2)), q.TRUE)
+
+    def test_measurement_outcome_outside_the_range(self):
+        P = [sp.Matrix([[1, 0], [0, 0]]), sp.Matrix([[0, 0], [0, 1]])]
+        # Reachable, the value analysis stops generation. Unreachable, the precondition of the measurement is false.
+        ctx = context(cvars={'m': (1, 1), 'x': 'bit'}, meas={'M': P})
+        with self.assertRaisesRegex(q.RangeError, 'm can be 0'):
+            derive(ctx, 'm := M[q]', TRIVIAL, TRIVIAL)
+        root = derive(ctx, 'x := 0; if x = 1 then m := M[q] else skip fi', TRIVIAL, TRIVIAL)
+        meas = [n for n in walk(root) if n['rule'] == 'MeasΣ']
+        self.assertEqual([n['pre'][0] for n in meas], [q.FALSE])
+
+    def test_cancelling_large_angles_are_not_a_counterexample(self):
+        # R(10^9 + t) R(-10^9) R(-t) = I exactly; in double precision e^{i(10^9 + t)} loses about 7 digits.
+        t = sp.Symbol('t', real=True)
+        R = lambda a: sp.diag(1, sp.exp(sp.I * a))  # noqa: E731
+        plus = sp.Matrix([1, 1]) / sp.sqrt(2)
+        ctx = context(gates={'G1': R(10**9 + t), 'G2': R(-10**9), 'G3': R(-t)}, preds={'P': plus * plus.H}, params=[t])
+        root = derive(ctx, 'G1[q]; G2[q]; G3[q]', (q.TRUE, q.QName('P')), (q.TRUE, q.QName('P')))
+        self.assertNotIn('fails', q.summarize(root))
+
+    def test_a_real_counterexample_is_still_reported(self):
+        t = sp.Symbol('t', real=True)
+        plus = sp.Matrix([1, 1]) / sp.sqrt(2)
+        ctx = context(gates={'G': sp.diag(1, sp.exp(sp.I * t))}, preds={'P': plus * plus.H}, params=[t])
+        root = derive(ctx, 'G[q]', (q.TRUE, q.QName('P')), (q.TRUE, q.QName('P')))
+        self.assertIn('fails', q.summarize(root))
+
+
 if __name__ == '__main__':
     unittest.main()

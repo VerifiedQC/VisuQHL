@@ -260,7 +260,7 @@
            "<span class=\"nm\" data-def=\"J\">J</span>(i)"
           ],
           "rhs": [
-           "true",
+           "i + 1 ≤ 3",
            "H[x[i]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"J\">J</span>(i + 1)</span>)H[x[i]]"
           ],
           "lines": [],
@@ -272,11 +272,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "i + 1 ≤ 3",
            "H[x[i]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"J\">J</span>(i + 1)</span>)H[x[i]]"
           ],
           "post": [
-           "true",
+           "i + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"J\">J</span>(i + 1)"
           ],
           "prog": "H[x[i]]",
@@ -291,7 +291,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "i + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"J\">J</span>(i + 1)"
           ],
           "post": [
@@ -304,7 +304,7 @@
           ],
           "marks": {
            "pre": [
-            "true",
+            "<span class=\"sb\">i + 1</span> ≤ 3",
             "<span class=\"nm\" data-def=\"J\">J</span>(<span class=\"sb\">i + 1</span>)"
            ],
            "post": [
@@ -347,7 +347,7 @@
            "I"
           ],
           "rhs": [
-           "3 ∸ (i + 1) &lt; z1",
+           "3 ∸ (i + 1) &lt; z1 ∧ i + 1 ≤ 3",
            "H[x[i]]<sup>†</sup>IH[x[i]]"
           ],
           "lines": [],
@@ -359,11 +359,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (i + 1) &lt; z1",
+           "3 ∸ (i + 1) &lt; z1 ∧ i + 1 ≤ 3",
            "H[x[i]]<sup>†</sup>IH[x[i]]"
           ],
           "post": [
-           "3 ∸ (i + 1) &lt; z1",
+           "3 ∸ (i + 1) &lt; z1 ∧ i + 1 ≤ 3",
            "I"
           ],
           "prog": "H[x[i]]",
@@ -378,7 +378,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (i + 1) &lt; z1",
+           "3 ∸ (i + 1) &lt; z1 ∧ i + 1 ≤ 3",
            "I"
           ],
           "post": [
@@ -391,7 +391,7 @@
           ],
           "marks": {
            "pre": [
-            "3 ∸ <span class=\"sb\">(i + 1)</span> &lt; z1",
+            "3 ∸ <span class=\"sb\">(i + 1)</span> &lt; z1 ∧ <span class=\"sb\">i + 1</span> ≤ 3",
             "I"
            ],
            "post": [

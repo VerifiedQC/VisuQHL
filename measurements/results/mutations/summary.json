@@ -8,31 +8,27 @@
   "duplicate": 5
  },
  "outcomes": {
-  "fails": 300,
+  "fails": 305,
   "hole only": 61,
-  "passes all checks": 90,
+  "passes all checks": 85,
   "tested only": 0,
   "error": 14,
   "timeout": 2
  },
  "passes_all_checks_partial_correctness": 0,
  "records_by_run": {
-  "run1": 302,
-  "run2": 32,
-  "run3": 166
+  "run1": 500
  },
  "mutants_run_by_run": {
-  "run1": 269,
-  "run2": 32,
-  "run3": 166
+  "run1": 467
  },
- "does_not_pass": 377,
- "with_counterexample": 300,
+ "does_not_pass": 382,
+ "with_counterexample": 305,
  "by_kind": {
   "loop invariant": {
-   "fails": 182,
+   "fails": 187,
    "hole only": 29,
-   "passes all checks": 83,
+   "passes all checks": 78,
    "tested only": 0,
    "error": 14,
    "timeout": 2
@@ -168,17 +164,17 @@
    "timeout": 0
   },
   "inv-drop-conjunct-k": {
-   "fails": 16,
+   "fails": 18,
    "hole only": 0,
-   "passes all checks": 39,
+   "passes all checks": 37,
    "tested only": 0,
    "error": 4,
    "timeout": 0
   },
   "inv-weaken-conjunct-k": {
-   "fails": 16,
+   "fails": 18,
    "hole only": 0,
-   "passes all checks": 39,
+   "passes all checks": 37,
    "tested only": 0,
    "error": 4,
    "timeout": 0
@@ -192,9 +188,9 @@
    "timeout": 0
   },
   "inv-classical-true": {
-   "fails": 10,
+   "fails": 11,
    "hole only": 0,
-   "passes all checks": 5,
+   "passes all checks": 4,
    "tested only": 0,
    "error": 2,
    "timeout": 0
@@ -242,9 +238,9 @@
    "timeout": 0
   },
   "qftq": {
-   "fails": 21,
+   "fails": 23,
    "hole only": 6,
-   "passes all checks": 2,
+   "passes all checks": 0,
    "tested only": 0,
    "error": 0,
    "timeout": 0
@@ -306,17 +302,16 @@
    "timeout": 0
   },
   "qftloop": {
-   "fails": 8,
+   "fails": 11,
    "hole only": 2,
-   "passes all checks": 5,
+   "passes all checks": 2,
    "tested only": 0,
    "error": 0,
    "timeout": 0
   }
  },
  "classical_relation_of_passing": {
-  "weaker": 2,
-  "equivalent": 81
+  "equivalent": 78
  },
  "error_classes": {
   "QubitRangeError, raised by the generator": 14
@@ -374,26 +369,6 @@
    "partial_correctness": false,
    "vc_status": {
     "checked": 5
-   }
-  },
-  {
-   "id": "qftq:11:loop-invariant:2:inv-drop-conjunct-1",
-   "before": "(s < 3, Lad(s, r, x0, x1, x2))",
-   "after": "(true, Lad(s, r, x0, x1, x2))",
-   "classical_relation": "weaker",
-   "partial_correctness": false,
-   "vc_status": {
-    "checked": 23
-   }
-  },
-  {
-   "id": "qftq:12:loop-invariant:2:inv-weaken-conjunct-1",
-   "before": "(s < 3, Lad(s, r, x0, x1, x2))",
-   "after": "(s ≤ 3, Lad(s, r, x0, x1, x2))",
-   "classical_relation": "weaker",
-   "partial_correctness": false,
-   "vc_status": {
-    "checked": 23
    }
   },
   {
@@ -1244,16 +1219,6 @@
    }
   },
   {
-   "id": "qftloop:0:loop-invariant:1:inv-drop-conjunct-1",
-   "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
-   "after": "(l ≤ 3, Inv(l, j1, j2, j3))",
-   "classical_relation": "equivalent",
-   "partial_correctness": false,
-   "vc_status": {
-    "checked": 7
-   }
-  },
-  {
    "id": "qftloop:1:loop-invariant:1:inv-drop-conjunct-2",
    "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
    "after": "(1 ≤ l, Inv(l, j1, j2, j3))",
@@ -1264,29 +1229,9 @@
    }
   },
   {
-   "id": "qftloop:2:loop-invariant:1:inv-weaken-conjunct-1",
-   "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
-   "after": "(0 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
-   "classical_relation": "equivalent",
-   "partial_correctness": false,
-   "vc_status": {
-    "checked": 7
-   }
-  },
-  {
    "id": "qftloop:3:loop-invariant:1:inv-weaken-conjunct-2",
    "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
    "after": "(1 ≤ l ∧ l ≤ 4, Inv(l, j1, j2, j3))",
-   "classical_relation": "equivalent",
-   "partial_correctness": false,
-   "vc_status": {
-    "checked": 7
-   }
-  },
-  {
-   "id": "qftloop:5:loop-invariant:1:inv-classical-true",
-   "before": "(1 ≤ l ∧ l ≤ 3, Inv(l, j1, j2, j3))",
-   "after": "(true, Inv(l, j1, j2, j3))",
    "classical_relation": "equivalent",
    "partial_correctness": false,
    "vc_status": {
@@ -2171,10 +2116,10 @@
  ],
  "tested_only": [],
  "time": {
-  "generate_total_s": 1319.517867965158,
-  "generate_median_s": 1.804401041008532,
-  "generate_max_s": 10.236219000071287,
-  "process_total_s": 1630.2254609665833
+  "generate_total_s": 1357.9180801771581,
+  "generate_median_s": 1.8763677910901606,
+  "generate_max_s": 10.749920915812254,
+  "process_total_s": 1671.930143989157
  },
  "sanity": {
   "base_equals_table1": {

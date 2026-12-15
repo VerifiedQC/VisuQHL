@@ -1,12 +1,12 @@
 annotations 70, mutants generated 500, run 467, not run 33 (duplicate 5, not applicable 18, unchanged 10); time limit 120 s per mutant
 
 columns: run = mutants run; hole = hole only; pass = passes all checks; tested = tested only (exact example); t/o = timeout
-records by run: run1 302 (269 run), run2 32 (32 run), run3 166 (166 run) (run-info.json lists the code of each run)
+records by run: run1 500 (467 run) (run-info.json lists the code of each run)
                                     run  fails  hole   pass tested error   t/o
-all                                 467    300    61     90      0    14     2
+all                                 467    305    61     85      0    14     2
 
 by annotation kind
-loop invariant                      310    182    29     83      0    14     2
+loop invariant                      310    187    29     78      0    14     2
 bound function                      128     96    32      0      0     0     0
 intermediate assertion               29     22     0      7      0     0     0
 
@@ -25,10 +25,10 @@ bound-minus-1                        32     32     0      0      0     0     0
 bound-missing                        32      0    32      0      0     0     0
 inv-shift-counter-quantum+1          31     31     0      0      0     0     0
 inv-shift-counter-quantum-1          31     27     0      0      0     4     0
-inv-drop-conjunct-k                  59     16     0     39      0     4     0
-inv-weaken-conjunct-k                59     16     0     39      0     4     0
+inv-drop-conjunct-k                  59     18     0     37      0     4     0
+inv-weaken-conjunct-k                59     18     0     37      0     4     0
 inv-shift-counter-classical          17     17     0      0      0     0     0
-inv-classical-true                   17     10     0      5      0     2     0
+inv-classical-true                   17     11     0      4      0     2     0
 
 by example
 qft                                  25     20     0      5      0     0     0
@@ -36,7 +36,7 @@ rus                                   7      5     2      0      0     0     0
 bell                                  0      0     0      0      0     0     0
 parh                                  9      7     2      0      0     0     0
 cluster                              18     14     4      0      0     0     0
-qftq                                 29     21     6      2      0     0     0
+qftq                                 29     23     6      0      0     0     0
 iqft                                 29     21     6      0      0     2     0
 qpe                                  51     39    10      0      0     2     0
 trotter (numeric)                    57     35     5     17      0     0     0
@@ -44,22 +44,19 @@ bk                                   34     15     4     11      0     2     2
 hubbardlcu (numeric)                 64     38     8     15      0     3     0
 hubbardqsp (numeric)                129     77    12     35      0     5     0
 tgate                                 0      0     0      0      0     0     0
-qftloop                              15      8     2      5      0     0     0
+qftloop                              15     11     2      2      0     0     0
 
-does not pass: 377, of which with a counterexample (fails): 300 (79.6 %)
+does not pass: 382, of which with a counterexample (fails): 305 (79.8 %)
 
-passes all checks: 90
-    81  classical part of an invariant changed, equivalent to the original under the declared ranges (Z3)
+passes all checks: 85
+    78  classical part of an invariant changed, equivalent to the original under the declared ranges (Z3)
      6  assert-missing
-     2  classical part of an invariant changed, weaker than the original under the declared ranges (Z3)
      1  assert-next
         qft:4:intermediate-assertion:1:assert-missing: (true, P1(j1, j2, j3)) -> (none)
         qft:9:intermediate-assertion:2:assert-missing: (true, Q1(j1, j2, j3)) -> (none)
         qft:14:intermediate-assertion:3:assert-missing: (true, Q1P2(j1, j2, j3)) -> (none)
         qft:19:intermediate-assertion:4:assert-missing: (true, Q1Q2(j1, j2, j3)) -> (none)
         qft:24:intermediate-assertion:5:assert-missing: (true, Bs(j1, j2, j3)) -> (none)
-        qftq:11:loop-invariant:2:inv-drop-conjunct-1: (s < 3, Lad(s, r, x0, x1, x2)) -> (true, Lad(s, r, x0, x1, x2))
-        qftq:12:loop-invariant:2:inv-weaken-conjunct-1: (s < 3, Lad(s, r, x0, x1, x2)) -> (s ≤ 3, Lad(s, r, x0, x1, x2))
         trotter:53:intermediate-assertion:1:assert-next: (true, PF) -> (true, Post)
         trotter:57:intermediate-assertion:1:assert-missing: (true, PF) -> (none)
 hole only: 61
@@ -88,7 +85,7 @@ timeout: 2
         bk:6:loop-invariant:1:inv-quantum-I: (0 ≤ l ∧ l ≤ 2, J(l)) -> (0 ≤ l ∧ l ≤ 2, I)
         bk:25:loop-invariant:2:inv-quantum-I: (0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, Ac(l, k)) -> (0 ≤ l ∧ l < 2 ∧ 0 ≤ k ∧ k ≤ 4, I)
 
-time: generate total 1319.5 s, median 1.80 s, max 10.2 s (runs that finished); all processes 1630.2 s
+time: generate total 1357.9 s, median 1.88 s, max 10.7 s (runs that finished); all processes 1671.9 s
 
 sanity checks
   base marks equal to Table 1 for every example: True 

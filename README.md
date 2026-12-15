@@ -42,8 +42,12 @@ This prints the derivation of the repeat-until-success (RUS) program with a mark
 writes its data file to `app/proofs/`. Then open `app/index.html` in a browser and pick an example from the menu. The
 data files of all examples are already in the repository, so the viewer also works before you run anything.
 
-The marks are ✓ for checked exactly, ≈ for tested on random samples, ✗ for fails with a counterexample and ? for a
-hole.
+The marks are ✓ for checked exactly, ≈ for tested on random samples, ✗ for fails and ? for a hole. A classical part
+fails with a counterexample, a model from Z3. A quantum part fails with a numerical violation, a sampled value at
+which B − A has an eigenvalue below the tolerance. In the exact (SymPy) examples the eigenvalue is computed in floating
+point and again with 50 digits, with the tolerance −10^-9. In the three numeric (NumPy) examples trotter, hubbardlcu and
+hubbardqsp it is computed once in double precision, with the tolerance −10^-8. A violation is strong numerical evidence
+but not a proof: with parameters as large as 10^60, 50 digits can lose the small terms.
 
 ## What the marks guarantee
 
@@ -96,7 +100,7 @@ line too early, and `qftloop.py` one whose loop invariant admits `l = 0`.
 | Steps | The same derivation split into smaller steps |
 
 Clicking a line, a box, a tree node or a step selects it in every view. The bar at the bottom shows how the selected
-verification condition was checked, and its counterexample when it fails. Run steps through one execution of the
+verification condition was checked, and its counterexample or violation when it fails. Run steps through one execution of the
 program and asks for the outcome at each measurement. Export saves the automaton as SVG and the steps as LaTeX.
 
 The Γ column lists after each line which qubits may be entangled and the state of each group. The groups come from a
@@ -124,7 +128,8 @@ Classical variables hold integers. Expressions use `+ - * ^`, `monus(e1, e2)`, c
 A qubit is a name or an array element `q[e]`. A gate can take classical parameters, as in `U(e1, ..., ej)`.
 
 `Context` takes the qubits, the domain of each classical variable (`'bit'`, `'nat'`, `'int'` or a range) and the
-SymPy matrices of the gates, measurements and predicates. `params` lists the symbols these matrices contain, and
+SymPy matrices of the gates, measurements and predicates. The precondition of `x := e` and of a measurement into `x`
+requires the new value to lie in the domain of `x`, unless the domains of the variables of `e` already imply it. `params` lists the symbols these matrices contain, and
 `normalized=[(c0, c1)]` declares that `c0` and `c1` are the amplitudes of one state. A predicate such as
 `|ψ⟩⟨ψ|` is at most I for a state, so the amplitudes of `ψ` need this declaration. Each loop gets a loop
 invariant and a bound function. The following script is a complete example.
@@ -202,14 +207,7 @@ Each script runs the examples in a temporary copy of the code, once as a warm-up
 the median. Table 2 spends most of its time on its four largest entries, and `--skip-long` leaves them out. Both
 table scripts write `tables.txt` with the rows as they appear in the paper.
 
-`measurements/results/` holds the raw results behind the tables of the paper, measured on an Apple M4 Pro.
-The column n = 7 of Table 2 comes from a later run of the same code, whose logs are the files ending in `-n7`
-in `measurements/results/table2/`.
-The mutation results in `measurements/results/mutations/` come from three runs. The first ran all 467 mutants.
-After the generator began to treat a loop without a bound function as a hole (it had proved partial correctness for an
-outermost loop), the 32 mutants without a bound function were rerun with `--rerun bound-missing`. After a qubit that
-does not exist in a compared classical state began to stop generation with a message that names the qubit, the formula,
-the classical values and the verification condition, the 166 mutants of the four operators whose mutants had stopped
-with an error were rerun with `--rerun inv-drop-conjunct-k,inv-weaken-conjunct-k,inv-shift-counter-quantum-1,inv-classical-true`.
-Each record in `all.json` names its run, and `run-info.json` gives the commit and the SHA-256 of the generator sources
-of each run.
+`measurements/results/` holds the raw results behind the tables of the paper, measured on an Apple M4 Pro at the
+commit in `measurements/results/commit.txt`, with one run of each script.
+The file `limit-n6.json` in `measurements/results/table2/` records an earlier run with N = 6 for qftq and qpe, which
+the time limit of 900 s stopped.

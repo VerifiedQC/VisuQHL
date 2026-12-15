@@ -764,7 +764,7 @@
            "<span class=\"nm\" data-def=\"Had\">Had</span>(c)"
           ],
           "rhs": [
-           "4·x0 + 2·x1 + x2 = 5",
+           "4·x0 + 2·x1 + x2 = 5 ∧ c + 1 ≤ 3",
            "H[q[c]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Had\">Had</span>(c + 1)</span>)H[q[c]]"
           ],
           "lines": [],
@@ -776,11 +776,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "4·x0 + 2·x1 + x2 = 5",
+           "4·x0 + 2·x1 + x2 = 5 ∧ c + 1 ≤ 3",
            "H[q[c]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Had\">Had</span>(c + 1)</span>)H[q[c]]"
           ],
           "post": [
-           "4·x0 + 2·x1 + x2 = 5",
+           "4·x0 + 2·x1 + x2 = 5 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Had\">Had</span>(c + 1)"
           ],
           "prog": "H[q[c]]",
@@ -795,7 +795,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "4·x0 + 2·x1 + x2 = 5",
+           "4·x0 + 2·x1 + x2 = 5 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Had\">Had</span>(c + 1)"
           ],
           "post": [
@@ -808,7 +808,7 @@
           ],
           "marks": {
            "pre": [
-            "4·x0 + 2·x1 + x2 = 5",
+            "4·x0 + 2·x1 + x2 = 5 ∧ <span class=\"sb\">c + 1</span> ≤ 3",
             "<span class=\"nm\" data-def=\"Had\">Had</span>(<span class=\"sb\">c + 1</span>)"
            ],
            "post": [
@@ -851,7 +851,7 @@
            "I"
           ],
           "rhs": [
-           "3 ∸ (c + 1) &lt; z6",
+           "3 ∸ (c + 1) &lt; z6 ∧ c + 1 ≤ 3",
            "H[q[c]]<sup>†</sup>IH[q[c]]"
           ],
           "lines": [],
@@ -863,11 +863,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (c + 1) &lt; z6",
+           "3 ∸ (c + 1) &lt; z6 ∧ c + 1 ≤ 3",
            "H[q[c]]<sup>†</sup>IH[q[c]]"
           ],
           "post": [
-           "3 ∸ (c + 1) &lt; z6",
+           "3 ∸ (c + 1) &lt; z6 ∧ c + 1 ≤ 3",
            "I"
           ],
           "prog": "H[q[c]]",
@@ -882,7 +882,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (c + 1) &lt; z6",
+           "3 ∸ (c + 1) &lt; z6 ∧ c + 1 ≤ 3",
            "I"
           ],
           "post": [
@@ -895,7 +895,7 @@
           ],
           "marks": {
            "pre": [
-            "3 ∸ <span class=\"sb\">(c + 1)</span> &lt; z6",
+            "3 ∸ <span class=\"sb\">(c + 1)</span> &lt; z6 ∧ <span class=\"sb\">c + 1</span> ≤ 3",
             "I"
            ],
            "post": [
@@ -1048,7 +1048,7 @@
            "<span class=\"nm\" data-def=\"Kick\">Kick</span>(c)"
           ],
           "rhs": [
-           "4·x0 + 2·x1 + x2 = 5",
+           "4·x0 + 2·x1 + x2 = 5 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Kick\">Kick</span>(c + 1)</span>)<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]"
           ],
           "lines": [],
@@ -1077,11 +1077,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "4·x0 + 2·x1 + x2 = 5",
+           "4·x0 + 2·x1 + x2 = 5 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Kick\">Kick</span>(c + 1)</span>)<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]"
           ],
           "post": [
-           "4·x0 + 2·x1 + x2 = 5",
+           "4·x0 + 2·x1 + x2 = 5 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Kick\">Kick</span>(c + 1)"
           ],
           "prog": "<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]",
@@ -1096,7 +1096,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "4·x0 + 2·x1 + x2 = 5",
+           "4·x0 + 2·x1 + x2 = 5 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Kick\">Kick</span>(c + 1)"
           ],
           "post": [
@@ -1109,7 +1109,7 @@
           ],
           "marks": {
            "pre": [
-            "4·x0 + 2·x1 + x2 = 5",
+            "4·x0 + 2·x1 + x2 = 5 ∧ <span class=\"sb\">c + 1</span> ≤ 3",
             "<span class=\"nm\" data-def=\"Kick\">Kick</span>(<span class=\"sb\">c + 1</span>)"
            ],
            "post": [
@@ -1152,7 +1152,7 @@
            "I"
           ],
           "rhs": [
-           "3 ∸ (c + 1) &lt; z5",
+           "3 ∸ (c + 1) &lt; z5 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]<sup>†</sup>I<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]"
           ],
           "lines": [],
@@ -1181,11 +1181,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (c + 1) &lt; z5",
+           "3 ∸ (c + 1) &lt; z5 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]<sup>†</sup>I<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]"
           ],
           "post": [
-           "3 ∸ (c + 1) &lt; z5",
+           "3 ∸ (c + 1) &lt; z5 ∧ c + 1 ≤ 3",
            "I"
           ],
           "prog": "<span class=\"nm\" data-def=\"CU\">C(U<sup>2<sup>2 − c</sup></sup>)</span>[q[c], q[3]]",
@@ -1200,7 +1200,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (c + 1) &lt; z5",
+           "3 ∸ (c + 1) &lt; z5 ∧ c + 1 ≤ 3",
            "I"
           ],
           "post": [
@@ -1213,7 +1213,7 @@
           ],
           "marks": {
            "pre": [
-            "3 ∸ <span class=\"sb\">(c + 1)</span> &lt; z5",
+            "3 ∸ <span class=\"sb\">(c + 1)</span> &lt; z5 ∧ <span class=\"sb\">c + 1</span> ≤ 3",
             "I"
            ],
            "post": [
@@ -1366,7 +1366,7 @@
            "<span class=\"nm\" data-def=\"IRev\">IRev</span>(s)"
           ],
           "rhs": [
-           "true",
+           "s + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"IRev\">IRev</span>(s + 1)</span>)<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]"
           ],
           "lines": [],
@@ -1395,11 +1395,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "s + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"IRev\">IRev</span>(s + 1)</span>)<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]"
           ],
           "post": [
-           "true",
+           "s + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"IRev\">IRev</span>(s + 1)"
           ],
           "prog": "<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]",
@@ -1414,7 +1414,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "s + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"IRev\">IRev</span>(s + 1)"
           ],
           "post": [
@@ -1427,7 +1427,7 @@
           ],
           "marks": {
            "pre": [
-            "true",
+            "<span class=\"sb\">s + 1</span> ≤ 3",
             "<span class=\"nm\" data-def=\"IRev\">IRev</span>(<span class=\"sb\">s + 1</span>)"
            ],
            "post": [
@@ -1470,7 +1470,7 @@
            "I"
           ],
           "rhs": [
-           "1 ∸ (s + 1) &lt; z4",
+           "1 ∸ (s + 1) &lt; z4 ∧ s + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]<sup>†</sup>I<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]"
           ],
           "lines": [],
@@ -1499,11 +1499,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "1 ∸ (s + 1) &lt; z4",
+           "1 ∸ (s + 1) &lt; z4 ∧ s + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]<sup>†</sup>I<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]"
           ],
           "post": [
-           "1 ∸ (s + 1) &lt; z4",
+           "1 ∸ (s + 1) &lt; z4 ∧ s + 1 ≤ 3",
            "I"
           ],
           "prog": "<span class=\"nm\" data-def=\"SWAP\">SWAP</span>[q[s], q[2 − s]]",
@@ -1518,7 +1518,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "1 ∸ (s + 1) &lt; z4",
+           "1 ∸ (s + 1) &lt; z4 ∧ s + 1 ≤ 3",
            "I"
           ],
           "post": [
@@ -1531,7 +1531,7 @@
           ],
           "marks": {
            "pre": [
-            "1 ∸ <span class=\"sb\">(s + 1)</span> &lt; z4",
+            "1 ∸ <span class=\"sb\">(s + 1)</span> &lt; z4 ∧ <span class=\"sb\">s + 1</span> ≤ 3",
             "I"
            ],
            "post": [
@@ -1745,7 +1745,7 @@
            "<span class=\"nm\" data-def=\"Lad\">Ladder</span>(2 − s, s − r)"
           ],
           "post": [
-           "true",
+           "s + 1 ≤ 3",
            "H[q[2 − s]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Stage\">Stage</span>(3 − (s + 1))</span>)H[q[2 − s]]"
           ],
           "prog": "<b>while</b> r &lt; s <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]; r := r + 1</span> <b>od</b>",
@@ -1807,7 +1807,7 @@
                  "<span class=\"nm\" data-def=\"Lad\">Ladder</span>(2 − s, s − r)"
                 ],
                 "rhs": [
-                 "s &lt; 3",
+                 "s &lt; 3 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Lad\">Ladder</span>(2 − s, s − (r + 1))</span>)<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]"
                 ],
                 "lines": [],
@@ -1836,11 +1836,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "s &lt; 3",
+                 "s &lt; 3 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Lad\">Ladder</span>(2 − s, s − (r + 1))</span>)<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]"
                 ],
                 "post": [
-                 "s &lt; 3",
+                 "s &lt; 3 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"Lad\">Ladder</span>(2 − s, s − (r + 1))"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]",
@@ -1855,7 +1855,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "s &lt; 3",
+                 "s &lt; 3 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"Lad\">Ladder</span>(2 − s, s − (r + 1))"
                 ],
                 "post": [
@@ -1868,7 +1868,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "s &lt; 3",
+                  "s &lt; 3 ∧ <span class=\"sb\">r + 1</span> ≤ 2",
                   "<span class=\"nm\" data-def=\"Lad\">Ladder</span>(2 − s, s − <span class=\"sb\">(r + 1)</span>)"
                  ],
                  "post": [
@@ -1911,7 +1911,7 @@
                  "I"
                 ],
                 "rhs": [
-                 "s ∸ (r + 1) &lt; z1",
+                 "s ∸ (r + 1) &lt; z1 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]<sup>†</sup>I<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]"
                 ],
                 "lines": [],
@@ -1940,11 +1940,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "s ∸ (r + 1) &lt; z1",
+                 "s ∸ (r + 1) &lt; z1 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]<sup>†</sup>I<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]"
                 ],
                 "post": [
-                 "s ∸ (r + 1) &lt; z1",
+                 "s ∸ (r + 1) &lt; z1 ∧ r + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]",
@@ -1959,7 +1959,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "s ∸ (r + 1) &lt; z1",
+                 "s ∸ (r + 1) &lt; z1 ∧ r + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
@@ -1972,7 +1972,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "s ∸ <span class=\"sb\">(r + 1)</span> &lt; z1",
+                  "s ∸ <span class=\"sb\">(r + 1)</span> &lt; z1 ∧ <span class=\"sb\">r + 1</span> ≤ 2",
                   "I"
                  ],
                  "post": [
@@ -2015,7 +2015,7 @@
              "<span class=\"nm\" data-def=\"Lad\">Ladder</span>(2 − s, s − r)"
             ],
             "rhs": [
-             "true",
+             "s + 1 ≤ 3",
              "H[q[2 − s]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Stage\">Stage</span>(3 − (s + 1))</span>)H[q[2 − s]]"
             ],
             "lines": [],
@@ -2029,11 +2029,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "s + 1 ≤ 3",
            "H[q[2 − s]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Stage\">Stage</span>(3 − (s + 1))</span>)H[q[2 − s]]"
           ],
           "post": [
-           "true",
+           "s + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Stage\">Stage</span>(3 − (s + 1))"
           ],
           "prog": "H[q[2 − s]]",
@@ -2048,7 +2048,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "s + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Stage\">Stage</span>(3 − (s + 1))"
           ],
           "post": [
@@ -2061,7 +2061,7 @@
           ],
           "marks": {
            "pre": [
-            "true",
+            "<span class=\"sb\">s + 1</span> ≤ 3",
             "<span class=\"nm\" data-def=\"Stage\">Stage</span>(3 − <span class=\"sb\">(s + 1)</span>)"
            ],
            "post": [
@@ -2109,7 +2109,7 @@
            "I"
           ],
           "rhs": [
-           "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+           "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
            "I"
           ],
           "lines": [],
@@ -2121,11 +2121,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+           "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
            "I"
           ],
           "post": [
-           "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+           "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
            "I"
           ],
           "prog": "r := 0",
@@ -2140,11 +2140,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+           "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
            "I"
           ],
           "post": [
-           "3 ∸ (s + 1) &lt; z2",
+           "3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
            "H[q[2 − s]]<sup>†</sup>IH[q[2 − s]]"
           ],
           "prog": "<b>while</b> r &lt; s <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]; r := r + 1</span> <b>od</b>",
@@ -2161,11 +2161,11 @@
             "status": "rule",
             "note": "",
             "pre": [
-             "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+             "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
              "I"
             ],
             "post": [
-             "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ ¬(r &lt; s)",
+             "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ ¬(r &lt; s)",
              "I"
             ],
             "prog": "<b>while</b> r &lt; s <b>do</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]; r := r + 1</span> <b>od</b>",
@@ -2182,11 +2182,11 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ r &lt; s",
+               "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r &lt; s",
                "I"
               ],
               "post": [
-               "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+               "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
                "I"
               ],
               "prog": "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]; r := r + 1",
@@ -2202,11 +2202,11 @@
                 "note": "classical: Z3; quantum: equal for r=0, s=1 (SymPy); equal for r=0, s=2 (SymPy); equal for r=1, s=2 (SymPy)",
                 "entail": true,
                 "lhs": [
-                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ r &lt; s",
+                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r &lt; s",
                  "I"
                 ],
                 "rhs": [
-                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]<sup>†</sup>I<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]"
                 ],
                 "lines": [],
@@ -2219,7 +2219,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ r &lt; s",
+                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r &lt; s",
                  ""
                 ],
                 "rhs": [
@@ -2235,11 +2235,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]<sup>†</sup>I<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]"
                 ],
                 "post": [
-                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]",
@@ -2254,11 +2254,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
-                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
                  "I"
                 ],
                 "prog": "r := r + 1",
@@ -2275,7 +2275,7 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ r &lt; s ∧ s ∸ r = z3",
+               "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r &lt; s ∧ s ∸ r = z3",
                "I"
               ],
               "post": [
@@ -2295,11 +2295,11 @@
                 "note": "classical: Z3; quantum: equal for r=0, s=1 (SymPy); equal for r=0, s=2 (SymPy); equal for r=1, s=2 (SymPy)",
                 "entail": true,
                 "lhs": [
-                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ r &lt; s ∧ s ∸ r = z3",
+                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r &lt; s ∧ s ∸ r = z3",
                  "I"
                 ],
                 "rhs": [
-                 "s ∸ (r + 1) &lt; z3",
+                 "s ∸ (r + 1) &lt; z3 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]<sup>†</sup>I<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]"
                 ],
                 "lines": [],
@@ -2312,7 +2312,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ r &lt; s ∧ s ∸ r = z3",
+                 "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ r &lt; s ∧ s ∸ r = z3",
                  ""
                 ],
                 "rhs": [
@@ -2328,11 +2328,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "s ∸ (r + 1) &lt; z3",
+                 "s ∸ (r + 1) &lt; z3 ∧ r + 1 ≤ 2",
                  "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]<sup>†</sup>I<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]"
                 ],
                 "post": [
-                 "s ∸ (r + 1) &lt; z3",
+                 "s ∸ (r + 1) &lt; z3 ∧ r + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "<span class=\"nm\" data-def=\"CRi\">C(R<sub>s − r + 1</sub><sup>−1</sup>)</span>[q[2 − s], q[2 − r]]",
@@ -2347,7 +2347,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "s ∸ (r + 1) &lt; z3",
+                 "s ∸ (r + 1) &lt; z3 ∧ r + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
@@ -2360,7 +2360,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "s ∸ <span class=\"sb\">(r + 1)</span> &lt; z3",
+                  "s ∸ <span class=\"sb\">(r + 1)</span> &lt; z3 ∧ <span class=\"sb\">r + 1</span> ≤ 2",
                   "I"
                  ],
                  "post": [
@@ -2380,7 +2380,7 @@
               "note": "classical: Z3; quantum: same predicate",
               "entail": true,
               "lhs": [
-               "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2",
+               "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
                "I"
               ],
               "rhs": [
@@ -2399,11 +2399,11 @@
             "note": "classical: Z3; quantum: equal for s=0 (SymPy); equal for s=1 (SymPy); equal for s=2 (SymPy)",
             "entail": true,
             "lhs": [
-             "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ ¬(r &lt; s)",
+             "s &lt; 3 ∧ 3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3 ∧ ¬(r &lt; s)",
              "I"
             ],
             "rhs": [
-             "3 ∸ (s + 1) &lt; z2",
+             "3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
              "H[q[2 − s]]<sup>†</sup>IH[q[2 − s]]"
             ],
             "lines": [],
@@ -2417,11 +2417,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (s + 1) &lt; z2",
+           "3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
            "H[q[2 − s]]<sup>†</sup>IH[q[2 − s]]"
           ],
           "post": [
-           "3 ∸ (s + 1) &lt; z2",
+           "3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
            "I"
           ],
           "prog": "H[q[2 − s]]",
@@ -2436,7 +2436,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (s + 1) &lt; z2",
+           "3 ∸ (s + 1) &lt; z2 ∧ s + 1 ≤ 3",
            "I"
           ],
           "post": [
@@ -2449,7 +2449,7 @@
           ],
           "marks": {
            "pre": [
-            "3 ∸ <span class=\"sb\">(s + 1)</span> &lt; z2",
+            "3 ∸ <span class=\"sb\">(s + 1)</span> &lt; z2 ∧ <span class=\"sb\">s + 1</span> ≤ 3",
             "I"
            ],
            "post": [

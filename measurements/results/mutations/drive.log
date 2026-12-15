@@ -1,723 +1,487 @@
-start 2026-12-10 17:06:50 mutations ['qft', 'rus', 'bell', 'parh', 'cluster', 'qftq', 'iqft', 'qpe', 'trotter', 'bk', 'hubbardlcu', 'hubbardqsp', 'tgate', 'qftloop'] limit 120 s jobs 1 waited 65 s for a quiet machine load 2.23 4.25 3.86
+start 2026-12-14 22:08:37 mutations ['qft', 'rus', 'bell', 'parh', 'cluster', 'qftq', 'iqft', 'qpe', 'trotter', 'bk', 'hubbardlcu', 'hubbardqsp', 'tgate', 'qftloop'] limit 120 s jobs 1 waited 405 s for a quiet machine load 1.37 1.83 2.01
 copy of the project: <copy>
-qft base still a proof {'checked': 6} 0.28
-qft 0 assert-next assert P1 (line 2) fails {'fails': 2, 'checked': 4}  1.22
+qft base passes all checks {'checked': 6} 0.3
+qft 0 assert-next assert P1 (line 2) fails {'fails': 2, 'checked': 4}  1.2
 qft 1 assert-previous assert P1 (line 2) fails {'fails': 2, 'checked': 4}  0.28
 qft 2 assert-shift-argument+1 assert P1 (line 2) fails {'fails': 2, 'checked': 4}  0.29
-qft 3 assert-true-I assert P1 (line 2) fails {'checked': 5, 'fails': 1}  0.28
-qft 4 assert-missing assert P1 (line 2) still a proof {'checked': 5}  0.26
-qft 5 assert-next assert Q1 (line 5) fails {'checked': 4, 'fails': 2}  0.31
+qft 3 assert-true-I assert P1 (line 2) fails {'checked': 5, 'fails': 1}  0.27
+qft 4 assert-missing assert P1 (line 2) passes all checks {'checked': 5}  0.26
+qft 5 assert-next assert Q1 (line 5) fails {'checked': 4, 'fails': 2}  0.32
 qft 6 assert-previous assert Q1 (line 5) fails {'checked': 4, 'fails': 2}  0.32
 qft 7 assert-shift-argument+1 assert Q1 (line 5) fails {'checked': 4, 'fails': 2}  0.3
 qft 8 assert-true-I assert Q1 (line 5) fails {'checked': 5, 'fails': 1}  0.27
-qft 9 assert-missing assert Q1 (line 5) still a proof {'checked': 5}  0.26
-qft 10 assert-next assert Q1P2 (line 7) fails {'checked': 4, 'fails': 2}  0.95
-qft 11 assert-previous assert Q1P2 (line 7) fails {'checked': 4, 'fails': 2}  0.3
-qft 12 assert-shift-argument+1 assert Q1P2 (line 7) fails {'checked': 4, 'fails': 2}  0.31
+qft 9 assert-missing assert Q1 (line 5) passes all checks {'checked': 5}  0.25
+qft 10 assert-next assert Q1P2 (line 7) fails {'checked': 4, 'fails': 2}  0.96
+qft 11 assert-previous assert Q1P2 (line 7) fails {'checked': 4, 'fails': 2}  0.32
+qft 12 assert-shift-argument+1 assert Q1P2 (line 7) fails {'checked': 4, 'fails': 2}  0.32
 qft 13 assert-true-I assert Q1P2 (line 7) fails {'checked': 5, 'fails': 1}  0.36
-qft 14 assert-missing assert Q1P2 (line 7) still a proof {'checked': 5}  0.26
-qft 15 assert-next assert Q1Q2 (line 9) fails {'checked': 4, 'fails': 2}  0.34
+qft 14 assert-missing assert Q1P2 (line 7) passes all checks {'checked': 5}  0.25
+qft 15 assert-next assert Q1Q2 (line 9) fails {'checked': 4, 'fails': 2}  0.38
 qft 16 assert-previous assert Q1Q2 (line 9) fails {'checked': 4, 'fails': 2}  0.32
-qft 17 assert-shift-argument+1 assert Q1Q2 (line 9) fails {'checked': 4, 'fails': 2}  0.32
+qft 17 assert-shift-argument+1 assert Q1Q2 (line 9) fails {'checked': 4, 'fails': 2}  0.33
 qft 18 assert-true-I assert Q1Q2 (line 9) fails {'checked': 5, 'fails': 1}  0.45
-qft 19 assert-missing assert Q1Q2 (line 9) still a proof {'checked': 5}  0.26
-qft 20 assert-next assert Bs (line 11) fails {'checked': 4, 'fails': 2}  4.21
-qft 21 assert-previous assert Bs (line 11) fails {'checked': 4, 'fails': 2}  0.32
-qft 22 assert-shift-argument+1 assert Bs (line 11) fails {'checked': 4, 'fails': 2}  0.35
+qft 19 assert-missing assert Q1Q2 (line 9) passes all checks {'checked': 5}  0.25
+qft 20 assert-next assert Bs (line 11) fails {'checked': 4, 'fails': 2}  4.23
+qft 21 assert-previous assert Bs (line 11) fails {'checked': 4, 'fails': 2}  0.36
+qft 22 assert-shift-argument+1 assert Bs (line 11) fails {'checked': 4, 'fails': 2}  0.38
 qft 23 assert-true-I assert Bs (line 11) fails {'checked': 5, 'fails': 1}  0.47
-qft 24 assert-missing assert Bs (line 11) still a proof {'checked': 5}  0.24
-rus base still a proof {'checked': 4} 0.81
-rus 2 inv-quantum-I loop 1 (line 3, counter k) fails {'tested': 1, 'checked': 3, 'fails': 1}  1.25
-rus 5 inv-quantum-swap loop 1 (line 3, counter k) fails {'fails': 2, 'checked': 2}  0.53
-rus 6 inv-missing loop 1 (line 3, counter k) hole only {'hole': 1}  0.41
+qft 24 assert-missing assert Bs (line 11) passes all checks {'checked': 5}  0.24
+rus base passes all checks {'checked': 4} 0.8
+rus 2 inv-quantum-I loop 1 (line 3, counter k) fails {'tested': 1, 'checked': 3, 'fails': 1}  1.22
+rus 5 inv-quantum-swap loop 1 (line 3, counter k) fails {'fails': 2, 'checked': 2}  0.51
+rus 6 inv-missing loop 1 (line 3, counter k) hole only {'hole': 1}  0.4
 rus 7 bound-constant-0 loop 1 (line 3, counter k) fails {'checked': 3, 'fails': 1}  0.76
-rus 8 bound-counter loop 1 (line 3, counter k) fails {'checked': 3, 'fails': 1}  0.77
-rus 9 bound-minus-1 loop 1 (line 3, counter k) fails {'checked': 3, 'fails': 1}  0.77
-rus 10 bound-missing loop 1 (line 3, counter k) timeout   120.01
-bell base still a proof {'checked': 1} 0.04
-parh base still a proof {'checked': 5} 0.05
+rus 8 bound-counter loop 1 (line 3, counter k) fails {'checked': 3, 'fails': 1}  0.75
+rus 9 bound-minus-1 loop 1 (line 3, counter k) fails {'checked': 3, 'fails': 1}  0.76
+rus 10 bound-missing loop 1 (line 3, counter k) hole only {'checked': 2}  0.69
+bell base passes all checks {'checked': 1} 0.02
+parh base passes all checks {'checked': 5} 0.05
 parh 2 inv-quantum-I loop 1 (line 2, counter i) fails {'checked': 4, 'fails': 1}  0.04
-parh 3 inv-shift-counter-quantum+1 loop 1 (line 2, counter i) fails {'fails': 2, 'checked': 3}  0.05
-parh 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter i) fails {'checked': 3, 'fails': 2}  0.05
-parh 5 inv-quantum-swap loop 1 (line 2, counter i) fails {'fails': 2, 'checked': 2}  0.04
+parh 3 inv-shift-counter-quantum+1 loop 1 (line 2, counter i) fails {'fails': 2, 'checked': 3}  0.06
+parh 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter i) fails {'checked': 3, 'fails': 2}  0.06
+parh 5 inv-quantum-swap loop 1 (line 2, counter i) fails {'fails': 2, 'checked': 2}  0.05
 parh 6 inv-missing loop 1 (line 2, counter i) hole only {'hole': 1}  0.02
 parh 7 bound-constant-0 loop 1 (line 2, counter i) fails {'checked': 4, 'fails': 1}  0.05
 parh 8 bound-counter loop 1 (line 2, counter i) fails {'checked': 4, 'fails': 1}  0.05
 parh 9 bound-minus-1 loop 1 (line 2, counter i) fails {'checked': 4, 'fails': 1}  0.05
-parh 10 bound-missing loop 1 (line 2, counter i) still a proof {'checked': 4}  0.05
-cluster base still a proof {'checked': 11} 0.07
-cluster 2 inv-quantum-I loop 1 (line 2, counter c) fails {'checked': 10, 'fails': 1}  0.06
-cluster 3 inv-shift-counter-quantum+1 loop 1 (line 2, counter c) fails {'fails': 2, 'checked': 9}  0.07
-cluster 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter c) fails {'checked': 9, 'fails': 2}  0.07
-cluster 5 inv-quantum-swap loop 1 (line 2, counter c) fails {'fails': 3, 'checked': 8}  0.07
-cluster 6 inv-missing loop 1 (line 2, counter c) hole only {'hole': 1, 'checked': 6}  0.04
+parh 10 bound-missing loop 1 (line 2, counter i) hole only {'checked': 3}  0.04
+cluster base passes all checks {'checked': 11} 0.07
+cluster 2 inv-quantum-I loop 1 (line 2, counter c) fails {'checked': 10, 'fails': 1}  0.07
+cluster 3 inv-shift-counter-quantum+1 loop 1 (line 2, counter c) fails {'fails': 2, 'checked': 9}  0.09
+cluster 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter c) fails {'checked': 9, 'fails': 2}  0.09
+cluster 5 inv-quantum-swap loop 1 (line 2, counter c) fails {'fails': 3, 'checked': 8}  0.09
+cluster 6 inv-missing loop 1 (line 2, counter c) hole only {'hole': 1, 'checked': 6}  0.05
 cluster 7 bound-constant-0 loop 1 (line 2, counter c) fails {'checked': 10, 'fails': 1}  0.07
-cluster 8 bound-counter loop 1 (line 2, counter c) fails {'checked': 10, 'fails': 1}  0.07
-cluster 9 bound-minus-1 loop 1 (line 2, counter c) fails {'checked': 10, 'fails': 1}  0.07
-cluster 10 bound-missing loop 1 (line 2, counter c) still a proof {'checked': 10}  0.07
+cluster 8 bound-counter loop 1 (line 2, counter c) fails {'checked': 10, 'fails': 1}  0.08
+cluster 9 bound-minus-1 loop 1 (line 2, counter c) fails {'checked': 10, 'fails': 1}  0.08
+cluster 10 bound-missing loop 1 (line 2, counter c) hole only {'checked': 9}  0.06
 cluster 13 inv-quantum-I loop 2 (line 7, counter c) fails {'checked': 10, 'fails': 1}  0.07
-cluster 14 inv-shift-counter-quantum+1 loop 2 (line 7, counter c) fails {'checked': 9, 'fails': 2}  0.07
-cluster 15 inv-shift-counter-quantum-1 loop 2 (line 7, counter c) fails {'checked': 9, 'fails': 2}  0.07
-cluster 16 inv-quantum-swap loop 2 (line 7, counter c) fails {'checked': 8, 'fails': 3}  0.08
+cluster 14 inv-shift-counter-quantum+1 loop 2 (line 7, counter c) fails {'checked': 9, 'fails': 2}  0.08
+cluster 15 inv-shift-counter-quantum-1 loop 2 (line 7, counter c) fails {'checked': 9, 'fails': 2}  0.08
+cluster 16 inv-quantum-swap loop 2 (line 7, counter c) fails {'checked': 8, 'fails': 3}  0.09
 cluster 17 inv-missing loop 2 (line 7, counter c) hole only {'checked': 4, 'hole': 1}  0.05
 cluster 18 bound-constant-0 loop 2 (line 7, counter c) fails {'checked': 10, 'fails': 1}  0.07
 cluster 19 bound-counter loop 2 (line 7, counter c) fails {'checked': 10, 'fails': 1}  0.07
 cluster 20 bound-minus-1 loop 2 (line 7, counter c) fails {'checked': 10, 'fails': 1}  0.07
-cluster 21 bound-missing loop 2 (line 7, counter c) still a proof {'checked': 9}  0.08
-qftq base still a proof {'checked': 23} 1.61
-qftq 2 inv-quantum-I loop 1 (line 2, counter s) fails {'checked': 21, 'fails': 2}  3.73
-qftq 3 inv-shift-counter-quantum+1 loop 1 (line 2, counter s) fails {'fails': 3, 'checked': 20}  1.73
-qftq 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter s) fails {'checked': 20, 'fails': 3}  1.75
-qftq 5 inv-quantum-swap loop 1 (line 2, counter s) fails {'fails': 3, 'checked': 20}  3.82
+cluster 21 bound-missing loop 2 (line 7, counter c) hole only {'checked': 8}  0.06
+qftq base passes all checks {'checked': 23} 1.57
+qftq 2 inv-quantum-I loop 1 (line 2, counter s) fails {'checked': 21, 'fails': 2}  3.77
+qftq 3 inv-shift-counter-quantum+1 loop 1 (line 2, counter s) fails {'fails': 3, 'checked': 20}  1.85
+qftq 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter s) fails {'checked': 20, 'fails': 3}  1.95
+qftq 5 inv-quantum-swap loop 1 (line 2, counter s) fails {'fails': 3, 'checked': 20}  4.15
 qftq 6 inv-missing loop 1 (line 2, counter s) hole only {'hole': 1, 'checked': 6}  1.2
-qftq 7 bound-constant-0 loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.59
-qftq 8 bound-counter loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.59
-qftq 9 bound-minus-1 loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.59
-qftq 10 bound-missing loop 1 (line 2, counter s) still a proof {'checked': 16}  2.44
-qftq 11 inv-drop-conjunct-1 loop 2 (line 5, counter r) still a proof {'checked': 23}  3.34
-qftq 12 inv-weaken-conjunct-1 loop 2 (line 5, counter r) still a proof {'checked': 23}  3.32
-qftq 15 inv-quantum-I loop 2 (line 5, counter r) fails {'checked': 22, 'fails': 1}  1.57
-qftq 16 inv-shift-counter-quantum+1 loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  2.39
-qftq 17 inv-shift-counter-quantum-1 loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  1.68
-qftq 18 inv-quantum-swap loop 2 (line 5, counter r) fails {'checked': 20, 'fails': 3}  10.24
-qftq 19 inv-missing loop 2 (line 5, counter r) hole only {'checked': 9, 'hole': 2}  1.14
-qftq 20 bound-constant-0 loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  1.6
-qftq 21 bound-counter loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  1.61
-qftq 22 bound-minus-1 loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  1.6
+qftq 7 bound-constant-0 loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.58
+qftq 8 bound-counter loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.58
+qftq 9 bound-minus-1 loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.61
+qftq 10 bound-missing loop 1 (line 2, counter s) hole only {'checked': 15}  1.59
+qftq 11 inv-drop-conjunct-1 loop 2 (line 5, counter r) fails {'checked': 22, 'fails': 1}  3.38
+qftq 12 inv-weaken-conjunct-1 loop 2 (line 5, counter r) fails {'checked': 22, 'fails': 1}  3.35
+qftq 15 inv-quantum-I loop 2 (line 5, counter r) fails {'checked': 22, 'fails': 1}  1.61
+qftq 16 inv-shift-counter-quantum+1 loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  2.49
+qftq 17 inv-shift-counter-quantum-1 loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  1.7
+qftq 18 inv-quantum-swap loop 2 (line 5, counter r) fails {'checked': 20, 'fails': 3}  10.75
+qftq 19 inv-missing loop 2 (line 5, counter r) hole only {'checked': 9, 'hole': 2}  1.15
+qftq 20 bound-constant-0 loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  1.61
+qftq 21 bound-counter loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  1.6
+qftq 22 bound-minus-1 loop 2 (line 5, counter r) fails {'checked': 21, 'fails': 2}  1.61
 qftq 23 bound-missing loop 2 (line 5, counter r) hole only {'checked': 17}  1.58
-qftq 26 inv-quantum-I loop 3 (line 12, counter s) fails {'checked': 22, 'fails': 1}  1.5
-qftq 27 inv-shift-counter-quantum+1 loop 3 (line 12, counter s) fails {'checked': 21, 'fails': 2}  1.74
-qftq 28 inv-shift-counter-quantum-1 loop 3 (line 12, counter s) fails {'checked': 21, 'fails': 2}  1.84
-qftq 29 inv-quantum-swap loop 3 (line 12, counter s) fails {'checked': 20, 'fails': 3}  1.43
-qftq 30 inv-missing loop 3 (line 12, counter s) hole only {'checked': 16, 'hole': 1}  0.82
-qftq 31 bound-constant-0 loop 3 (line 12, counter s) fails {'checked': 22, 'fails': 1}  1.59
+qftq 26 inv-quantum-I loop 3 (line 12, counter s) fails {'checked': 22, 'fails': 1}  1.53
+qftq 27 inv-shift-counter-quantum+1 loop 3 (line 12, counter s) fails {'checked': 21, 'fails': 2}  1.8
+qftq 28 inv-shift-counter-quantum-1 loop 3 (line 12, counter s) fails {'checked': 21, 'fails': 2}  1.9
+qftq 29 inv-quantum-swap loop 3 (line 12, counter s) fails {'checked': 20, 'fails': 3}  1.55
+qftq 30 inv-missing loop 3 (line 12, counter s) hole only {'checked': 16, 'hole': 1}  0.83
+qftq 31 bound-constant-0 loop 3 (line 12, counter s) fails {'checked': 22, 'fails': 1}  1.61
 qftq 32 bound-counter loop 3 (line 12, counter s) fails {'checked': 22, 'fails': 1}  1.6
 qftq 33 bound-minus-1 loop 3 (line 12, counter s) fails {'checked': 22, 'fails': 1}  1.6
-qftq 34 bound-missing loop 3 (line 12, counter s) still a proof {'checked': 21}  3.99
-iqft base still a proof {'checked': 23} 1.34
-iqft 2 inv-quantum-I loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.72
-iqft 3 inv-shift-counter-quantum+1 loop 1 (line 2, counter s) fails {'fails': 2, 'checked': 21}  1.46
-iqft 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter s) fails {'checked': 21, 'fails': 2}  1.46
-iqft 5 inv-quantum-swap loop 1 (line 2, counter s) fails {'fails': 3, 'checked': 20}  1.51
+qftq 34 bound-missing loop 3 (line 12, counter s) hole only {'checked': 20}  1.61
+iqft base passes all checks {'checked': 23} 1.34
+iqft 2 inv-quantum-I loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.75
+iqft 3 inv-shift-counter-quantum+1 loop 1 (line 2, counter s) fails {'fails': 2, 'checked': 21}  1.53
+iqft 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter s) fails {'checked': 21, 'fails': 2}  1.51
+iqft 5 inv-quantum-swap loop 1 (line 2, counter s) fails {'fails': 3, 'checked': 20}  1.66
 iqft 6 inv-missing loop 1 (line 2, counter s) hole only {'hole': 1, 'checked': 16}  0.91
 iqft 7 bound-constant-0 loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.33
 iqft 8 bound-counter loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.33
-iqft 9 bound-minus-1 loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.33
-iqft 10 bound-missing loop 1 (line 2, counter s) still a proof {'checked': 21}  3.69
-iqft 13 inv-quantum-I loop 2 (line 7, counter s) fails {'checked': 21, 'fails': 2}  5.1
-iqft 14 inv-shift-counter-quantum+1 loop 2 (line 7, counter s) fails {'checked': 20, 'fails': 3}  1.55
-iqft 15 inv-shift-counter-quantum-1 loop 2 (line 7, counter s) fails {'checked': 20, 'fails': 3}  3.13
-iqft 16 inv-quantum-swap loop 2 (line 7, counter s) fails {'checked': 21, 'fails': 2}  1.83
-iqft 17 inv-missing loop 2 (line 7, counter s) hole only {'checked': 6, 'hole': 1}  0.86
-iqft 18 bound-constant-0 loop 2 (line 7, counter s) fails {'checked': 22, 'fails': 1}  1.33
-iqft 19 bound-counter loop 2 (line 7, counter s) fails {'checked': 22, 'fails': 1}  1.32
+iqft 9 bound-minus-1 loop 1 (line 2, counter s) fails {'checked': 22, 'fails': 1}  1.37
+iqft 10 bound-missing loop 1 (line 2, counter s) hole only {'checked': 20}  1.35
+iqft 13 inv-quantum-I loop 2 (line 7, counter s) fails {'checked': 21, 'fails': 2}  5.19
+iqft 14 inv-shift-counter-quantum+1 loop 2 (line 7, counter s) fails {'checked': 20, 'fails': 3}  1.94
+iqft 15 inv-shift-counter-quantum-1 loop 2 (line 7, counter s) fails {'checked': 20, 'fails': 3}  3.4
+iqft 16 inv-quantum-swap loop 2 (line 7, counter s) fails {'checked': 21, 'fails': 2}  1.93
+iqft 17 inv-missing loop 2 (line 7, counter s) hole only {'checked': 6, 'hole': 1}  0.87
+iqft 18 bound-constant-0 loop 2 (line 7, counter s) fails {'checked': 22, 'fails': 1}  1.35
+iqft 19 bound-counter loop 2 (line 7, counter s) fails {'checked': 22, 'fails': 1}  1.34
 iqft 20 bound-minus-1 loop 2 (line 7, counter s) fails {'checked': 22, 'fails': 1}  1.34
-iqft 21 bound-missing loop 2 (line 7, counter s) still a proof {'checked': 16}  2.16
-iqft 22 inv-drop-conjunct-1 loop 3 (line 9, counter r) error  HoleError 0.18
-iqft 23 inv-weaken-conjunct-1 loop 3 (line 9, counter r) error  HoleError 0.18
-iqft 26 inv-quantum-I loop 3 (line 9, counter r) fails {'checked': 22, 'fails': 1}  1.86
-iqft 27 inv-shift-counter-quantum+1 loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.38
-iqft 28 inv-shift-counter-quantum-1 loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.39
-iqft 29 inv-quantum-swap loop 3 (line 9, counter r) fails {'checked': 20, 'fails': 3}  1.58
-iqft 30 inv-missing loop 3 (line 9, counter r) hole only {'checked': 9, 'hole': 2}  0.82
-iqft 31 bound-constant-0 loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.33
-iqft 32 bound-counter loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.32
-iqft 33 bound-minus-1 loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.34
-iqft 34 bound-missing loop 3 (line 9, counter r) hole only {'checked': 17}  1.29
-qpe base still a proof {'checked': 33} 1.74
-qpe 0 inv-drop-conjunct-1 loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.74
-qpe 1 inv-weaken-conjunct-1 loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.76
-qpe 4 inv-quantum-I loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.71
-qpe 5 inv-shift-counter-quantum+1 loop 1 (line 2, counter c) fails {'fails': 2, 'checked': 31}  1.76
-qpe 6 inv-shift-counter-quantum-1 loop 1 (line 2, counter c) fails {'checked': 31, 'fails': 2}  1.76
-qpe 7 inv-quantum-swap loop 1 (line 2, counter c) fails {'fails': 3, 'checked': 30}  2.46
-qpe 8 inv-missing loop 1 (line 2, counter c) hole only {'hole': 1, 'checked': 28}  1.66
-qpe 9 bound-constant-0 loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.74
-qpe 10 bound-counter loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.74
-qpe 11 bound-minus-1 loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.75
-qpe 12 bound-missing loop 1 (line 2, counter c) still a proof {'checked': 32}  1.76
-qpe 13 inv-drop-conjunct-1 loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  2.03
-qpe 14 inv-weaken-conjunct-1 loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  1.96
-qpe 17 inv-quantum-I loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  1.62
-qpe 18 inv-shift-counter-quantum+1 loop 2 (line 7, counter c) fails {'checked': 31, 'fails': 2}  1.8
-qpe 19 inv-shift-counter-quantum-1 loop 2 (line 7, counter c) fails {'checked': 31, 'fails': 2}  1.81
-qpe 20 inv-quantum-swap loop 2 (line 7, counter c) fails {'checked': 30, 'fails': 3}  2.3
-qpe 21 inv-missing loop 2 (line 7, counter c) hole only {'checked': 26, 'hole': 1}  1.58
-qpe 22 bound-constant-0 loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  1.74
-qpe 23 bound-counter loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  1.74
-qpe 24 bound-minus-1 loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  1.73
-qpe 25 bound-missing loop 2 (line 7, counter c) still a proof {'checked': 31}  1.96
-qpe 28 inv-quantum-I loop 3 (line 12, counter s) fails {'checked': 32, 'fails': 1}  1.74
-qpe 29 inv-shift-counter-quantum+1 loop 3 (line 12, counter s) fails {'checked': 31, 'fails': 2}  1.85
-qpe 30 inv-shift-counter-quantum-1 loop 3 (line 12, counter s) fails {'checked': 31, 'fails': 2}  1.91
-qpe 31 inv-quantum-swap loop 3 (line 12, counter s) fails {'checked': 30, 'fails': 3}  1.98
-qpe 32 inv-missing loop 3 (line 12, counter s) hole only {'checked': 26, 'hole': 1}  1.47
-qpe 33 bound-constant-0 loop 3 (line 12, counter s) fails {'checked': 32, 'fails': 1}  1.74
-qpe 34 bound-counter loop 3 (line 12, counter s) fails {'checked': 32, 'fails': 1}  1.74
-qpe 35 bound-minus-1 loop 3 (line 12, counter s) fails {'checked': 32, 'fails': 1}  1.73
-qpe 36 bound-missing loop 3 (line 12, counter s) still a proof {'checked': 31}  4.34
-qpe 39 inv-quantum-I loop 4 (line 17, counter s) fails {'checked': 31, 'fails': 2}  5.53
-qpe 40 inv-shift-counter-quantum+1 loop 4 (line 17, counter s) fails {'checked': 30, 'fails': 3}  2.25
-qpe 41 inv-shift-counter-quantum-1 loop 4 (line 17, counter s) fails {'checked': 30, 'fails': 3}  3.73
-qpe 42 inv-quantum-swap loop 4 (line 17, counter s) fails {'checked': 31, 'fails': 2}  2.51
-qpe 43 inv-missing loop 4 (line 17, counter s) hole only {'checked': 16, 'hole': 1}  0.68
-qpe 44 bound-constant-0 loop 4 (line 17, counter s) fails {'checked': 32, 'fails': 1}  1.74
-qpe 45 bound-counter loop 4 (line 17, counter s) fails {'checked': 32, 'fails': 1}  1.73
-qpe 46 bound-minus-1 loop 4 (line 17, counter s) fails {'checked': 32, 'fails': 1}  1.74
-qpe 47 bound-missing loop 4 (line 17, counter s) still a proof {'checked': 26}  2.68
-qpe 48 inv-drop-conjunct-1 loop 5 (line 19, counter r) error  HoleError 0.31
-qpe 49 inv-weaken-conjunct-1 loop 5 (line 19, counter r) error  HoleError 0.31
-qpe 52 inv-quantum-I loop 5 (line 19, counter r) fails {'checked': 32, 'fails': 1}  2.05
-qpe 53 inv-shift-counter-quantum+1 loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.8
-qpe 54 inv-shift-counter-quantum-1 loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.79
-qpe 55 inv-quantum-swap loop 5 (line 19, counter r) fails {'checked': 30, 'fails': 3}  3.25
-qpe 56 inv-missing loop 5 (line 19, counter r) hole only {'checked': 19, 'hole': 2}  0.67
-qpe 57 bound-constant-0 loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.74
-qpe 58 bound-counter loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.74
-qpe 59 bound-minus-1 loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.76
-qpe 60 bound-missing loop 5 (line 19, counter r) hole only {'checked': 27}  1.74
-trotter base still a proof {'tested': 14, 'checked': 12} 0.16
-trotter 0 inv-drop-conjunct-1 loop 1 (line 2, counter i) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 1 inv-drop-conjunct-2 loop 1 (line 2, counter i) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 2 inv-weaken-conjunct-1 loop 1 (line 2, counter i) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 3 inv-weaken-conjunct-2 loop 1 (line 2, counter i) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 4 inv-shift-counter-classical loop 1 (line 2, counter i) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.16
-trotter 5 inv-classical-true loop 1 (line 2, counter i) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 6 inv-quantum-I loop 1 (line 2, counter i) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.15
-trotter 7 inv-shift-counter-quantum+1 loop 1 (line 2, counter i) fails {'fails': 4, 'tested': 10, 'checked': 12}  0.15
-trotter 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter i) fails {'tested': 11, 'fails': 3, 'checked': 12}  0.15
-trotter 9 inv-quantum-swap loop 1 (line 2, counter i) fails {'fails': 4, 'tested': 10, 'checked': 12}  0.16
-trotter 10 inv-missing loop 1 (line 2, counter i) hole only {'hole': 1, 'tested': 1}  0.06
-trotter 11 bound-constant-0 loop 1 (line 2, counter i) fails {'tested': 14, 'checked': 11, 'fails': 1}  0.16
-trotter 12 bound-counter loop 1 (line 2, counter i) fails {'tested': 14, 'checked': 11, 'fails': 1}  0.16
-trotter 13 bound-minus-1 loop 1 (line 2, counter i) fails {'tested': 14, 'checked': 11, 'fails': 1}  0.16
-trotter 14 bound-missing loop 1 (line 2, counter i) still a proof {'tested': 11, 'checked': 4}  0.13
-trotter 15 inv-drop-conjunct-1 loop 2 (line 4, counter j) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 16 inv-drop-conjunct-2 loop 2 (line 4, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.17
-trotter 17 inv-drop-conjunct-3 loop 2 (line 4, counter j) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 18 inv-drop-conjunct-4 loop 2 (line 4, counter j) still a proof {'tested': 14, 'checked': 12}  0.17
-trotter 19 inv-weaken-conjunct-1 loop 2 (line 4, counter j) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 20 inv-weaken-conjunct-2 loop 2 (line 4, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.17
-trotter 21 inv-weaken-conjunct-3 loop 2 (line 4, counter j) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 22 inv-weaken-conjunct-4 loop 2 (line 4, counter j) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 23 inv-shift-counter-classical loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.16
-trotter 24 inv-classical-true loop 2 (line 4, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.16
-trotter 25 inv-quantum-I loop 2 (line 4, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.13
-trotter 26 inv-shift-counter-quantum+1 loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.15
-trotter 27 inv-shift-counter-quantum-1 loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.14
-trotter 28 inv-quantum-swap loop 2 (line 4, counter j) fails {'tested': 11, 'fails': 3, 'checked': 12}  0.13
-trotter 29 inv-missing loop 2 (line 4, counter j) hole only {'tested': 8, 'hole': 2, 'checked': 8}  0.1
-trotter 30 bound-constant-0 loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.16
-trotter 31 bound-counter loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.16
-trotter 32 bound-minus-1 loop 2 (line 4, counter j) fails {'tested': 14, 'fails': 2, 'checked': 10}  0.17
-trotter 33 bound-missing loop 2 (line 4, counter j) hole only {'tested': 12, 'checked': 10}  0.15
-trotter 34 inv-drop-conjunct-1 loop 3 (line 9, counter j) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 35 inv-drop-conjunct-2 loop 3 (line 9, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.17
-trotter 36 inv-drop-conjunct-3 loop 3 (line 9, counter j) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 37 inv-drop-conjunct-4 loop 3 (line 9, counter j) fails {'tested': 14, 'checked': 10, 'fails': 2}  0.16
-trotter 38 inv-weaken-conjunct-1 loop 3 (line 9, counter j) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 39 inv-weaken-conjunct-2 loop 3 (line 9, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.17
-trotter 40 inv-weaken-conjunct-3 loop 3 (line 9, counter j) still a proof {'tested': 14, 'checked': 12}  0.16
-trotter 41 inv-weaken-conjunct-4 loop 3 (line 9, counter j) fails {'tested': 14, 'checked': 10, 'fails': 2}  0.17
-trotter 42 inv-shift-counter-classical loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.16
-trotter 43 inv-classical-true loop 3 (line 9, counter j) fails {'tested': 13, 'checked': 10, 'fails': 3}  0.16
-trotter 44 inv-quantum-I loop 3 (line 9, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.13
-trotter 45 inv-shift-counter-quantum+1 loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.14
-trotter 46 inv-shift-counter-quantum-1 loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.14
-trotter 47 inv-quantum-swap loop 3 (line 9, counter j) fails {'tested': 11, 'checked': 12, 'fails': 3}  0.12
-trotter 48 inv-missing loop 3 (line 9, counter j) fails {'tested': 8, 'checked': 3, 'hole': 2, 'fails': 1}  0.1
-trotter 49 bound-constant-0 loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.16
-trotter 50 bound-counter loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.16
-trotter 51 bound-minus-1 loop 3 (line 9, counter j) fails {'tested': 14, 'checked': 10, 'fails': 2}  0.17
-trotter 52 bound-missing loop 3 (line 9, counter j) hole only {'tested': 12, 'checked': 8}  0.15
-trotter 53 assert-next assert PF (line 15) still a proof {'tested': 13, 'checked': 13}  0.16
-trotter 54 assert-previous assert PF (line 15) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.16
-trotter 56 assert-true-I assert PF (line 15) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.16
-trotter 57 assert-missing assert PF (line 15) still a proof {'tested': 13, 'checked': 12}  0.16
-bk base still a proof {'checked': 33} 1.9
-bk 0 inv-drop-conjunct-1 loop 1 (line 2, counter l) still a proof {'checked': 33}  1.88
-bk 1 inv-drop-conjunct-2 loop 1 (line 2, counter l) still a proof {'checked': 33}  1.87
-bk 2 inv-weaken-conjunct-1 loop 1 (line 2, counter l) still a proof {'checked': 33}  1.86
-bk 3 inv-weaken-conjunct-2 loop 1 (line 2, counter l) still a proof {'checked': 33}  1.86
-bk 4 inv-shift-counter-classical loop 1 (line 2, counter l) fails {'checked': 32, 'fails': 1}  1.86
-bk 5 inv-classical-true loop 1 (line 2, counter l) still a proof {'checked': 33}  1.87
+iqft 21 bound-missing loop 2 (line 7, counter s) hole only {'checked': 15}  1.3
+iqft 22 inv-drop-conjunct-1 loop 3 (line 9, counter r) error  QubitRangeError 0.19
+iqft 23 inv-weaken-conjunct-1 loop 3 (line 9, counter r) error  QubitRangeError 0.19
+iqft 26 inv-quantum-I loop 3 (line 9, counter r) fails {'checked': 22, 'fails': 1}  1.93
+iqft 27 inv-shift-counter-quantum+1 loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.46
+iqft 28 inv-shift-counter-quantum-1 loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.47
+iqft 29 inv-quantum-swap loop 3 (line 9, counter r) fails {'checked': 20, 'fails': 3}  1.84
+iqft 30 inv-missing loop 3 (line 9, counter r) hole only {'checked': 9, 'hole': 2}  0.87
+iqft 31 bound-constant-0 loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.39
+iqft 32 bound-counter loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.41
+iqft 33 bound-minus-1 loop 3 (line 9, counter r) fails {'checked': 21, 'fails': 2}  1.39
+iqft 34 bound-missing loop 3 (line 9, counter r) hole only {'checked': 17}  1.35
+qpe base passes all checks {'checked': 33} 1.76
+qpe 0 inv-drop-conjunct-1 loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.79
+qpe 1 inv-weaken-conjunct-1 loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.77
+qpe 4 inv-quantum-I loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.76
+qpe 5 inv-shift-counter-quantum+1 loop 1 (line 2, counter c) fails {'fails': 2, 'checked': 31}  1.82
+qpe 6 inv-shift-counter-quantum-1 loop 1 (line 2, counter c) fails {'checked': 31, 'fails': 2}  1.81
+qpe 7 inv-quantum-swap loop 1 (line 2, counter c) fails {'fails': 3, 'checked': 30}  2.65
+qpe 8 inv-missing loop 1 (line 2, counter c) hole only {'hole': 1, 'checked': 28}  1.71
+qpe 9 bound-constant-0 loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.81
+qpe 10 bound-counter loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.82
+qpe 11 bound-minus-1 loop 1 (line 2, counter c) fails {'checked': 32, 'fails': 1}  1.8
+qpe 12 bound-missing loop 1 (line 2, counter c) hole only {'checked': 31}  1.76
+qpe 13 inv-drop-conjunct-1 loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  2.14
+qpe 14 inv-weaken-conjunct-1 loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  2.05
+qpe 17 inv-quantum-I loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  1.69
+qpe 18 inv-shift-counter-quantum+1 loop 2 (line 7, counter c) fails {'checked': 31, 'fails': 2}  1.89
+qpe 19 inv-shift-counter-quantum-1 loop 2 (line 7, counter c) fails {'checked': 31, 'fails': 2}  1.9
+qpe 20 inv-quantum-swap loop 2 (line 7, counter c) fails {'checked': 30, 'fails': 3}  2.57
+qpe 21 inv-missing loop 2 (line 7, counter c) hole only {'checked': 26, 'hole': 1}  1.67
+qpe 22 bound-constant-0 loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  1.8
+qpe 23 bound-counter loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  1.83
+qpe 24 bound-minus-1 loop 2 (line 7, counter c) fails {'checked': 32, 'fails': 1}  1.8
+qpe 25 bound-missing loop 2 (line 7, counter c) hole only {'checked': 30}  1.78
+qpe 28 inv-quantum-I loop 3 (line 12, counter s) fails {'checked': 32, 'fails': 1}  1.86
+qpe 29 inv-shift-counter-quantum+1 loop 3 (line 12, counter s) fails {'checked': 31, 'fails': 2}  1.99
+qpe 30 inv-shift-counter-quantum-1 loop 3 (line 12, counter s) fails {'checked': 31, 'fails': 2}  2.07
+qpe 31 inv-quantum-swap loop 3 (line 12, counter s) fails {'checked': 30, 'fails': 3}  2.3
+qpe 32 inv-missing loop 3 (line 12, counter s) hole only {'checked': 26, 'hole': 1}  1.54
+qpe 33 bound-constant-0 loop 3 (line 12, counter s) fails {'checked': 32, 'fails': 1}  1.8
+qpe 34 bound-counter loop 3 (line 12, counter s) fails {'checked': 32, 'fails': 1}  1.81
+qpe 35 bound-minus-1 loop 3 (line 12, counter s) fails {'checked': 32, 'fails': 1}  1.83
+qpe 36 bound-missing loop 3 (line 12, counter s) hole only {'checked': 30}  1.79
+qpe 39 inv-quantum-I loop 4 (line 17, counter s) fails {'checked': 31, 'fails': 2}  5.89
+qpe 40 inv-shift-counter-quantum+1 loop 4 (line 17, counter s) fails {'checked': 30, 'fails': 3}  2.91
+qpe 41 inv-shift-counter-quantum-1 loop 4 (line 17, counter s) fails {'checked': 30, 'fails': 3}  4.4
+qpe 42 inv-quantum-swap loop 4 (line 17, counter s) fails {'checked': 31, 'fails': 2}  2.75
+qpe 43 inv-missing loop 4 (line 17, counter s) hole only {'checked': 16, 'hole': 1}  0.71
+qpe 44 bound-constant-0 loop 4 (line 17, counter s) fails {'checked': 32, 'fails': 1}  1.8
+qpe 45 bound-counter loop 4 (line 17, counter s) fails {'checked': 32, 'fails': 1}  1.82
+qpe 46 bound-minus-1 loop 4 (line 17, counter s) fails {'checked': 32, 'fails': 1}  1.83
+qpe 47 bound-missing loop 4 (line 17, counter s) hole only {'checked': 25}  1.73
+qpe 48 inv-drop-conjunct-1 loop 5 (line 19, counter r) error  QubitRangeError 0.32
+qpe 49 inv-weaken-conjunct-1 loop 5 (line 19, counter r) error  QubitRangeError 0.31
+qpe 52 inv-quantum-I loop 5 (line 19, counter r) fails {'checked': 32, 'fails': 1}  2.23
+qpe 53 inv-shift-counter-quantum+1 loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.92
+qpe 54 inv-shift-counter-quantum-1 loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.9
+qpe 55 inv-quantum-swap loop 5 (line 19, counter r) fails {'checked': 30, 'fails': 3}  4.37
+qpe 56 inv-missing loop 5 (line 19, counter r) hole only {'checked': 19, 'hole': 2}  0.7
+qpe 57 bound-constant-0 loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.81
+qpe 58 bound-counter loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.82
+qpe 59 bound-minus-1 loop 5 (line 19, counter r) fails {'checked': 31, 'fails': 2}  1.82
+qpe 60 bound-missing loop 5 (line 19, counter r) hole only {'checked': 27}  1.73
+trotter base passes all checks {'tested': 14, 'checked': 12} 0.2
+trotter 0 inv-drop-conjunct-1 loop 1 (line 2, counter i) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 1 inv-drop-conjunct-2 loop 1 (line 2, counter i) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 2 inv-weaken-conjunct-1 loop 1 (line 2, counter i) passes all checks {'tested': 14, 'checked': 12}  0.2
+trotter 3 inv-weaken-conjunct-2 loop 1 (line 2, counter i) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 4 inv-shift-counter-classical loop 1 (line 2, counter i) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.19
+trotter 5 inv-classical-true loop 1 (line 2, counter i) passes all checks {'tested': 14, 'checked': 12}  0.2
+trotter 6 inv-quantum-I loop 1 (line 2, counter i) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.18
+trotter 7 inv-shift-counter-quantum+1 loop 1 (line 2, counter i) fails {'fails': 4, 'tested': 10, 'checked': 12}  0.18
+trotter 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter i) fails {'tested': 11, 'fails': 3, 'checked': 12}  0.17
+trotter 9 inv-quantum-swap loop 1 (line 2, counter i) fails {'fails': 4, 'tested': 10, 'checked': 12}  0.19
+trotter 10 inv-missing loop 1 (line 2, counter i) hole only {'hole': 1, 'tested': 1}  0.07
+trotter 11 bound-constant-0 loop 1 (line 2, counter i) fails {'tested': 14, 'checked': 11, 'fails': 1}  0.19
+trotter 12 bound-counter loop 1 (line 2, counter i) fails {'tested': 14, 'checked': 11, 'fails': 1}  0.2
+trotter 13 bound-minus-1 loop 1 (line 2, counter i) fails {'tested': 14, 'checked': 11, 'fails': 1}  0.2
+trotter 14 bound-missing loop 1 (line 2, counter i) hole only {'tested': 10, 'checked': 4}  0.14
+trotter 15 inv-drop-conjunct-1 loop 2 (line 4, counter j) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 16 inv-drop-conjunct-2 loop 2 (line 4, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.19
+trotter 17 inv-drop-conjunct-3 loop 2 (line 4, counter j) passes all checks {'tested': 14, 'checked': 12}  0.18
+trotter 18 inv-drop-conjunct-4 loop 2 (line 4, counter j) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 19 inv-weaken-conjunct-1 loop 2 (line 4, counter j) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 20 inv-weaken-conjunct-2 loop 2 (line 4, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.19
+trotter 21 inv-weaken-conjunct-3 loop 2 (line 4, counter j) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 22 inv-weaken-conjunct-4 loop 2 (line 4, counter j) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 23 inv-shift-counter-classical loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.19
+trotter 24 inv-classical-true loop 2 (line 4, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.2
+trotter 25 inv-quantum-I loop 2 (line 4, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.16
+trotter 26 inv-shift-counter-quantum+1 loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.17
+trotter 27 inv-shift-counter-quantum-1 loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.24
+trotter 28 inv-quantum-swap loop 2 (line 4, counter j) fails {'tested': 11, 'fails': 3, 'checked': 12}  0.16
+trotter 29 inv-missing loop 2 (line 4, counter j) hole only {'tested': 8, 'hole': 2, 'checked': 8}  0.11
+trotter 30 bound-constant-0 loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.2
+trotter 31 bound-counter loop 2 (line 4, counter j) fails {'tested': 12, 'fails': 2, 'checked': 12}  0.19
+trotter 32 bound-minus-1 loop 2 (line 4, counter j) fails {'tested': 14, 'fails': 2, 'checked': 10}  0.19
+trotter 33 bound-missing loop 2 (line 4, counter j) hole only {'tested': 12, 'checked': 10}  0.16
+trotter 34 inv-drop-conjunct-1 loop 3 (line 9, counter j) passes all checks {'tested': 14, 'checked': 12}  0.18
+trotter 35 inv-drop-conjunct-2 loop 3 (line 9, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.19
+trotter 36 inv-drop-conjunct-3 loop 3 (line 9, counter j) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 37 inv-drop-conjunct-4 loop 3 (line 9, counter j) fails {'tested': 14, 'checked': 10, 'fails': 2}  0.19
+trotter 38 inv-weaken-conjunct-1 loop 3 (line 9, counter j) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 39 inv-weaken-conjunct-2 loop 3 (line 9, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.2
+trotter 40 inv-weaken-conjunct-3 loop 3 (line 9, counter j) passes all checks {'tested': 14, 'checked': 12}  0.19
+trotter 41 inv-weaken-conjunct-4 loop 3 (line 9, counter j) fails {'tested': 14, 'checked': 10, 'fails': 2}  0.19
+trotter 42 inv-shift-counter-classical loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.18
+trotter 43 inv-classical-true loop 3 (line 9, counter j) fails {'tested': 13, 'checked': 10, 'fails': 3}  0.2
+trotter 44 inv-quantum-I loop 3 (line 9, counter j) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.16
+trotter 45 inv-shift-counter-quantum+1 loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.17
+trotter 46 inv-shift-counter-quantum-1 loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.16
+trotter 47 inv-quantum-swap loop 3 (line 9, counter j) fails {'tested': 11, 'checked': 12, 'fails': 3}  0.14
+trotter 48 inv-missing loop 3 (line 9, counter j) fails {'tested': 8, 'checked': 3, 'hole': 2, 'fails': 1}  0.11
+trotter 49 bound-constant-0 loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.19
+trotter 50 bound-counter loop 3 (line 9, counter j) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.18
+trotter 51 bound-minus-1 loop 3 (line 9, counter j) fails {'tested': 14, 'checked': 10, 'fails': 2}  0.19
+trotter 52 bound-missing loop 3 (line 9, counter j) hole only {'tested': 12, 'checked': 8}  0.17
+trotter 53 assert-next assert PF (line 15) passes all checks {'tested': 13, 'checked': 13}  0.19
+trotter 54 assert-previous assert PF (line 15) fails {'tested': 12, 'checked': 12, 'fails': 2}  0.18
+trotter 56 assert-true-I assert PF (line 15) fails {'tested': 13, 'checked': 12, 'fails': 1}  0.18
+trotter 57 assert-missing assert PF (line 15) passes all checks {'tested': 13, 'checked': 12}  0.19
+bk base passes all checks {'checked': 33} 1.94
+bk 0 inv-drop-conjunct-1 loop 1 (line 2, counter l) passes all checks {'checked': 33}  2.01
+bk 1 inv-drop-conjunct-2 loop 1 (line 2, counter l) passes all checks {'checked': 33}  1.91
+bk 2 inv-weaken-conjunct-1 loop 1 (line 2, counter l) passes all checks {'checked': 33}  1.98
+bk 3 inv-weaken-conjunct-2 loop 1 (line 2, counter l) passes all checks {'checked': 33}  1.99
+bk 4 inv-shift-counter-classical loop 1 (line 2, counter l) fails {'checked': 32, 'fails': 1}  1.93
+bk 5 inv-classical-true loop 1 (line 2, counter l) passes all checks {'checked': 33}  1.94
 bk 6 inv-quantum-I loop 1 (line 2, counter l) timeout   120.01
-bk 7 inv-shift-counter-quantum+1 loop 1 (line 2, counter l) fails {'fails': 3, 'checked': 30}  2.03
-bk 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter l) error  HoleError 1.13
-bk 9 inv-quantum-swap loop 1 (line 2, counter l) fails {'fails': 3, 'checked': 30}  2.47
+bk 7 inv-shift-counter-quantum+1 loop 1 (line 2, counter l) fails {'fails': 3, 'checked': 30}  2.12
+bk 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter l) error  QubitRangeError 1.17
+bk 9 inv-quantum-swap loop 1 (line 2, counter l) fails {'fails': 3, 'checked': 30}  2.7
 bk 10 inv-missing loop 1 (line 2, counter l) hole only {'hole': 1}  0.14
-bk 11 bound-constant-0 loop 1 (line 2, counter l) fails {'checked': 32, 'fails': 1}  1.87
+bk 11 bound-constant-0 loop 1 (line 2, counter l) fails {'checked': 32, 'fails': 1}  1.88
 bk 12 bound-counter loop 1 (line 2, counter l) fails {'checked': 32, 'fails': 1}  1.87
-bk 13 bound-minus-1 loop 1 (line 2, counter l) fails {'checked': 32, 'fails': 1}  1.87
-bk 14 bound-missing loop 1 (line 2, counter l) timeout   120.01
-bk 15 inv-drop-conjunct-1 loop 2 (line 4, counter k) still a proof {'checked': 33}  1.89
-bk 16 inv-drop-conjunct-2 loop 2 (line 4, counter k) fails {'checked': 32, 'fails': 1}  2.01
-bk 17 inv-drop-conjunct-3 loop 2 (line 4, counter k) still a proof {'checked': 33}  1.86
-bk 18 inv-drop-conjunct-4 loop 2 (line 4, counter k) still a proof {'checked': 33}  1.87
-bk 19 inv-weaken-conjunct-1 loop 2 (line 4, counter k) still a proof {'checked': 33}  1.86
-bk 20 inv-weaken-conjunct-2 loop 2 (line 4, counter k) fails {'checked': 32, 'fails': 1}  2.01
-bk 21 inv-weaken-conjunct-3 loop 2 (line 4, counter k) still a proof {'checked': 33}  1.88
-bk 22 inv-weaken-conjunct-4 loop 2 (line 4, counter k) still a proof {'checked': 33}  1.88
-bk 23 inv-shift-counter-classical loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  1.84
-bk 24 inv-classical-true loop 2 (line 4, counter k) fails {'checked': 32, 'fails': 1}  1.85
+bk 13 bound-minus-1 loop 1 (line 2, counter l) fails {'checked': 32, 'fails': 1}  1.88
+bk 14 bound-missing loop 1 (line 2, counter l) hole only {'checked': 17}  1.11
+bk 15 inv-drop-conjunct-1 loop 2 (line 4, counter k) passes all checks {'checked': 33}  1.87
+bk 16 inv-drop-conjunct-2 loop 2 (line 4, counter k) fails {'checked': 32, 'fails': 1}  1.98
+bk 17 inv-drop-conjunct-3 loop 2 (line 4, counter k) passes all checks {'checked': 33}  1.86
+bk 18 inv-drop-conjunct-4 loop 2 (line 4, counter k) passes all checks {'checked': 33}  1.88
+bk 19 inv-weaken-conjunct-1 loop 2 (line 4, counter k) passes all checks {'checked': 33}  1.88
+bk 20 inv-weaken-conjunct-2 loop 2 (line 4, counter k) fails {'checked': 32, 'fails': 1}  1.99
+bk 21 inv-weaken-conjunct-3 loop 2 (line 4, counter k) passes all checks {'checked': 33}  1.89
+bk 22 inv-weaken-conjunct-4 loop 2 (line 4, counter k) passes all checks {'checked': 33}  1.88
+bk 23 inv-shift-counter-classical loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  1.85
+bk 24 inv-classical-true loop 2 (line 4, counter k) fails {'checked': 32, 'fails': 1}  1.95
 bk 25 inv-quantum-I loop 2 (line 4, counter k) timeout   120.01
-bk 26 inv-shift-counter-quantum+1 loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  2.05
-bk 27 inv-shift-counter-quantum-1 loop 2 (line 4, counter k) error  HoleError 0.55
-bk 28 inv-quantum-swap loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  1.96
+bk 26 inv-shift-counter-quantum+1 loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  2.15
+bk 27 inv-shift-counter-quantum-1 loop 2 (line 4, counter k) error  QubitRangeError 0.55
+bk 28 inv-quantum-swap loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  2.07
 bk 29 inv-missing loop 2 (line 4, counter k) hole only {'checked': 3, 'hole': 2}  0.13
-bk 30 bound-constant-0 loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  1.87
-bk 31 bound-counter loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  1.86
-bk 32 bound-minus-1 loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  1.86
-bk 33 bound-missing loop 2 (line 4, counter k) hole only {'checked': 19}  1.11
-hubbardlcu base still a proof {'tested': 15, 'checked': 10} 2.07
-hubbardlcu 0 inv-drop-conjunct-1 loop 1 (line 3, counter c) still a proof {'tested': 15, 'checked': 10}  2.08
-hubbardlcu 1 inv-drop-conjunct-2 loop 1 (line 3, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.1
-hubbardlcu 2 inv-weaken-conjunct-1 loop 1 (line 3, counter c) still a proof {'tested': 15, 'checked': 10}  2.08
-hubbardlcu 3 inv-weaken-conjunct-2 loop 1 (line 3, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.11
-hubbardlcu 4 inv-shift-counter-classical loop 1 (line 3, counter c) fails {'tested': 14, 'fails': 1, 'checked': 10}  2.07
-hubbardlcu 5 inv-classical-true loop 1 (line 3, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.1
-hubbardlcu 6 inv-quantum-I loop 1 (line 3, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  1.95
-hubbardlcu 7 inv-shift-counter-quantum+1 loop 1 (line 3, counter c) fails {'fails': 2, 'checked': 10, 'tested': 13}  1.98
-hubbardlcu 8 inv-shift-counter-quantum-1 loop 1 (line 3, counter c) fails {'fails': 3, 'checked': 10, 'tested': 12}  1.98
-hubbardlcu 9 inv-quantum-swap loop 1 (line 3, counter c) fails {'fails': 3, 'checked': 10, 'tested': 12}  1.86
-hubbardlcu 10 inv-missing loop 1 (line 3, counter c) hole only {'hole': 1, 'tested': 11, 'checked': 7}  1.8
-hubbardlcu 11 bound-constant-0 loop 1 (line 3, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.08
-hubbardlcu 12 bound-counter loop 1 (line 3, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.07
-hubbardlcu 13 bound-minus-1 loop 1 (line 3, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.07
-hubbardlcu 14 bound-missing loop 1 (line 3, counter c) still a proof {'tested': 15, 'checked': 8}  2.06
-hubbardlcu 15 inv-drop-conjunct-1 loop 2 (line 8, counter c) still a proof {'tested': 15, 'checked': 10}  2.07
-hubbardlcu 16 inv-drop-conjunct-2 loop 2 (line 8, counter c) still a proof {'tested': 15, 'checked': 10}  2.09
-hubbardlcu 17 inv-weaken-conjunct-1 loop 2 (line 8, counter c) still a proof {'tested': 15, 'checked': 10}  2.08
-hubbardlcu 18 inv-weaken-conjunct-2 loop 2 (line 8, counter c) still a proof {'tested': 15, 'checked': 10}  2.08
-hubbardlcu 19 inv-shift-counter-classical loop 2 (line 8, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.07
-hubbardlcu 20 inv-classical-true loop 2 (line 8, counter c) still a proof {'tested': 15, 'checked': 10}  2.07
-hubbardlcu 21 inv-quantum-I loop 2 (line 8, counter c) fails {'tested': 13, 'checked': 10, 'fails': 2}  1.85
-hubbardlcu 22 inv-shift-counter-quantum+1 loop 2 (line 8, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  1.91
-hubbardlcu 23 inv-shift-counter-quantum-1 loop 2 (line 8, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  1.92
-hubbardlcu 24 inv-quantum-swap loop 2 (line 8, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  1.89
-hubbardlcu 25 inv-missing loop 2 (line 8, counter c) hole only {'tested': 6, 'checked': 6, 'hole': 1}  1.15
-hubbardlcu 26 bound-constant-0 loop 2 (line 8, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.07
-hubbardlcu 27 bound-counter loop 2 (line 8, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.06
-hubbardlcu 28 bound-minus-1 loop 2 (line 8, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.07
-hubbardlcu 29 bound-missing loop 2 (line 8, counter c) still a proof {'tested': 13, 'checked': 7}  1.77
-hubbardlcu 30 inv-drop-conjunct-1 loop 3 (line 11, counter i) still a proof {'tested': 15, 'checked': 10}  2.07
-hubbardlcu 31 inv-drop-conjunct-2 loop 3 (line 11, counter i) error  ValueError 0.82
-hubbardlcu 32 inv-drop-conjunct-3 loop 3 (line 11, counter i) still a proof {'tested': 15, 'checked': 10}  2.07
-hubbardlcu 33 inv-drop-conjunct-4 loop 3 (line 11, counter i) still a proof {'tested': 15, 'checked': 10}  2.07
-hubbardlcu 34 inv-weaken-conjunct-1 loop 3 (line 11, counter i) still a proof {'tested': 15, 'checked': 10}  2.07
-hubbardlcu 35 inv-weaken-conjunct-2 loop 3 (line 11, counter i) error  ValueError 0.82
-hubbardlcu 36 inv-weaken-conjunct-3 loop 3 (line 11, counter i) still a proof {'tested': 15, 'checked': 10}  2.07
-hubbardlcu 37 inv-weaken-conjunct-4 loop 3 (line 11, counter i) still a proof {'tested': 15, 'checked': 10}  2.08
-hubbardlcu 38 inv-shift-counter-classical loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  2.02
-hubbardlcu 39 inv-classical-true loop 3 (line 11, counter i) error  ValueError 0.82
-hubbardlcu 40 inv-quantum-I loop 3 (line 11, counter i) fails {'tested': 14, 'checked': 10, 'fails': 1}  1.64
-hubbardlcu 41 inv-shift-counter-quantum+1 loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  1.84
-hubbardlcu 42 inv-shift-counter-quantum-1 loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  1.84
-hubbardlcu 43 inv-quantum-swap loop 3 (line 11, counter i) fails {'tested': 12, 'checked': 10, 'fails': 3}  1.41
-hubbardlcu 44 inv-missing loop 3 (line 11, counter i) hole only {'tested': 8, 'checked': 7, 'hole': 2}  0.94
-hubbardlcu 45 bound-constant-0 loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  2.08
-hubbardlcu 46 bound-counter loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  2.08
-hubbardlcu 47 bound-minus-1 loop 3 (line 11, counter i) fails {'tested': 15, 'checked': 8, 'fails': 2}  2.08
+bk 30 bound-constant-0 loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  1.88
+bk 31 bound-counter loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  1.88
+bk 32 bound-minus-1 loop 2 (line 4, counter k) fails {'checked': 31, 'fails': 2}  1.89
+bk 33 bound-missing loop 2 (line 4, counter k) hole only {'checked': 19}  1.12
+hubbardlcu base passes all checks {'tested': 15, 'checked': 10} 2.16
+hubbardlcu 0 inv-drop-conjunct-1 loop 1 (line 3, counter c) passes all checks {'tested': 15, 'checked': 10}  2.12
+hubbardlcu 1 inv-drop-conjunct-2 loop 1 (line 3, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.2
+hubbardlcu 2 inv-weaken-conjunct-1 loop 1 (line 3, counter c) passes all checks {'tested': 15, 'checked': 10}  2.25
+hubbardlcu 3 inv-weaken-conjunct-2 loop 1 (line 3, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.37
+hubbardlcu 4 inv-shift-counter-classical loop 1 (line 3, counter c) fails {'tested': 14, 'fails': 1, 'checked': 10}  2.26
+hubbardlcu 5 inv-classical-true loop 1 (line 3, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.19
+hubbardlcu 6 inv-quantum-I loop 1 (line 3, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.02
+hubbardlcu 7 inv-shift-counter-quantum+1 loop 1 (line 3, counter c) fails {'fails': 2, 'checked': 10, 'tested': 13}  2.0
+hubbardlcu 8 inv-shift-counter-quantum-1 loop 1 (line 3, counter c) fails {'fails': 3, 'checked': 10, 'tested': 12}  2.0
+hubbardlcu 9 inv-quantum-swap loop 1 (line 3, counter c) fails {'fails': 3, 'checked': 10, 'tested': 12}  1.91
+hubbardlcu 10 inv-missing loop 1 (line 3, counter c) hole only {'hole': 1, 'tested': 11, 'checked': 7}  1.84
+hubbardlcu 11 bound-constant-0 loop 1 (line 3, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.11
+hubbardlcu 12 bound-counter loop 1 (line 3, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.22
+hubbardlcu 13 bound-minus-1 loop 1 (line 3, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.17
+hubbardlcu 14 bound-missing loop 1 (line 3, counter c) hole only {'tested': 14, 'checked': 8}  2.19
+hubbardlcu 15 inv-drop-conjunct-1 loop 2 (line 8, counter c) passes all checks {'tested': 15, 'checked': 10}  2.37
+hubbardlcu 16 inv-drop-conjunct-2 loop 2 (line 8, counter c) passes all checks {'tested': 15, 'checked': 10}  2.29
+hubbardlcu 17 inv-weaken-conjunct-1 loop 2 (line 8, counter c) passes all checks {'tested': 15, 'checked': 10}  2.22
+hubbardlcu 18 inv-weaken-conjunct-2 loop 2 (line 8, counter c) passes all checks {'tested': 15, 'checked': 10}  2.17
+hubbardlcu 19 inv-shift-counter-classical loop 2 (line 8, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.24
+hubbardlcu 20 inv-classical-true loop 2 (line 8, counter c) passes all checks {'tested': 15, 'checked': 10}  2.19
+hubbardlcu 21 inv-quantum-I loop 2 (line 8, counter c) fails {'tested': 13, 'checked': 10, 'fails': 2}  1.96
+hubbardlcu 22 inv-shift-counter-quantum+1 loop 2 (line 8, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  2.09
+hubbardlcu 23 inv-shift-counter-quantum-1 loop 2 (line 8, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  2.05
+hubbardlcu 24 inv-quantum-swap loop 2 (line 8, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  2.0
+hubbardlcu 25 inv-missing loop 2 (line 8, counter c) hole only {'tested': 6, 'checked': 6, 'hole': 1}  1.23
+hubbardlcu 26 bound-constant-0 loop 2 (line 8, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.23
+hubbardlcu 27 bound-counter loop 2 (line 8, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.2
+hubbardlcu 28 bound-minus-1 loop 2 (line 8, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.16
+hubbardlcu 29 bound-missing loop 2 (line 8, counter c) hole only {'tested': 12, 'checked': 7}  1.76
+hubbardlcu 30 inv-drop-conjunct-1 loop 3 (line 11, counter i) passes all checks {'tested': 15, 'checked': 10}  2.18
+hubbardlcu 31 inv-drop-conjunct-2 loop 3 (line 11, counter i) error  QubitRangeError 0.86
+hubbardlcu 32 inv-drop-conjunct-3 loop 3 (line 11, counter i) passes all checks {'tested': 15, 'checked': 10}  2.11
+hubbardlcu 33 inv-drop-conjunct-4 loop 3 (line 11, counter i) passes all checks {'tested': 15, 'checked': 10}  2.15
+hubbardlcu 34 inv-weaken-conjunct-1 loop 3 (line 11, counter i) passes all checks {'tested': 15, 'checked': 10}  2.2
+hubbardlcu 35 inv-weaken-conjunct-2 loop 3 (line 11, counter i) error  QubitRangeError 0.87
+hubbardlcu 36 inv-weaken-conjunct-3 loop 3 (line 11, counter i) passes all checks {'tested': 15, 'checked': 10}  2.16
+hubbardlcu 37 inv-weaken-conjunct-4 loop 3 (line 11, counter i) passes all checks {'tested': 15, 'checked': 10}  2.28
+hubbardlcu 38 inv-shift-counter-classical loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  2.19
+hubbardlcu 39 inv-classical-true loop 3 (line 11, counter i) error  QubitRangeError 0.85
+hubbardlcu 40 inv-quantum-I loop 3 (line 11, counter i) fails {'tested': 14, 'checked': 10, 'fails': 1}  1.74
+hubbardlcu 41 inv-shift-counter-quantum+1 loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  1.9
+hubbardlcu 42 inv-shift-counter-quantum-1 loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  2.09
+hubbardlcu 43 inv-quantum-swap loop 3 (line 11, counter i) fails {'tested': 12, 'checked': 10, 'fails': 3}  1.5
+hubbardlcu 44 inv-missing loop 3 (line 11, counter i) hole only {'tested': 8, 'checked': 7, 'hole': 2}  0.99
+hubbardlcu 45 bound-constant-0 loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  2.24
+hubbardlcu 46 bound-counter loop 3 (line 11, counter i) fails {'tested': 13, 'checked': 10, 'fails': 2}  2.11
+hubbardlcu 47 bound-minus-1 loop 3 (line 11, counter i) fails {'tested': 15, 'checked': 8, 'fails': 2}  2.14
 hubbardlcu 48 bound-missing loop 3 (line 11, counter i) hole only {'tested': 13, 'checked': 8}  1.77
-hubbardlcu 49 inv-drop-conjunct-1 loop 4 (line 18, counter c) still a proof {'tested': 15, 'checked': 10}  2.07
-hubbardlcu 50 inv-drop-conjunct-2 loop 4 (line 18, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.1
-hubbardlcu 51 inv-weaken-conjunct-1 loop 4 (line 18, counter c) still a proof {'tested': 15, 'checked': 10}  2.07
-hubbardlcu 52 inv-weaken-conjunct-2 loop 4 (line 18, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.11
-hubbardlcu 53 inv-shift-counter-classical loop 4 (line 18, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.07
-hubbardlcu 54 inv-classical-true loop 4 (line 18, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.11
-hubbardlcu 55 inv-quantum-I loop 4 (line 18, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  1.91
-hubbardlcu 56 inv-shift-counter-quantum+1 loop 4 (line 18, counter c) fails {'tested': 13, 'checked': 10, 'fails': 2}  1.98
-hubbardlcu 57 inv-shift-counter-quantum-1 loop 4 (line 18, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  1.95
-hubbardlcu 58 inv-quantum-swap loop 4 (line 18, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  1.85
-hubbardlcu 59 inv-missing loop 4 (line 18, counter c) hole only {'tested': 11, 'checked': 7, 'hole': 1}  1.79
-hubbardlcu 60 bound-constant-0 loop 4 (line 18, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.07
-hubbardlcu 61 bound-counter loop 4 (line 18, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.08
-hubbardlcu 62 bound-minus-1 loop 4 (line 18, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.07
-hubbardlcu 63 bound-missing loop 4 (line 18, counter c) still a proof {'tested': 15, 'checked': 8}  2.07
-hubbardqsp base still a proof {'tested': 44, 'checked': 41} 7.31
-hubbardqsp 0 inv-drop-conjunct-1 loop 1 (line 2, counter c) still a proof {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 1 inv-drop-conjunct-2 loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.41
-hubbardqsp 2 inv-weaken-conjunct-1 loop 1 (line 2, counter c) still a proof {'tested': 44, 'checked': 41}  7.3
-hubbardqsp 3 inv-weaken-conjunct-2 loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.33
-hubbardqsp 4 inv-shift-counter-classical loop 1 (line 2, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.3
-hubbardqsp 5 inv-classical-true loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.5
-hubbardqsp 6 inv-quantum-I loop 1 (line 2, counter c) fails {'tested': 42, 'fails': 2, 'checked': 41}  7.24
-hubbardqsp 7 inv-shift-counter-quantum+1 loop 1 (line 2, counter c) fails {'fails': 2, 'tested': 42, 'checked': 41}  7.28
-hubbardqsp 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter c) error  ValueError 5.81
-hubbardqsp 9 inv-quantum-swap loop 1 (line 2, counter c) fails {'fails': 2, 'tested': 42, 'checked': 41}  7.38
-hubbardqsp 10 inv-missing loop 1 (line 2, counter c) hole only {'hole': 1, 'tested': 28, 'checked': 24}  4.98
-hubbardqsp 11 bound-constant-0 loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.31
-hubbardqsp 12 bound-counter loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.31
-hubbardqsp 13 bound-minus-1 loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.29
-hubbardqsp 14 bound-missing loop 1 (line 2, counter c) still a proof {'tested': 39, 'checked': 31}  6.2
-hubbardqsp 15 inv-drop-conjunct-1 loop 2 (line 4, counter i) still a proof {'tested': 44, 'checked': 41}  7.33
-hubbardqsp 16 inv-drop-conjunct-2 loop 2 (line 4, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  8.49
-hubbardqsp 17 inv-drop-conjunct-3 loop 2 (line 4, counter i) still a proof {'tested': 44, 'checked': 41}  7.27
-hubbardqsp 18 inv-drop-conjunct-4 loop 2 (line 4, counter i) still a proof {'tested': 44, 'checked': 41}  7.29
-hubbardqsp 19 inv-weaken-conjunct-1 loop 2 (line 4, counter i) still a proof {'tested': 44, 'checked': 41}  7.3
-hubbardqsp 20 inv-weaken-conjunct-2 loop 2 (line 4, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.49
-hubbardqsp 21 inv-weaken-conjunct-3 loop 2 (line 4, counter i) still a proof {'tested': 44, 'checked': 41}  7.31
-hubbardqsp 22 inv-weaken-conjunct-4 loop 2 (line 4, counter i) still a proof {'tested': 44, 'checked': 41}  7.34
-hubbardqsp 23 inv-shift-counter-classical loop 2 (line 4, counter i) fails {'tested': 42, 'fails': 2, 'checked': 41}  7.28
-hubbardqsp 24 inv-classical-true loop 2 (line 4, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  8.48
-hubbardqsp 25 inv-quantum-I loop 2 (line 4, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.21
-hubbardqsp 26 inv-shift-counter-quantum+1 loop 2 (line 4, counter i) fails {'tested': 42, 'fails': 2, 'checked': 41}  7.27
-hubbardqsp 27 inv-shift-counter-quantum-1 loop 2 (line 4, counter i) error  ValueError 5.08
-hubbardqsp 28 inv-quantum-swap loop 2 (line 4, counter i) fails {'tested': 41, 'fails': 3, 'checked': 41}  7.84
-hubbardqsp 29 inv-missing loop 2 (line 4, counter i) hole only {'tested': 30, 'hole': 2, 'checked': 25}  4.98
-hubbardqsp 30 bound-constant-0 loop 2 (line 4, counter i) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.32
-hubbardqsp 31 bound-counter loop 2 (line 4, counter i) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.28
-hubbardqsp 32 bound-minus-1 loop 2 (line 4, counter i) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.34
-hubbardqsp 33 bound-missing loop 2 (line 4, counter i) hole only {'tested': 38, 'checked': 33}  6.04
-hubbardqsp 34 inv-drop-conjunct-1 loop 3 (line 15, counter k) still a proof {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 35 inv-drop-conjunct-2 loop 3 (line 15, counter k) still a proof {'tested': 44, 'checked': 41}  7.36
-hubbardqsp 36 inv-weaken-conjunct-1 loop 3 (line 15, counter k) still a proof {'tested': 44, 'checked': 41}  7.47
-hubbardqsp 37 inv-weaken-conjunct-2 loop 3 (line 15, counter k) still a proof {'tested': 44, 'checked': 41}  7.36
-hubbardqsp 38 inv-shift-counter-classical loop 3 (line 15, counter k) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.34
-hubbardqsp 39 inv-classical-true loop 3 (line 15, counter k) still a proof {'tested': 44, 'checked': 41}  7.39
-hubbardqsp 40 inv-quantum-I loop 3 (line 15, counter k) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.25
-hubbardqsp 41 inv-shift-counter-quantum+1 loop 3 (line 15, counter k) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.3
-hubbardqsp 42 inv-shift-counter-quantum-1 loop 3 (line 15, counter k) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.26
-hubbardqsp 43 inv-quantum-swap loop 3 (line 15, counter k) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.47
-hubbardqsp 44 inv-missing loop 3 (line 15, counter k) hole only {'tested': 15, 'checked': 17, 'hole': 1}  4.46
-hubbardqsp 45 bound-constant-0 loop 3 (line 15, counter k) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.35
-hubbardqsp 46 bound-counter loop 3 (line 15, counter k) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.34
-hubbardqsp 47 bound-minus-1 loop 3 (line 15, counter k) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.34
-hubbardqsp 48 bound-missing loop 3 (line 15, counter k) still a proof {'tested': 33, 'checked': 27}  6.29
-hubbardqsp 49 inv-drop-conjunct-1 loop 4 (line 19, counter c) still a proof {'tested': 44, 'checked': 41}  7.37
-hubbardqsp 50 inv-drop-conjunct-2 loop 4 (line 19, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.57
-hubbardqsp 51 inv-drop-conjunct-3 loop 4 (line 19, counter c) still a proof {'tested': 44, 'checked': 41}  7.39
-hubbardqsp 52 inv-drop-conjunct-4 loop 4 (line 19, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.45
-hubbardqsp 53 inv-weaken-conjunct-1 loop 4 (line 19, counter c) still a proof {'tested': 44, 'checked': 41}  7.44
-hubbardqsp 54 inv-weaken-conjunct-2 loop 4 (line 19, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.56
-hubbardqsp 55 inv-weaken-conjunct-3 loop 4 (line 19, counter c) still a proof {'tested': 44, 'checked': 41}  7.34
-hubbardqsp 56 inv-weaken-conjunct-4 loop 4 (line 19, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.43
-hubbardqsp 57 inv-shift-counter-classical loop 4 (line 19, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.36
-hubbardqsp 58 inv-classical-true loop 4 (line 19, counter c) fails {'tested': 43, 'checked': 39, 'fails': 3}  7.67
-hubbardqsp 59 inv-quantum-I loop 4 (line 19, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  6.99
-hubbardqsp 60 inv-shift-counter-quantum+1 loop 4 (line 19, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.19
-hubbardqsp 61 inv-shift-counter-quantum-1 loop 4 (line 19, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.2
-hubbardqsp 62 inv-quantum-swap loop 4 (line 19, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  6.95
-hubbardqsp 63 inv-missing loop 4 (line 19, counter c) hole only {'tested': 37, 'checked': 34, 'hole': 2}  6.67
-hubbardqsp 64 bound-constant-0 loop 4 (line 19, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.4
-hubbardqsp 65 bound-counter loop 4 (line 19, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.36
-hubbardqsp 66 bound-minus-1 loop 4 (line 19, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.37
-hubbardqsp 67 bound-missing loop 4 (line 19, counter c) hole only {'tested': 42, 'checked': 37}  7.24
-hubbardqsp 68 inv-drop-conjunct-1 loop 5 (line 24, counter c) still a proof {'tested': 44, 'checked': 41}  7.35
-hubbardqsp 69 inv-drop-conjunct-2 loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.71
-hubbardqsp 70 inv-drop-conjunct-3 loop 5 (line 24, counter c) still a proof {'tested': 44, 'checked': 41}  7.37
-hubbardqsp 71 inv-drop-conjunct-4 loop 5 (line 24, counter c) still a proof {'tested': 44, 'checked': 41}  7.38
-hubbardqsp 72 inv-weaken-conjunct-1 loop 5 (line 24, counter c) still a proof {'tested': 44, 'checked': 41}  7.37
-hubbardqsp 73 inv-weaken-conjunct-2 loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.72
-hubbardqsp 74 inv-weaken-conjunct-3 loop 5 (line 24, counter c) still a proof {'tested': 44, 'checked': 41}  7.43
-hubbardqsp 75 inv-weaken-conjunct-4 loop 5 (line 24, counter c) still a proof {'tested': 44, 'checked': 41}  7.37
-hubbardqsp 76 inv-shift-counter-classical loop 5 (line 24, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.28
-hubbardqsp 77 inv-classical-true loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.66
-hubbardqsp 78 inv-quantum-I loop 5 (line 24, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  6.86
-hubbardqsp 79 inv-shift-counter-quantum+1 loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  6.98
-hubbardqsp 80 inv-shift-counter-quantum-1 loop 5 (line 24, counter c) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.0
-hubbardqsp 81 inv-quantum-swap loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  6.91
-hubbardqsp 82 inv-missing loop 5 (line 24, counter c) fails {'tested': 28, 'checked': 30, 'hole': 2, 'fails': 1}  5.18
-hubbardqsp 83 bound-constant-0 loop 5 (line 24, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.37
-hubbardqsp 84 bound-counter loop 5 (line 24, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.34
-hubbardqsp 85 bound-minus-1 loop 5 (line 24, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.34
-hubbardqsp 86 bound-missing loop 5 (line 24, counter c) hole only {'tested': 38, 'checked': 35}  6.55
-hubbardqsp 87 inv-drop-conjunct-1 loop 6 (line 27, counter i) still a proof {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 88 inv-drop-conjunct-2 loop 6 (line 27, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.94
-hubbardqsp 89 inv-drop-conjunct-3 loop 6 (line 27, counter i) still a proof {'tested': 44, 'checked': 41}  7.33
-hubbardqsp 90 inv-drop-conjunct-4 loop 6 (line 27, counter i) error  ValueError 1.63
-hubbardqsp 91 inv-drop-conjunct-5 loop 6 (line 27, counter i) still a proof {'tested': 44, 'checked': 41}  7.3
-hubbardqsp 92 inv-drop-conjunct-6 loop 6 (line 27, counter i) still a proof {'tested': 44, 'checked': 41}  7.31
-hubbardqsp 93 inv-weaken-conjunct-1 loop 6 (line 27, counter i) still a proof {'tested': 44, 'checked': 41}  7.35
-hubbardqsp 94 inv-weaken-conjunct-2 loop 6 (line 27, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.97
-hubbardqsp 95 inv-weaken-conjunct-3 loop 6 (line 27, counter i) still a proof {'tested': 44, 'checked': 41}  7.31
-hubbardqsp 96 inv-weaken-conjunct-4 loop 6 (line 27, counter i) error  ValueError 1.63
-hubbardqsp 97 inv-weaken-conjunct-5 loop 6 (line 27, counter i) still a proof {'tested': 44, 'checked': 41}  7.28
-hubbardqsp 98 inv-weaken-conjunct-6 loop 6 (line 27, counter i) still a proof {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 99 inv-shift-counter-classical loop 6 (line 27, counter i) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.17
-hubbardqsp 100 inv-classical-true loop 6 (line 27, counter i) error  ValueError 2.11
-hubbardqsp 101 inv-quantum-I loop 6 (line 27, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  6.19
-hubbardqsp 102 inv-shift-counter-quantum+1 loop 6 (line 27, counter i) fails {'tested': 42, 'checked': 41, 'fails': 2}  6.8
-hubbardqsp 103 inv-shift-counter-quantum-1 loop 6 (line 27, counter i) fails {'tested': 41, 'checked': 41, 'fails': 3}  6.73
-hubbardqsp 104 inv-quantum-swap loop 6 (line 27, counter i) fails {'tested': 41, 'checked': 41, 'fails': 3}  5.89
-hubbardqsp 105 inv-missing loop 6 (line 27, counter i) hole only {'tested': 31, 'checked': 34, 'hole': 4}  4.69
-hubbardqsp 106 bound-constant-0 loop 6 (line 27, counter i) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.31
-hubbardqsp 107 bound-counter loop 6 (line 27, counter i) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.34
-hubbardqsp 108 bound-minus-1 loop 6 (line 27, counter i) fails {'tested': 44, 'checked': 37, 'fails': 4}  7.28
-hubbardqsp 109 bound-missing loop 6 (line 27, counter i) hole only {'tested': 40, 'checked': 37}  6.69
-hubbardqsp 110 inv-drop-conjunct-1 loop 7 (line 34, counter c) still a proof {'tested': 44, 'checked': 41}  7.33
-hubbardqsp 111 inv-drop-conjunct-2 loop 7 (line 34, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.52
-hubbardqsp 112 inv-drop-conjunct-3 loop 7 (line 34, counter c) still a proof {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 113 inv-drop-conjunct-4 loop 7 (line 34, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.37
-hubbardqsp 114 inv-weaken-conjunct-1 loop 7 (line 34, counter c) still a proof {'tested': 44, 'checked': 41}  7.31
-hubbardqsp 115 inv-weaken-conjunct-2 loop 7 (line 34, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.53
-hubbardqsp 116 inv-weaken-conjunct-3 loop 7 (line 34, counter c) still a proof {'tested': 44, 'checked': 41}  7.28
-hubbardqsp 117 inv-weaken-conjunct-4 loop 7 (line 34, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.38
-hubbardqsp 118 inv-shift-counter-classical loop 7 (line 34, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.23
-hubbardqsp 119 inv-classical-true loop 7 (line 34, counter c) fails {'tested': 43, 'checked': 39, 'fails': 3}  7.59
-hubbardqsp 120 inv-quantum-I loop 7 (line 34, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  6.91
-hubbardqsp 121 inv-shift-counter-quantum+1 loop 7 (line 34, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.13
-hubbardqsp 122 inv-shift-counter-quantum-1 loop 7 (line 34, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.12
-hubbardqsp 123 inv-quantum-swap loop 7 (line 34, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  6.92
-hubbardqsp 124 inv-missing loop 7 (line 34, counter c) fails {'tested': 38, 'checked': 32, 'hole': 2, 'fails': 1}  7.19
-hubbardqsp 125 bound-constant-0 loop 7 (line 34, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.3
-hubbardqsp 126 bound-counter loop 7 (line 34, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.32
-hubbardqsp 127 bound-minus-1 loop 7 (line 34, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.3
-hubbardqsp 128 bound-missing loop 7 (line 34, counter c) hole only {'tested': 42, 'checked': 37}  7.18
-tgate base still a proof {'checked': 3} 0.41
-qftloop base still a proof {'checked': 7} 0.17
-qftloop 0 inv-drop-conjunct-1 loop 1 (line 2, counter l) still a proof {'checked': 7}  0.17
-qftloop 1 inv-drop-conjunct-2 loop 1 (line 2, counter l) still a proof {'checked': 7}  0.17
-qftloop 2 inv-weaken-conjunct-1 loop 1 (line 2, counter l) still a proof {'checked': 7}  0.17
-qftloop 3 inv-weaken-conjunct-2 loop 1 (line 2, counter l) still a proof {'checked': 7}  0.17
-qftloop 4 inv-shift-counter-classical loop 1 (line 2, counter l) fails {'checked': 6, 'fails': 1}  0.17
-qftloop 5 inv-classical-true loop 1 (line 2, counter l) still a proof {'checked': 7}  0.17
-qftloop 6 inv-quantum-I loop 1 (line 2, counter l) fails {'checked': 6, 'fails': 1}  0.1
-qftloop 7 inv-shift-counter-quantum+1 loop 1 (line 2, counter l) fails {'fails': 2, 'checked': 5}  0.22
-qftloop 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter l) fails {'fails': 3, 'checked': 4}  0.21
-qftloop 9 inv-quantum-swap loop 1 (line 2, counter l) fails {'checked': 5, 'fails': 2}  0.17
+hubbardlcu 49 inv-drop-conjunct-1 loop 4 (line 18, counter c) passes all checks {'tested': 15, 'checked': 10}  2.13
+hubbardlcu 50 inv-drop-conjunct-2 loop 4 (line 18, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.14
+hubbardlcu 51 inv-weaken-conjunct-1 loop 4 (line 18, counter c) passes all checks {'tested': 15, 'checked': 10}  2.34
+hubbardlcu 52 inv-weaken-conjunct-2 loop 4 (line 18, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.28
+hubbardlcu 53 inv-shift-counter-classical loop 4 (line 18, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.22
+hubbardlcu 54 inv-classical-true loop 4 (line 18, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.28
+hubbardlcu 55 inv-quantum-I loop 4 (line 18, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.07
+hubbardlcu 56 inv-shift-counter-quantum+1 loop 4 (line 18, counter c) fails {'tested': 13, 'checked': 10, 'fails': 2}  2.23
+hubbardlcu 57 inv-shift-counter-quantum-1 loop 4 (line 18, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  2.1
+hubbardlcu 58 inv-quantum-swap loop 4 (line 18, counter c) fails {'tested': 12, 'checked': 10, 'fails': 3}  2.04
+hubbardlcu 59 inv-missing loop 4 (line 18, counter c) hole only {'tested': 11, 'checked': 7, 'hole': 1}  1.94
+hubbardlcu 60 bound-constant-0 loop 4 (line 18, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.24
+hubbardlcu 61 bound-counter loop 4 (line 18, counter c) fails {'tested': 14, 'checked': 10, 'fails': 1}  2.24
+hubbardlcu 62 bound-minus-1 loop 4 (line 18, counter c) fails {'tested': 15, 'checked': 9, 'fails': 1}  2.25
+hubbardlcu 63 bound-missing loop 4 (line 18, counter c) hole only {'tested': 14, 'checked': 8}  2.17
+hubbardqsp base passes all checks {'tested': 44, 'checked': 41} 7.8
+hubbardqsp 0 inv-drop-conjunct-1 loop 1 (line 2, counter c) passes all checks {'tested': 44, 'checked': 41}  7.75
+hubbardqsp 1 inv-drop-conjunct-2 loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  8.12
+hubbardqsp 2 inv-weaken-conjunct-1 loop 1 (line 2, counter c) passes all checks {'tested': 44, 'checked': 41}  7.96
+hubbardqsp 3 inv-weaken-conjunct-2 loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.97
+hubbardqsp 4 inv-shift-counter-classical loop 1 (line 2, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.35
+hubbardqsp 5 inv-classical-true loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.81
+hubbardqsp 6 inv-quantum-I loop 1 (line 2, counter c) fails {'tested': 42, 'fails': 2, 'checked': 41}  7.87
+hubbardqsp 7 inv-shift-counter-quantum+1 loop 1 (line 2, counter c) fails {'fails': 2, 'tested': 42, 'checked': 41}  8.06
+hubbardqsp 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter c) error  QubitRangeError 6.47
+hubbardqsp 9 inv-quantum-swap loop 1 (line 2, counter c) fails {'fails': 2, 'tested': 42, 'checked': 41}  8.13
+hubbardqsp 10 inv-missing loop 1 (line 2, counter c) hole only {'hole': 1, 'tested': 28, 'checked': 24}  5.66
+hubbardqsp 11 bound-constant-0 loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  8.21
+hubbardqsp 12 bound-counter loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  8.12
+hubbardqsp 13 bound-minus-1 loop 1 (line 2, counter c) fails {'tested': 44, 'checked': 40, 'fails': 1}  8.1
+hubbardqsp 14 bound-missing loop 1 (line 2, counter c) hole only {'tested': 38, 'checked': 31}  6.99
+hubbardqsp 15 inv-drop-conjunct-1 loop 2 (line 4, counter i) passes all checks {'tested': 44, 'checked': 41}  8.08
+hubbardqsp 16 inv-drop-conjunct-2 loop 2 (line 4, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  9.29
+hubbardqsp 17 inv-drop-conjunct-3 loop 2 (line 4, counter i) passes all checks {'tested': 44, 'checked': 41}  7.96
+hubbardqsp 18 inv-drop-conjunct-4 loop 2 (line 4, counter i) passes all checks {'tested': 44, 'checked': 41}  7.72
+hubbardqsp 19 inv-weaken-conjunct-1 loop 2 (line 4, counter i) passes all checks {'tested': 44, 'checked': 41}  7.7
+hubbardqsp 20 inv-weaken-conjunct-2 loop 2 (line 4, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  8.0
+hubbardqsp 21 inv-weaken-conjunct-3 loop 2 (line 4, counter i) passes all checks {'tested': 44, 'checked': 41}  7.44
+hubbardqsp 22 inv-weaken-conjunct-4 loop 2 (line 4, counter i) passes all checks {'tested': 44, 'checked': 41}  7.39
+hubbardqsp 23 inv-shift-counter-classical loop 2 (line 4, counter i) fails {'tested': 42, 'fails': 2, 'checked': 41}  7.38
+hubbardqsp 24 inv-classical-true loop 2 (line 4, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  8.46
+hubbardqsp 25 inv-quantum-I loop 2 (line 4, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.34
+hubbardqsp 26 inv-shift-counter-quantum+1 loop 2 (line 4, counter i) fails {'tested': 42, 'fails': 2, 'checked': 41}  7.37
+hubbardqsp 27 inv-shift-counter-quantum-1 loop 2 (line 4, counter i) error  QubitRangeError 5.22
+hubbardqsp 28 inv-quantum-swap loop 2 (line 4, counter i) fails {'tested': 41, 'fails': 3, 'checked': 41}  8.04
+hubbardqsp 29 inv-missing loop 2 (line 4, counter i) hole only {'tested': 30, 'hole': 2, 'checked': 25}  5.25
+hubbardqsp 30 bound-constant-0 loop 2 (line 4, counter i) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.36
+hubbardqsp 31 bound-counter loop 2 (line 4, counter i) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.36
+hubbardqsp 32 bound-minus-1 loop 2 (line 4, counter i) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.37
+hubbardqsp 33 bound-missing loop 2 (line 4, counter i) hole only {'tested': 38, 'checked': 33}  6.13
+hubbardqsp 34 inv-drop-conjunct-1 loop 3 (line 15, counter k) passes all checks {'tested': 44, 'checked': 41}  7.36
+hubbardqsp 35 inv-drop-conjunct-2 loop 3 (line 15, counter k) passes all checks {'tested': 44, 'checked': 41}  7.68
+hubbardqsp 36 inv-weaken-conjunct-1 loop 3 (line 15, counter k) passes all checks {'tested': 44, 'checked': 41}  7.5
+hubbardqsp 37 inv-weaken-conjunct-2 loop 3 (line 15, counter k) passes all checks {'tested': 44, 'checked': 41}  7.59
+hubbardqsp 38 inv-shift-counter-classical loop 3 (line 15, counter k) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.55
+hubbardqsp 39 inv-classical-true loop 3 (line 15, counter k) passes all checks {'tested': 44, 'checked': 41}  7.9
+hubbardqsp 40 inv-quantum-I loop 3 (line 15, counter k) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.61
+hubbardqsp 41 inv-shift-counter-quantum+1 loop 3 (line 15, counter k) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.64
+hubbardqsp 42 inv-shift-counter-quantum-1 loop 3 (line 15, counter k) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.48
+hubbardqsp 43 inv-quantum-swap loop 3 (line 15, counter k) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.71
+hubbardqsp 44 inv-missing loop 3 (line 15, counter k) hole only {'tested': 15, 'checked': 17, 'hole': 1}  4.54
+hubbardqsp 45 bound-constant-0 loop 3 (line 15, counter k) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.64
+hubbardqsp 46 bound-counter loop 3 (line 15, counter k) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.68
+hubbardqsp 47 bound-minus-1 loop 3 (line 15, counter k) fails {'tested': 44, 'checked': 40, 'fails': 1}  7.68
+hubbardqsp 48 bound-missing loop 3 (line 15, counter k) hole only {'tested': 32, 'checked': 27}  6.46
+hubbardqsp 49 inv-drop-conjunct-1 loop 4 (line 19, counter c) passes all checks {'tested': 44, 'checked': 41}  7.67
+hubbardqsp 50 inv-drop-conjunct-2 loop 4 (line 19, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.86
+hubbardqsp 51 inv-drop-conjunct-3 loop 4 (line 19, counter c) passes all checks {'tested': 44, 'checked': 41}  7.3
+hubbardqsp 52 inv-drop-conjunct-4 loop 4 (line 19, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.32
+hubbardqsp 53 inv-weaken-conjunct-1 loop 4 (line 19, counter c) passes all checks {'tested': 44, 'checked': 41}  7.31
+hubbardqsp 54 inv-weaken-conjunct-2 loop 4 (line 19, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.48
+hubbardqsp 55 inv-weaken-conjunct-3 loop 4 (line 19, counter c) passes all checks {'tested': 44, 'checked': 41}  7.27
+hubbardqsp 56 inv-weaken-conjunct-4 loop 4 (line 19, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.32
+hubbardqsp 57 inv-shift-counter-classical loop 4 (line 19, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.26
+hubbardqsp 58 inv-classical-true loop 4 (line 19, counter c) fails {'tested': 43, 'checked': 39, 'fails': 3}  7.58
+hubbardqsp 59 inv-quantum-I loop 4 (line 19, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  6.9
+hubbardqsp 60 inv-shift-counter-quantum+1 loop 4 (line 19, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.1
+hubbardqsp 61 inv-shift-counter-quantum-1 loop 4 (line 19, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.05
+hubbardqsp 62 inv-quantum-swap loop 4 (line 19, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  6.82
+hubbardqsp 63 inv-missing loop 4 (line 19, counter c) hole only {'tested': 37, 'checked': 34, 'hole': 2}  6.55
+hubbardqsp 64 bound-constant-0 loop 4 (line 19, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.38
+hubbardqsp 65 bound-counter loop 4 (line 19, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.34
+hubbardqsp 66 bound-minus-1 loop 4 (line 19, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.51
+hubbardqsp 67 bound-missing loop 4 (line 19, counter c) hole only {'tested': 42, 'checked': 37}  7.29
+hubbardqsp 68 inv-drop-conjunct-1 loop 5 (line 24, counter c) passes all checks {'tested': 44, 'checked': 41}  7.38
+hubbardqsp 69 inv-drop-conjunct-2 loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.76
+hubbardqsp 70 inv-drop-conjunct-3 loop 5 (line 24, counter c) passes all checks {'tested': 44, 'checked': 41}  7.3
+hubbardqsp 71 inv-drop-conjunct-4 loop 5 (line 24, counter c) passes all checks {'tested': 44, 'checked': 41}  7.37
+hubbardqsp 72 inv-weaken-conjunct-1 loop 5 (line 24, counter c) passes all checks {'tested': 44, 'checked': 41}  7.28
+hubbardqsp 73 inv-weaken-conjunct-2 loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.77
+hubbardqsp 74 inv-weaken-conjunct-3 loop 5 (line 24, counter c) passes all checks {'tested': 44, 'checked': 41}  7.31
+hubbardqsp 75 inv-weaken-conjunct-4 loop 5 (line 24, counter c) passes all checks {'tested': 44, 'checked': 41}  7.45
+hubbardqsp 76 inv-shift-counter-classical loop 5 (line 24, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.41
+hubbardqsp 77 inv-classical-true loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.96
+hubbardqsp 78 inv-quantum-I loop 5 (line 24, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.09
+hubbardqsp 79 inv-shift-counter-quantum+1 loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.22
+hubbardqsp 80 inv-shift-counter-quantum-1 loop 5 (line 24, counter c) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.28
+hubbardqsp 81 inv-quantum-swap loop 5 (line 24, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.22
+hubbardqsp 82 inv-missing loop 5 (line 24, counter c) fails {'tested': 28, 'checked': 30, 'hole': 2, 'fails': 1}  5.31
+hubbardqsp 83 bound-constant-0 loop 5 (line 24, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.68
+hubbardqsp 84 bound-counter loop 5 (line 24, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.73
+hubbardqsp 85 bound-minus-1 loop 5 (line 24, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.67
+hubbardqsp 86 bound-missing loop 5 (line 24, counter c) hole only {'tested': 38, 'checked': 35}  6.81
+hubbardqsp 87 inv-drop-conjunct-1 loop 6 (line 27, counter i) passes all checks {'tested': 44, 'checked': 41}  7.71
+hubbardqsp 88 inv-drop-conjunct-2 loop 6 (line 27, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  8.34
+hubbardqsp 89 inv-drop-conjunct-3 loop 6 (line 27, counter i) passes all checks {'tested': 44, 'checked': 41}  7.63
+hubbardqsp 90 inv-drop-conjunct-4 loop 6 (line 27, counter i) error  QubitRangeError 1.65
+hubbardqsp 91 inv-drop-conjunct-5 loop 6 (line 27, counter i) passes all checks {'tested': 44, 'checked': 41}  7.29
+hubbardqsp 92 inv-drop-conjunct-6 loop 6 (line 27, counter i) passes all checks {'tested': 44, 'checked': 41}  7.22
+hubbardqsp 93 inv-weaken-conjunct-1 loop 6 (line 27, counter i) passes all checks {'tested': 44, 'checked': 41}  7.28
+hubbardqsp 94 inv-weaken-conjunct-2 loop 6 (line 27, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.89
+hubbardqsp 95 inv-weaken-conjunct-3 loop 6 (line 27, counter i) passes all checks {'tested': 44, 'checked': 41}  7.26
+hubbardqsp 96 inv-weaken-conjunct-4 loop 6 (line 27, counter i) error  QubitRangeError 1.63
+hubbardqsp 97 inv-weaken-conjunct-5 loop 6 (line 27, counter i) passes all checks {'tested': 44, 'checked': 41}  7.23
+hubbardqsp 98 inv-weaken-conjunct-6 loop 6 (line 27, counter i) passes all checks {'tested': 44, 'checked': 41}  7.25
+hubbardqsp 99 inv-shift-counter-classical loop 6 (line 27, counter i) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.16
+hubbardqsp 100 inv-classical-true loop 6 (line 27, counter i) error  QubitRangeError 2.1
+hubbardqsp 101 inv-quantum-I loop 6 (line 27, counter i) fails {'tested': 43, 'checked': 41, 'fails': 1}  6.13
+hubbardqsp 102 inv-shift-counter-quantum+1 loop 6 (line 27, counter i) fails {'tested': 42, 'checked': 41, 'fails': 2}  6.75
+hubbardqsp 103 inv-shift-counter-quantum-1 loop 6 (line 27, counter i) fails {'tested': 41, 'checked': 41, 'fails': 3}  6.58
+hubbardqsp 104 inv-quantum-swap loop 6 (line 27, counter i) fails {'tested': 41, 'checked': 41, 'fails': 3}  5.84
+hubbardqsp 105 inv-missing loop 6 (line 27, counter i) hole only {'tested': 31, 'checked': 34, 'hole': 4}  4.59
+hubbardqsp 106 bound-constant-0 loop 6 (line 27, counter i) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.23
+hubbardqsp 107 bound-counter loop 6 (line 27, counter i) fails {'tested': 40, 'checked': 41, 'fails': 4}  7.25
+hubbardqsp 108 bound-minus-1 loop 6 (line 27, counter i) fails {'tested': 44, 'checked': 37, 'fails': 4}  7.27
+hubbardqsp 109 bound-missing loop 6 (line 27, counter i) hole only {'tested': 40, 'checked': 37}  6.62
+hubbardqsp 110 inv-drop-conjunct-1 loop 7 (line 34, counter c) passes all checks {'tested': 44, 'checked': 41}  7.24
+hubbardqsp 111 inv-drop-conjunct-2 loop 7 (line 34, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.39
+hubbardqsp 112 inv-drop-conjunct-3 loop 7 (line 34, counter c) passes all checks {'tested': 44, 'checked': 41}  7.2
+hubbardqsp 113 inv-drop-conjunct-4 loop 7 (line 34, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.29
+hubbardqsp 114 inv-weaken-conjunct-1 loop 7 (line 34, counter c) passes all checks {'tested': 44, 'checked': 41}  7.24
+hubbardqsp 115 inv-weaken-conjunct-2 loop 7 (line 34, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.45
+hubbardqsp 116 inv-weaken-conjunct-3 loop 7 (line 34, counter c) passes all checks {'tested': 44, 'checked': 41}  7.24
+hubbardqsp 117 inv-weaken-conjunct-4 loop 7 (line 34, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.31
+hubbardqsp 118 inv-shift-counter-classical loop 7 (line 34, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.32
+hubbardqsp 119 inv-classical-true loop 7 (line 34, counter c) fails {'tested': 43, 'checked': 39, 'fails': 3}  7.7
+hubbardqsp 120 inv-quantum-I loop 7 (line 34, counter c) fails {'tested': 43, 'checked': 41, 'fails': 1}  7.0
+hubbardqsp 121 inv-shift-counter-quantum+1 loop 7 (line 34, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.18
+hubbardqsp 122 inv-shift-counter-quantum-1 loop 7 (line 34, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.68
+hubbardqsp 123 inv-quantum-swap loop 7 (line 34, counter c) fails {'tested': 41, 'checked': 41, 'fails': 3}  7.25
+hubbardqsp 124 inv-missing loop 7 (line 34, counter c) fails {'tested': 38, 'checked': 32, 'hole': 2, 'fails': 1}  7.45
+hubbardqsp 125 bound-constant-0 loop 7 (line 34, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.6
+hubbardqsp 126 bound-counter loop 7 (line 34, counter c) fails {'tested': 42, 'checked': 41, 'fails': 2}  7.55
+hubbardqsp 127 bound-minus-1 loop 7 (line 34, counter c) fails {'tested': 44, 'checked': 39, 'fails': 2}  7.74
+hubbardqsp 128 bound-missing loop 7 (line 34, counter c) hole only {'tested': 42, 'checked': 37}  7.26
+tgate base passes all checks {'checked': 3} 0.43
+qftloop base passes all checks {'checked': 7} 0.2
+qftloop 0 inv-drop-conjunct-1 loop 1 (line 2, counter l) fails {'checked': 5, 'fails': 2}  0.21
+qftloop 1 inv-drop-conjunct-2 loop 1 (line 2, counter l) passes all checks {'checked': 7}  0.2
+qftloop 2 inv-weaken-conjunct-1 loop 1 (line 2, counter l) fails {'checked': 5, 'fails': 2}  0.21
+qftloop 3 inv-weaken-conjunct-2 loop 1 (line 2, counter l) passes all checks {'checked': 7}  0.22
+qftloop 4 inv-shift-counter-classical loop 1 (line 2, counter l) fails {'checked': 4, 'fails': 3}  0.2
+qftloop 5 inv-classical-true loop 1 (line 2, counter l) fails {'checked': 5, 'fails': 2}  0.2
+qftloop 6 inv-quantum-I loop 1 (line 2, counter l) fails {'checked': 6, 'fails': 1}  0.12
+qftloop 7 inv-shift-counter-quantum+1 loop 1 (line 2, counter l) fails {'fails': 2, 'checked': 5}  0.27
+qftloop 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter l) fails {'fails': 3, 'checked': 4}  0.26
+qftloop 9 inv-quantum-swap loop 1 (line 2, counter l) fails {'checked': 5, 'fails': 2}  0.19
 qftloop 10 inv-missing loop 1 (line 2, counter l) hole only {'hole': 1}  0.07
-qftloop 11 bound-constant-0 loop 1 (line 2, counter l) fails {'checked': 6, 'fails': 1}  0.17
-qftloop 12 bound-counter loop 1 (line 2, counter l) fails {'checked': 6, 'fails': 1}  0.17
-qftloop 13 bound-minus-1 loop 1 (line 2, counter l) fails {'checked': 6, 'fails': 1}  0.17
-qftloop 14 bound-missing loop 1 (line 2, counter l) still a proof {'checked': 5}  0.33
+qftloop 11 bound-constant-0 loop 1 (line 2, counter l) fails {'checked': 6, 'fails': 1}  0.2
+qftloop 12 bound-counter loop 1 (line 2, counter l) fails {'checked': 6, 'fails': 1}  0.23
+qftloop 13 bound-minus-1 loop 1 (line 2, counter l) fails {'checked': 6, 'fails': 1}  0.21
+qftloop 14 bound-missing loop 1 (line 2, counter l) hole only {'checked': 4}  0.19
 broken versions of qft [{'checked': 6}, {'checked': 4, 'fails': 2}]
 broken versions of qftloop [{'checked': 7}, {'checked': 5, 'fails': 2}]
 broken versions of rus [{'checked': 4}, {'hole': 1}, {'fails': 2, 'checked': 2}]
-done in 1898 s 2026-12-10 17:38:28
-start 2026-12-10 19:41:00 run2: rerun ['bound-missing'] limit 120 s waited 30 s for a quiet machine load 1.92 2.25 2.22
-qft base passes all checks {'checked': 6} same as before: True
-rus base passes all checks {'checked': 4} same as before: True
-rus 10 bound-missing loop 1 (line 3, counter k) was timeout now hole only {'checked': 2}  0.67
-bell base passes all checks {'checked': 1} same as before: True
-parh base passes all checks {'checked': 5} same as before: True
-parh 10 bound-missing loop 1 (line 2, counter i) was passes all checks now hole only {'checked': 3}  0.04
-cluster base passes all checks {'checked': 11} same as before: True
-cluster 10 bound-missing loop 1 (line 2, counter c) was passes all checks now hole only {'checked': 9}  0.06
-cluster 21 bound-missing loop 2 (line 7, counter c) was passes all checks now hole only {'checked': 8}  0.06
-qftq base passes all checks {'checked': 23} same as before: True
-qftq 10 bound-missing loop 1 (line 2, counter s) was passes all checks now hole only {'checked': 15}  1.52
-qftq 23 bound-missing loop 2 (line 5, counter r) was hole only now hole only {'checked': 17}  1.53
-qftq 34 bound-missing loop 3 (line 12, counter s) was passes all checks now hole only {'checked': 20}  1.56
-iqft base passes all checks {'checked': 23} same as before: True
-iqft 10 bound-missing loop 1 (line 2, counter s) was passes all checks now hole only {'checked': 20}  1.29
-iqft 21 bound-missing loop 2 (line 7, counter s) was passes all checks now hole only {'checked': 15}  1.26
-iqft 34 bound-missing loop 3 (line 9, counter r) was hole only now hole only {'checked': 17}  1.27
-qpe base passes all checks {'checked': 33} same as before: True
-qpe 12 bound-missing loop 1 (line 2, counter c) was passes all checks now hole only {'checked': 31}  1.71
-qpe 25 bound-missing loop 2 (line 7, counter c) was passes all checks now hole only {'checked': 30}  1.73
-qpe 36 bound-missing loop 3 (line 12, counter s) was passes all checks now hole only {'checked': 30}  1.72
-qpe 47 bound-missing loop 4 (line 17, counter s) was passes all checks now hole only {'checked': 25}  1.66
-qpe 60 bound-missing loop 5 (line 19, counter r) was hole only now hole only {'checked': 27}  1.68
-trotter base passes all checks {'tested': 14, 'checked': 12} same as before: True
-trotter 14 bound-missing loop 1 (line 2, counter i) was passes all checks now hole only {'tested': 10, 'checked': 4}  0.13
-trotter 33 bound-missing loop 2 (line 4, counter j) was hole only now hole only {'tested': 12, 'checked': 10}  0.15
-trotter 52 bound-missing loop 3 (line 9, counter j) was hole only now hole only {'tested': 12, 'checked': 8}  0.15
-bk base passes all checks {'checked': 33} same as before: True
-bk 14 bound-missing loop 1 (line 2, counter l) was timeout now hole only {'checked': 17}  1.11
-bk 33 bound-missing loop 2 (line 4, counter k) was hole only now hole only {'checked': 19}  1.13
-hubbardlcu base passes all checks {'tested': 15, 'checked': 10} same as before: True
-hubbardlcu 14 bound-missing loop 1 (line 3, counter c) was passes all checks now hole only {'tested': 14, 'checked': 8}  2.02
-hubbardlcu 29 bound-missing loop 2 (line 8, counter c) was passes all checks now hole only {'tested': 12, 'checked': 7}  1.74
-hubbardlcu 48 bound-missing loop 3 (line 11, counter i) was hole only now hole only {'tested': 13, 'checked': 8}  1.78
-hubbardlcu 63 bound-missing loop 4 (line 18, counter c) was passes all checks now hole only {'tested': 14, 'checked': 8}  2.03
-hubbardqsp base passes all checks {'tested': 44, 'checked': 41} same as before: True
-hubbardqsp 14 bound-missing loop 1 (line 2, counter c) was passes all checks now hole only {'tested': 38, 'checked': 31}  6.29
-hubbardqsp 33 bound-missing loop 2 (line 4, counter i) was hole only now hole only {'tested': 38, 'checked': 33}  6.08
-hubbardqsp 48 bound-missing loop 3 (line 15, counter k) was passes all checks now hole only {'tested': 32, 'checked': 27}  6.22
-hubbardqsp 67 bound-missing loop 4 (line 19, counter c) was hole only now hole only {'tested': 42, 'checked': 37}  7.18
-hubbardqsp 86 bound-missing loop 5 (line 24, counter c) was hole only now hole only {'tested': 38, 'checked': 35}  6.76
-hubbardqsp 109 bound-missing loop 6 (line 27, counter i) was hole only now hole only {'tested': 40, 'checked': 37}  6.7
-hubbardqsp 128 bound-missing loop 7 (line 34, counter c) was hole only now hole only {'tested': 42, 'checked': 37}  7.22
-tgate base passes all checks {'checked': 3} same as before: True
-qftloop base passes all checks {'checked': 7} same as before: True
-qftloop 14 bound-missing loop 1 (line 2, counter l) was passes all checks now hole only {'checked': 4}  0.17
-broken versions of qft [{'checked': 6}, {'checked': 4, 'fails': 2}]
-broken versions of qftloop [{'checked': 7}, {'checked': 5, 'fails': 2}]
-broken versions of rus [{'checked': 4}, {'hole': 1}, {'fails': 2, 'checked': 2}]
-run2 done in 105 s 2026-12-10 19:42:45
-start 2026-12-10 20:14:00 run3: rerun ['inv-classical-true', 'inv-drop-conjunct-k', 'inv-shift-counter-quantum-1', 'inv-weaken-conjunct-k'] limit 120 s waited 55 s for a quiet machine load 1.26 1.79 2.16
-qft base passes all checks {'checked': 6} same as before: True
-rus base passes all checks {'checked': 4} same as before: True
-bell base passes all checks {'checked': 1} same as before: True
-parh base passes all checks {'checked': 5} same as before: True
-parh 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter i) was fails now fails {'checked': 3, 'fails': 2}  0.05
-cluster base passes all checks {'checked': 11} same as before: True
-cluster 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter c) was fails now fails {'checked': 9, 'fails': 2}  0.07
-cluster 15 inv-shift-counter-quantum-1 loop 2 (line 7, counter c) was fails now fails {'checked': 9, 'fails': 2}  0.07
-qftq base passes all checks {'checked': 23} same as before: True
-qftq 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter s) was fails now fails {'checked': 20, 'fails': 3}  1.73
-qftq 11 inv-drop-conjunct-1 loop 2 (line 5, counter r) was passes all checks now passes all checks {'checked': 23}  3.26
-qftq 12 inv-weaken-conjunct-1 loop 2 (line 5, counter r) was passes all checks now passes all checks {'checked': 23}  3.28
-qftq 17 inv-shift-counter-quantum-1 loop 2 (line 5, counter r) was fails now fails {'checked': 21, 'fails': 2}  1.68
-qftq 28 inv-shift-counter-quantum-1 loop 3 (line 12, counter s) was fails now fails {'checked': 21, 'fails': 2}  1.83
-iqft base passes all checks {'checked': 23} same as before: True
-iqft 4 inv-shift-counter-quantum-1 loop 1 (line 2, counter s) was fails now fails {'checked': 21, 'fails': 2}  1.44
-iqft 15 inv-shift-counter-quantum-1 loop 2 (line 7, counter s) was fails now fails {'checked': 20, 'fails': 3}  3.13
-iqft 22 inv-drop-conjunct-1 loop 3 (line 9, counter r) was error now error  QubitRangeError 0.18
-iqft 23 inv-weaken-conjunct-1 loop 3 (line 9, counter r) was error now error  QubitRangeError 0.18
-iqft 28 inv-shift-counter-quantum-1 loop 3 (line 9, counter r) was fails now fails {'checked': 21, 'fails': 2}  1.37
-qpe base passes all checks {'checked': 33} same as before: True
-qpe 0 inv-drop-conjunct-1 loop 1 (line 2, counter c) was fails now fails {'checked': 32, 'fails': 1}  1.76
-qpe 1 inv-weaken-conjunct-1 loop 1 (line 2, counter c) was fails now fails {'checked': 32, 'fails': 1}  1.76
-qpe 6 inv-shift-counter-quantum-1 loop 1 (line 2, counter c) was fails now fails {'checked': 31, 'fails': 2}  1.76
-qpe 13 inv-drop-conjunct-1 loop 2 (line 7, counter c) was fails now fails {'checked': 32, 'fails': 1}  2.03
-qpe 14 inv-weaken-conjunct-1 loop 2 (line 7, counter c) was fails now fails {'checked': 32, 'fails': 1}  2.07
-qpe 19 inv-shift-counter-quantum-1 loop 2 (line 7, counter c) was fails now fails {'checked': 31, 'fails': 2}  1.84
-qpe 30 inv-shift-counter-quantum-1 loop 3 (line 12, counter s) was fails now fails {'checked': 31, 'fails': 2}  1.93
-qpe 41 inv-shift-counter-quantum-1 loop 4 (line 17, counter s) was fails now fails {'checked': 30, 'fails': 3}  3.81
-qpe 48 inv-drop-conjunct-1 loop 5 (line 19, counter r) was error now error  QubitRangeError 0.32
-qpe 49 inv-weaken-conjunct-1 loop 5 (line 19, counter r) was error now error  QubitRangeError 0.31
-qpe 54 inv-shift-counter-quantum-1 loop 5 (line 19, counter r) was fails now fails {'checked': 31, 'fails': 2}  1.8
-trotter base passes all checks {'tested': 14, 'checked': 12} same as before: True
-trotter 0 inv-drop-conjunct-1 loop 1 (line 2, counter i) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.16
-trotter 1 inv-drop-conjunct-2 loop 1 (line 2, counter i) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.18
-trotter 2 inv-weaken-conjunct-1 loop 1 (line 2, counter i) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 3 inv-weaken-conjunct-2 loop 1 (line 2, counter i) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 5 inv-classical-true loop 1 (line 2, counter i) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter i) was fails now fails {'tested': 11, 'fails': 3, 'checked': 12}  0.15
-trotter 15 inv-drop-conjunct-1 loop 2 (line 4, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 16 inv-drop-conjunct-2 loop 2 (line 4, counter j) was fails now fails {'tested': 13, 'checked': 12, 'fails': 1}  0.17
-trotter 17 inv-drop-conjunct-3 loop 2 (line 4, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.16
-trotter 18 inv-drop-conjunct-4 loop 2 (line 4, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 19 inv-weaken-conjunct-1 loop 2 (line 4, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 20 inv-weaken-conjunct-2 loop 2 (line 4, counter j) was fails now fails {'tested': 13, 'checked': 12, 'fails': 1}  0.18
-trotter 21 inv-weaken-conjunct-3 loop 2 (line 4, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 22 inv-weaken-conjunct-4 loop 2 (line 4, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 24 inv-classical-true loop 2 (line 4, counter j) was fails now fails {'tested': 13, 'checked': 12, 'fails': 1}  0.16
-trotter 27 inv-shift-counter-quantum-1 loop 2 (line 4, counter j) was fails now fails {'tested': 12, 'fails': 2, 'checked': 12}  0.15
-trotter 34 inv-drop-conjunct-1 loop 3 (line 9, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 35 inv-drop-conjunct-2 loop 3 (line 9, counter j) was fails now fails {'tested': 13, 'checked': 12, 'fails': 1}  0.17
-trotter 36 inv-drop-conjunct-3 loop 3 (line 9, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.16
-trotter 37 inv-drop-conjunct-4 loop 3 (line 9, counter j) was fails now fails {'tested': 14, 'checked': 10, 'fails': 2}  0.17
-trotter 38 inv-weaken-conjunct-1 loop 3 (line 9, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 39 inv-weaken-conjunct-2 loop 3 (line 9, counter j) was fails now fails {'tested': 13, 'checked': 12, 'fails': 1}  0.17
-trotter 40 inv-weaken-conjunct-3 loop 3 (line 9, counter j) was passes all checks now passes all checks {'tested': 14, 'checked': 12}  0.17
-trotter 41 inv-weaken-conjunct-4 loop 3 (line 9, counter j) was fails now fails {'tested': 14, 'checked': 10, 'fails': 2}  0.17
-trotter 43 inv-classical-true loop 3 (line 9, counter j) was fails now fails {'tested': 13, 'checked': 10, 'fails': 3}  0.17
-trotter 46 inv-shift-counter-quantum-1 loop 3 (line 9, counter j) was fails now fails {'tested': 12, 'checked': 12, 'fails': 2}  0.14
-bk base passes all checks {'checked': 33} same as before: True
-bk 0 inv-drop-conjunct-1 loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 33}  1.92
-bk 1 inv-drop-conjunct-2 loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 33}  1.9
-bk 2 inv-weaken-conjunct-1 loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 33}  1.9
-bk 3 inv-weaken-conjunct-2 loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 33}  1.91
-bk 5 inv-classical-true loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 33}  1.93
-bk 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter l) was error now error  QubitRangeError 1.15
-bk 15 inv-drop-conjunct-1 loop 2 (line 4, counter k) was passes all checks now passes all checks {'checked': 33}  1.88
-bk 16 inv-drop-conjunct-2 loop 2 (line 4, counter k) was fails now fails {'checked': 32, 'fails': 1}  2.03
-bk 17 inv-drop-conjunct-3 loop 2 (line 4, counter k) was passes all checks now passes all checks {'checked': 33}  1.91
-bk 18 inv-drop-conjunct-4 loop 2 (line 4, counter k) was passes all checks now passes all checks {'checked': 33}  1.91
-bk 19 inv-weaken-conjunct-1 loop 2 (line 4, counter k) was passes all checks now passes all checks {'checked': 33}  1.91
-bk 20 inv-weaken-conjunct-2 loop 2 (line 4, counter k) was fails now fails {'checked': 32, 'fails': 1}  2.08
-bk 21 inv-weaken-conjunct-3 loop 2 (line 4, counter k) was passes all checks now passes all checks {'checked': 33}  1.92
-bk 22 inv-weaken-conjunct-4 loop 2 (line 4, counter k) was passes all checks now passes all checks {'checked': 33}  1.94
-bk 24 inv-classical-true loop 2 (line 4, counter k) was fails now fails {'checked': 32, 'fails': 1}  1.89
-bk 27 inv-shift-counter-quantum-1 loop 2 (line 4, counter k) was error now error  QubitRangeError 0.56
-hubbardlcu base passes all checks {'tested': 15, 'checked': 10} same as before: True
-hubbardlcu 0 inv-drop-conjunct-1 loop 1 (line 3, counter c) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.14
-hubbardlcu 1 inv-drop-conjunct-2 loop 1 (line 3, counter c) was fails now fails {'tested': 15, 'checked': 9, 'fails': 1}  2.15
-hubbardlcu 2 inv-weaken-conjunct-1 loop 1 (line 3, counter c) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.11
-hubbardlcu 3 inv-weaken-conjunct-2 loop 1 (line 3, counter c) was fails now fails {'tested': 15, 'checked': 9, 'fails': 1}  2.19
-hubbardlcu 5 inv-classical-true loop 1 (line 3, counter c) was fails now fails {'tested': 15, 'checked': 9, 'fails': 1}  2.25
-hubbardlcu 8 inv-shift-counter-quantum-1 loop 1 (line 3, counter c) was fails now fails {'fails': 3, 'checked': 10, 'tested': 12}  2.06
-hubbardlcu 15 inv-drop-conjunct-1 loop 2 (line 8, counter c) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.21
-hubbardlcu 16 inv-drop-conjunct-2 loop 2 (line 8, counter c) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.22
-hubbardlcu 17 inv-weaken-conjunct-1 loop 2 (line 8, counter c) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.18
-hubbardlcu 18 inv-weaken-conjunct-2 loop 2 (line 8, counter c) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.23
-hubbardlcu 20 inv-classical-true loop 2 (line 8, counter c) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.14
-hubbardlcu 23 inv-shift-counter-quantum-1 loop 2 (line 8, counter c) was fails now fails {'tested': 12, 'checked': 10, 'fails': 3}  1.97
-hubbardlcu 30 inv-drop-conjunct-1 loop 3 (line 11, counter i) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.1
-hubbardlcu 31 inv-drop-conjunct-2 loop 3 (line 11, counter i) was error now error  QubitRangeError 0.84
-hubbardlcu 32 inv-drop-conjunct-3 loop 3 (line 11, counter i) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.12
-hubbardlcu 33 inv-drop-conjunct-4 loop 3 (line 11, counter i) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.16
-hubbardlcu 34 inv-weaken-conjunct-1 loop 3 (line 11, counter i) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.15
-hubbardlcu 35 inv-weaken-conjunct-2 loop 3 (line 11, counter i) was error now error  QubitRangeError 0.89
-hubbardlcu 36 inv-weaken-conjunct-3 loop 3 (line 11, counter i) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.23
-hubbardlcu 37 inv-weaken-conjunct-4 loop 3 (line 11, counter i) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.21
-hubbardlcu 39 inv-classical-true loop 3 (line 11, counter i) was error now error  QubitRangeError 0.84
-hubbardlcu 42 inv-shift-counter-quantum-1 loop 3 (line 11, counter i) was fails now fails {'tested': 13, 'checked': 10, 'fails': 2}  1.87
-hubbardlcu 49 inv-drop-conjunct-1 loop 4 (line 18, counter c) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.09
-hubbardlcu 50 inv-drop-conjunct-2 loop 4 (line 18, counter c) was fails now fails {'tested': 15, 'checked': 9, 'fails': 1}  2.15
-hubbardlcu 51 inv-weaken-conjunct-1 loop 4 (line 18, counter c) was passes all checks now passes all checks {'tested': 15, 'checked': 10}  2.08
-hubbardlcu 52 inv-weaken-conjunct-2 loop 4 (line 18, counter c) was fails now fails {'tested': 15, 'checked': 9, 'fails': 1}  2.13
-hubbardlcu 54 inv-classical-true loop 4 (line 18, counter c) was fails now fails {'tested': 15, 'checked': 9, 'fails': 1}  2.14
-hubbardlcu 57 inv-shift-counter-quantum-1 loop 4 (line 18, counter c) was fails now fails {'tested': 12, 'checked': 10, 'fails': 3}  2.02
-hubbardqsp base passes all checks {'tested': 44, 'checked': 41} same as before: True
-hubbardqsp 0 inv-drop-conjunct-1 loop 1 (line 2, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.6
-hubbardqsp 1 inv-drop-conjunct-2 loop 1 (line 2, counter c) was fails now fails {'tested': 44, 'checked': 40, 'fails': 1}  7.88
-hubbardqsp 2 inv-weaken-conjunct-1 loop 1 (line 2, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.39
-hubbardqsp 3 inv-weaken-conjunct-2 loop 1 (line 2, counter c) was fails now fails {'tested': 44, 'checked': 40, 'fails': 1}  7.46
-hubbardqsp 5 inv-classical-true loop 1 (line 2, counter c) was fails now fails {'tested': 44, 'checked': 40, 'fails': 1}  7.52
-hubbardqsp 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter c) was error now error  QubitRangeError 5.87
-hubbardqsp 15 inv-drop-conjunct-1 loop 2 (line 4, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.36
-hubbardqsp 16 inv-drop-conjunct-2 loop 2 (line 4, counter i) was fails now fails {'tested': 43, 'checked': 41, 'fails': 1}  8.56
-hubbardqsp 17 inv-drop-conjunct-3 loop 2 (line 4, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.38
-hubbardqsp 18 inv-drop-conjunct-4 loop 2 (line 4, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.56
-hubbardqsp 19 inv-weaken-conjunct-1 loop 2 (line 4, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.43
-hubbardqsp 20 inv-weaken-conjunct-2 loop 2 (line 4, counter i) was fails now fails {'tested': 43, 'checked': 41, 'fails': 1}  7.73
-hubbardqsp 21 inv-weaken-conjunct-3 loop 2 (line 4, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.37
-hubbardqsp 22 inv-weaken-conjunct-4 loop 2 (line 4, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.52
-hubbardqsp 24 inv-classical-true loop 2 (line 4, counter i) was fails now fails {'tested': 43, 'checked': 41, 'fails': 1}  8.75
-hubbardqsp 27 inv-shift-counter-quantum-1 loop 2 (line 4, counter i) was error now error  QubitRangeError 5.13
-hubbardqsp 34 inv-drop-conjunct-1 loop 3 (line 15, counter k) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.38
-hubbardqsp 35 inv-drop-conjunct-2 loop 3 (line 15, counter k) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.35
-hubbardqsp 36 inv-weaken-conjunct-1 loop 3 (line 15, counter k) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.34
-hubbardqsp 37 inv-weaken-conjunct-2 loop 3 (line 15, counter k) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.37
-hubbardqsp 39 inv-classical-true loop 3 (line 15, counter k) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.34
-hubbardqsp 42 inv-shift-counter-quantum-1 loop 3 (line 15, counter k) was fails now fails {'tested': 40, 'checked': 41, 'fails': 4}  7.2
-hubbardqsp 49 inv-drop-conjunct-1 loop 4 (line 19, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.33
-hubbardqsp 50 inv-drop-conjunct-2 loop 4 (line 19, counter c) was fails now fails {'tested': 43, 'checked': 41, 'fails': 1}  7.52
-hubbardqsp 51 inv-drop-conjunct-3 loop 4 (line 19, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.33
-hubbardqsp 52 inv-drop-conjunct-4 loop 4 (line 19, counter c) was fails now fails {'tested': 44, 'checked': 39, 'fails': 2}  7.4
-hubbardqsp 53 inv-weaken-conjunct-1 loop 4 (line 19, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.36
-hubbardqsp 54 inv-weaken-conjunct-2 loop 4 (line 19, counter c) was fails now fails {'tested': 43, 'checked': 41, 'fails': 1}  7.54
-hubbardqsp 55 inv-weaken-conjunct-3 loop 4 (line 19, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 56 inv-weaken-conjunct-4 loop 4 (line 19, counter c) was fails now fails {'tested': 44, 'checked': 39, 'fails': 2}  7.35
-hubbardqsp 58 inv-classical-true loop 4 (line 19, counter c) was fails now fails {'tested': 43, 'checked': 39, 'fails': 3}  7.6
-hubbardqsp 61 inv-shift-counter-quantum-1 loop 4 (line 19, counter c) was fails now fails {'tested': 41, 'checked': 41, 'fails': 3}  7.13
-hubbardqsp 68 inv-drop-conjunct-1 loop 5 (line 24, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.33
-hubbardqsp 69 inv-drop-conjunct-2 loop 5 (line 24, counter c) was fails now fails {'tested': 41, 'checked': 41, 'fails': 3}  7.65
-hubbardqsp 70 inv-drop-conjunct-3 loop 5 (line 24, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 71 inv-drop-conjunct-4 loop 5 (line 24, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.37
-hubbardqsp 72 inv-weaken-conjunct-1 loop 5 (line 24, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.46
-hubbardqsp 73 inv-weaken-conjunct-2 loop 5 (line 24, counter c) was fails now fails {'tested': 41, 'checked': 41, 'fails': 3}  7.89
-hubbardqsp 74 inv-weaken-conjunct-3 loop 5 (line 24, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.57
-hubbardqsp 75 inv-weaken-conjunct-4 loop 5 (line 24, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.46
-hubbardqsp 77 inv-classical-true loop 5 (line 24, counter c) was fails now fails {'tested': 41, 'checked': 41, 'fails': 3}  7.9
-hubbardqsp 80 inv-shift-counter-quantum-1 loop 5 (line 24, counter c) was fails now fails {'tested': 40, 'checked': 41, 'fails': 4}  7.22
-hubbardqsp 87 inv-drop-conjunct-1 loop 6 (line 27, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.41
-hubbardqsp 88 inv-drop-conjunct-2 loop 6 (line 27, counter i) was fails now fails {'tested': 43, 'checked': 41, 'fails': 1}  8.07
-hubbardqsp 89 inv-drop-conjunct-3 loop 6 (line 27, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.38
-hubbardqsp 90 inv-drop-conjunct-4 loop 6 (line 27, counter i) was error now error  QubitRangeError 1.64
-hubbardqsp 91 inv-drop-conjunct-5 loop 6 (line 27, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 92 inv-drop-conjunct-6 loop 6 (line 27, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.35
-hubbardqsp 93 inv-weaken-conjunct-1 loop 6 (line 27, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 94 inv-weaken-conjunct-2 loop 6 (line 27, counter i) was fails now fails {'tested': 43, 'checked': 41, 'fails': 1}  7.98
-hubbardqsp 95 inv-weaken-conjunct-3 loop 6 (line 27, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.32
-hubbardqsp 96 inv-weaken-conjunct-4 loop 6 (line 27, counter i) was error now error  QubitRangeError 1.63
-hubbardqsp 97 inv-weaken-conjunct-5 loop 6 (line 27, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.37
-hubbardqsp 98 inv-weaken-conjunct-6 loop 6 (line 27, counter i) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.35
-hubbardqsp 100 inv-classical-true loop 6 (line 27, counter i) was error now error  QubitRangeError 2.1
-hubbardqsp 103 inv-shift-counter-quantum-1 loop 6 (line 27, counter i) was fails now fails {'tested': 41, 'checked': 41, 'fails': 3}  6.69
-hubbardqsp 110 inv-drop-conjunct-1 loop 7 (line 34, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.39
-hubbardqsp 111 inv-drop-conjunct-2 loop 7 (line 34, counter c) was fails now fails {'tested': 43, 'checked': 41, 'fails': 1}  7.54
-hubbardqsp 112 inv-drop-conjunct-3 loop 7 (line 34, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.33
-hubbardqsp 113 inv-drop-conjunct-4 loop 7 (line 34, counter c) was fails now fails {'tested': 44, 'checked': 39, 'fails': 2}  7.41
-hubbardqsp 114 inv-weaken-conjunct-1 loop 7 (line 34, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.36
-hubbardqsp 115 inv-weaken-conjunct-2 loop 7 (line 34, counter c) was fails now fails {'tested': 43, 'checked': 41, 'fails': 1}  7.54
-hubbardqsp 116 inv-weaken-conjunct-3 loop 7 (line 34, counter c) was passes all checks now passes all checks {'tested': 44, 'checked': 41}  7.3
-hubbardqsp 117 inv-weaken-conjunct-4 loop 7 (line 34, counter c) was fails now fails {'tested': 44, 'checked': 39, 'fails': 2}  7.36
-hubbardqsp 119 inv-classical-true loop 7 (line 34, counter c) was fails now fails {'tested': 43, 'checked': 39, 'fails': 3}  7.6
-hubbardqsp 122 inv-shift-counter-quantum-1 loop 7 (line 34, counter c) was fails now fails {'tested': 41, 'checked': 41, 'fails': 3}  7.16
-tgate base passes all checks {'checked': 3} same as before: True
-qftloop base passes all checks {'checked': 7} same as before: True
-qftloop 0 inv-drop-conjunct-1 loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 7}  0.17
-qftloop 1 inv-drop-conjunct-2 loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 7}  0.17
-qftloop 2 inv-weaken-conjunct-1 loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 7}  0.17
-qftloop 3 inv-weaken-conjunct-2 loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 7}  0.17
-qftloop 5 inv-classical-true loop 1 (line 2, counter l) was passes all checks now passes all checks {'checked': 7}  0.17
-qftloop 8 inv-shift-counter-quantum-1 loop 1 (line 2, counter l) was fails now fails {'fails': 3, 'checked': 4}  0.22
-broken versions of qft [{'checked': 6}, {'checked': 4, 'fails': 2}]
-broken versions of qftloop [{'checked': 7}, {'checked': 5, 'fails': 2}]
-broken versions of rus [{'checked': 4}, {'hole': 1}, {'fails': 2, 'checked': 2}]
-run3 done in 653 s 2026-12-10 20:24:53
+done in 1699 s 2026-12-14 22:36:56

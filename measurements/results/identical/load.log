@@ -1,8 +1,8 @@
-02:50:13 1.68 2.53 2.49 | 
-02:50:23 1.66 2.49 2.48 |  47.9 python
-02:50:33 1.56 2.44 2.46 |  96.8 python
-02:50:43 1.94 2.49 2.48 |  42.6 other process;  95.6 python
-02:50:53 2.74 2.64 2.53 | 100.0 python
-02:51:03 2.63 2.62 2.53 |  42.9 other process; 100.0 python
-02:51:13 2.75 2.65 2.54 |  92.6 other process; 100.0 python
-02:51:23 2.48 2.59 2.52 |  90.7 python
+21:56:05 1.70 1.90 2.06 | 
+21:56:15 1.67 1.89 2.05 | 100.0 python
+21:56:25 1.81 1.91 2.06 |  35.4 other process;  98.5 other process; 100.0 python
+21:56:35 1.99 1.94 2.07 |  98.7 other process;  58.9 python
+21:56:45 2.78 2.11 2.13 |  93.9 other process;  99.1 python
+21:56:55 2.66 2.11 2.12 |  98.5 other process;  98.6 python
+21:57:05 2.56 2.10 2.12 |  97.7 other process; 100.0 python
+21:57:15 2.47 2.10 2.12 |  36.9 other process;  97.3 other process;  91.2 python

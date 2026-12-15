@@ -2,13 +2,13 @@
  "bell": [
   {
    "rc": 0,
-   "process_wall": 0.1607286250218749,
+   "process_wall": 0.15958454133942723,
    "records": [
     {
-     "wall": 0.02208437491208315,
-     "z3": 6.541609764099121e-05,
-     "sympy_numpy": 0.001201957929879427,
-     "quantum_incl_z3": 0.001221165992319584,
+     "wall": 0.022158124949783087,
+     "z3": 7.545808330178261e-05,
+     "sympy_numpy": 0.0011750832200050354,
+     "quantum_incl_z3": 0.001193708274513483,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -24,17 +24,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:31"
+   "when": "21:54:26"
   },
   {
    "rc": 0,
-   "process_wall": 0.15885524963960052,
+   "process_wall": 0.15972208278253675,
    "records": [
     {
-     "wall": 0.02183837490156293,
-     "z3": 6.791669875383377e-05,
-     "sympy_numpy": 0.0012180004268884659,
-     "quantum_incl_z3": 0.0012365002185106277,
+     "wall": 0.02230104198679328,
+     "z3": 6.87907449901104e-05,
+     "sympy_numpy": 0.0011964170262217522,
+     "quantum_incl_z3": 0.0012148749083280563,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -50,17 +50,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:31"
+   "when": "21:54:26"
   },
   {
    "rc": 0,
-   "process_wall": 0.1588271246291697,
+   "process_wall": 0.1597870420664549,
    "records": [
     {
-     "wall": 0.022186000365763903,
-     "z3": 7.575051859021187e-05,
-     "sympy_numpy": 0.0012083332985639572,
-     "quantum_incl_z3": 0.0012264172546565533,
+     "wall": 0.021906666923314333,
+     "z3": 6.579095497727394e-05,
+     "sympy_numpy": 0.0011687921360135078,
+     "quantum_incl_z3": 0.0011869999580085278,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -76,19 +76,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:31"
+   "when": "21:54:26"
   }
  ],
  "parh": [
   {
    "rc": 0,
-   "process_wall": 0.1840367503464222,
+   "process_wall": 0.1890575410798192,
    "records": [
     {
-     "wall": 0.04536966700106859,
-     "z3": 0.00724128820002079,
-     "sympy_numpy": 0.015107252169400454,
-     "quantum_incl_z3": 0.020480291917920113,
+     "wall": 0.0495916660875082,
+     "z3": 0.010165123268961906,
+     "sympy_numpy": 0.014801081735640764,
+     "quantum_incl_z3": 0.02017220575362444,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -104,17 +104,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:23"
+   "when": "21:54:27"
   },
   {
    "rc": 0,
-   "process_wall": 0.18046524981036782,
+   "process_wall": 0.18713812483474612,
    "records": [
     {
-     "wall": 0.045530667062848806,
-     "z3": 0.007309664972126484,
-     "sympy_numpy": 0.015042334329336882,
-     "quantum_incl_z3": 0.020533583592623472,
+     "wall": 0.04996966617181897,
+     "z3": 0.010008998680859804,
+     "sympy_numpy": 0.014903459697961807,
+     "quantum_incl_z3": 0.02020349958911538,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -130,17 +130,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:23"
+   "when": "21:54:27"
   },
   {
    "rc": 0,
-   "process_wall": 0.1949931657873094,
+   "process_wall": 0.18837862508371472,
    "records": [
     {
-     "wall": 0.04896504199132323,
-     "z3": 0.007721500005573034,
-     "sympy_numpy": 0.015661001671105623,
-     "quantum_incl_z3": 0.0214656675234437,
+     "wall": 0.04955699993297458,
+     "z3": 0.009980709291994572,
+     "sympy_numpy": 0.014910582918673754,
+     "quantum_incl_z3": 0.020135459024459124,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -156,19 +156,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:24"
+   "when": "21:54:27"
   }
  ],
  "cluster": [
   {
    "rc": 0,
-   "process_wall": 0.20667808409780264,
+   "process_wall": 0.21084529208019376,
    "records": [
     {
-     "wall": 0.06690887501463294,
-     "z3": 0.01452849805355072,
-     "sympy_numpy": 0.027009709738194942,
-     "quantum_incl_z3": 0.038350540678948164,
+     "wall": 0.07281620800495148,
+     "z3": 0.019415917806327343,
+     "sympy_numpy": 0.02625158615410328,
+     "quantum_incl_z3": 0.03686471050605178,
      "numeric_context": false,
      "loops": 2,
      "invariants": 2,
@@ -184,17 +184,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:32"
+   "when": "21:54:27"
   },
   {
    "rc": 0,
-   "process_wall": 0.2072204160504043,
+   "process_wall": 0.21283708373084664,
    "records": [
     {
-     "wall": 0.06817533308640122,
-     "z3": 0.015314710326492786,
-     "sympy_numpy": 0.027185959741473198,
-     "quantum_incl_z3": 0.03914562752470374,
+     "wall": 0.07237879186868668,
+     "z3": 0.019027247559279203,
+     "sympy_numpy": 0.025906874798238277,
+     "quantum_incl_z3": 0.0363005013205111,
      "numeric_context": false,
      "loops": 2,
      "invariants": 2,
@@ -210,17 +210,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:32"
+   "when": "21:54:27"
   },
   {
    "rc": 0,
-   "process_wall": 0.20804145885631442,
+   "process_wall": 0.20762100024148822,
    "records": [
     {
-     "wall": 0.06909704208374023,
-     "z3": 0.014859083108603954,
-     "sympy_numpy": 0.02785070799291134,
-     "quantum_incl_z3": 0.03935395646840334,
+     "wall": 0.0721727916970849,
+     "z3": 0.019017711281776428,
+     "sympy_numpy": 0.02614212268963456,
+     "quantum_incl_z3": 0.03658308181911707,
      "numeric_context": false,
      "loops": 2,
      "invariants": 2,
@@ -236,19 +236,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:32"
+   "when": "21:54:28"
   }
  ],
  "rus": [
   {
    "rc": 0,
-   "process_wall": 1.5544155002571642,
+   "process_wall": 1.4759785421192646,
    "records": [
     {
-     "wall": 0.7786728339269757,
-     "z3": 0.007086331024765968,
-     "sympy_numpy": 0.35203383304178715,
-     "quantum_incl_z3": 0.3541630827821791,
+     "wall": 0.7644754592329264,
+     "z3": 0.008280083071440458,
+     "sympy_numpy": 0.35666337609291077,
+     "quantum_incl_z3": 0.35870120814070106,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -262,10 +262,10 @@
      }
     },
     {
-     "wall": 0.00689395796507597,
-     "z3": 0.004655165132135153,
-     "sympy_numpy": 1.5422701835632324e-06,
-     "quantum_incl_z3": 1.5422701835632324e-06,
+     "wall": 0.007065707817673683,
+     "z3": 0.004706625826656818,
+     "sympy_numpy": 1.4170072972774506e-06,
+     "quantum_incl_z3": 1.4170072972774506e-06,
      "numeric_context": false,
      "loops": 1,
      "invariants": 0,
@@ -279,10 +279,10 @@
      }
     },
     {
-     "wall": 0.11885954206809402,
-     "z3": 0.007252502255141735,
-     "sympy_numpy": 0.10889712488278747,
-     "quantum_incl_z3": 0.11161733325570822,
+     "wall": 0.1216598330065608,
+     "z3": 0.008468083571642637,
+     "sympy_numpy": 0.11006933497264981,
+     "quantum_incl_z3": 0.11270587565377355,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -301,17 +301,17 @@
     "generated in 0.8s  (ok)"
    ],
    "stderr_tail": "",
-   "when": "02:47:26"
+   "when": "21:54:29"
   },
   {
    "rc": 0,
-   "process_wall": 1.4705071249045432,
+   "process_wall": 1.4924850421957672,
    "records": [
     {
-     "wall": 0.7615272081457078,
-     "z3": 0.00663458276540041,
-     "sympy_numpy": 0.3530661682598293,
-     "quantum_incl_z3": 0.3551002931781113,
+     "wall": 0.7676699999719858,
+     "z3": 0.008167499210685492,
+     "sympy_numpy": 0.3637198335491121,
+     "quantum_incl_z3": 0.3656539171934128,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -325,10 +325,10 @@
      }
     },
     {
-     "wall": 0.006957000121474266,
-     "z3": 0.0046677920036017895,
-     "sympy_numpy": 1.375097781419754e-06,
-     "quantum_incl_z3": 1.375097781419754e-06,
+     "wall": 0.006853083614259958,
+     "z3": 0.004622208420187235,
+     "sympy_numpy": 1.2498348951339722e-06,
+     "quantum_incl_z3": 1.2498348951339722e-06,
      "numeric_context": false,
      "loops": 1,
      "invariants": 0,
@@ -342,10 +342,10 @@
      }
     },
     {
-     "wall": 0.1190465409308672,
-     "z3": 0.006768956780433655,
-     "sympy_numpy": 0.10967412544414401,
-     "quantum_incl_z3": 0.11218070797622204,
+     "wall": 0.12290054094046354,
+     "z3": 0.008441793266683817,
+     "sympy_numpy": 0.11109858425334096,
+     "quantum_incl_z3": 0.11376712517812848,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -364,17 +364,17 @@
     "generated in 0.8s  (ok)"
    ],
    "stderr_tail": "",
-   "when": "02:47:27"
+   "when": "21:54:31"
   },
   {
    "rc": 0,
-   "process_wall": 1.4776396658271551,
+   "process_wall": 1.4872224582359195,
    "records": [
     {
-     "wall": 0.7594607090577483,
-     "z3": 0.006804708857089281,
-     "sympy_numpy": 0.3516981671564281,
-     "quantum_incl_z3": 0.3538089171051979,
+     "wall": 0.7735333750024438,
+     "z3": 0.008365997113287449,
+     "sympy_numpy": 0.3566377921961248,
+     "quantum_incl_z3": 0.3586039994843304,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -388,10 +388,10 @@
      }
     },
     {
-     "wall": 0.006898290943354368,
-     "z3": 0.004690418019890785,
-     "sympy_numpy": 1.4593824744224548e-06,
-     "quantum_incl_z3": 1.4593824744224548e-06,
+     "wall": 0.006890499964356422,
+     "z3": 0.004622749984264374,
+     "sympy_numpy": 1.3336539268493652e-06,
+     "quantum_incl_z3": 1.3336539268493652e-06,
      "numeric_context": false,
      "loops": 1,
      "invariants": 0,
@@ -405,10 +405,10 @@
      }
     },
     {
-     "wall": 0.11804874986410141,
-     "z3": 0.007058623246848583,
-     "sympy_numpy": 0.10838016821071506,
-     "quantum_incl_z3": 0.11102054174989462,
+     "wall": 0.1205806671641767,
+     "z3": 0.00824558176100254,
+     "sympy_numpy": 0.10919587686657906,
+     "quantum_incl_z3": 0.11177612654864788,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -427,19 +427,19 @@
     "generated in 0.8s  (ok)"
    ],
    "stderr_tail": "",
-   "when": "02:47:29"
+   "when": "21:54:32"
   }
  ],
  "qft": [
   {
    "rc": 0,
-   "process_wall": 1.4018846661783755,
+   "process_wall": 1.43643799982965,
    "records": [
     {
-     "wall": 0.2895890842191875,
-     "z3": 0.02362270513549447,
-     "sympy_numpy": 0.24358916794881225,
-     "quantum_incl_z3": 0.2670976663939655,
+     "wall": 0.2867389996536076,
+     "z3": 0.02299449546262622,
+     "sympy_numpy": 0.24058183981105685,
+     "quantum_incl_z3": 0.26345004281029105,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -453,10 +453,10 @@
      }
     },
     {
-     "wall": 0.828105750028044,
-     "z3": 0.023353459779173136,
-     "sympy_numpy": 0.8030715812928975,
-     "quantum_incl_z3": 0.8263125405646861,
+     "wall": 0.868626041803509,
+     "z3": 0.024266500491648912,
+     "sympy_numpy": 0.842253792565316,
+     "quantum_incl_z3": 0.8663966655731201,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -475,17 +475,17 @@
     "generated in 0.3s"
    ],
    "stderr_tail": "",
-   "when": "02:48:33"
+   "when": "21:54:34"
   },
   {
    "rc": 0,
-   "process_wall": 1.409639208111912,
+   "process_wall": 1.4169873329810798,
    "records": [
     {
-     "wall": 0.2904525832273066,
-     "z3": 0.023269380442798138,
-     "sympy_numpy": 0.24499832885339856,
-     "quantum_incl_z3": 0.2681414997205138,
+     "wall": 0.28558658296242356,
+     "z3": 0.02243599807843566,
+     "sympy_numpy": 0.23967162566259503,
+     "quantum_incl_z3": 0.26197537407279015,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -499,10 +499,10 @@
      }
     },
     {
-     "wall": 0.8346761246211827,
-     "z3": 0.02339487010613084,
-     "sympy_numpy": 0.8096230048686266,
-     "quantum_incl_z3": 0.8329138341359794,
+     "wall": 0.8413812909275293,
+     "z3": 0.02289461949840188,
+     "sympy_numpy": 0.8167868792079389,
+     "quantum_incl_z3": 0.8395779579877853,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -521,17 +521,17 @@
     "generated in 0.3s"
    ],
    "stderr_tail": "",
-   "when": "02:48:35"
+   "when": "21:54:35"
   },
   {
    "rc": 0,
-   "process_wall": 1.4111156673170626,
+   "process_wall": 1.4066835842095315,
    "records": [
     {
-     "wall": 0.28913387516513467,
-     "z3": 0.023117708042263985,
-     "sympy_numpy": 0.24307345878332853,
-     "quantum_incl_z3": 0.26606620801612735,
+     "wall": 0.27976729115471244,
+     "z3": 0.022206833586096764,
+     "sympy_numpy": 0.2360308337956667,
+     "quantum_incl_z3": 0.2581247091293335,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -545,10 +545,10 @@
      }
     },
     {
-     "wall": 0.8378529171459377,
-     "z3": 0.02334145549684763,
-     "sympy_numpy": 0.8128308369778097,
-     "quantum_incl_z3": 0.8360631675459445,
+     "wall": 0.8488772911950946,
+     "z3": 0.022812373470515013,
+     "sympy_numpy": 0.8241876275278628,
+     "quantum_incl_z3": 0.8468890422955155,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -567,19 +567,19 @@
     "generated in 0.3s"
    ],
    "stderr_tail": "",
-   "when": "02:48:36"
+   "when": "21:54:36"
   }
  ],
  "tgate": [
   {
    "rc": 0,
-   "process_wall": 0.5185621660202742,
+   "process_wall": 0.5040382910519838,
    "records": [
     {
-     "wall": 0.3632707502692938,
-     "z3": 0.0020127086900174618,
-     "sympy_numpy": 0.2707299175672233,
-     "quantum_incl_z3": 0.2726582926698029,
+     "wall": 0.362762332893908,
+     "z3": 0.0020041251555085182,
+     "sympy_numpy": 0.27125558257102966,
+     "quantum_incl_z3": 0.2731717494316399,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -595,17 +595,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:34"
+   "when": "21:54:37"
   },
   {
    "rc": 0,
-   "process_wall": 0.5182861252687871,
+   "process_wall": 0.4995308332145214,
    "records": [
     {
-     "wall": 0.3789170831441879,
-     "z3": 0.0020241248421370983,
-     "sympy_numpy": 0.27443525148555636,
-     "quantum_incl_z3": 0.276380502153188,
+     "wall": 0.3620009170845151,
+     "z3": 0.0020312066189944744,
+     "sympy_numpy": 0.2702389592304826,
+     "quantum_incl_z3": 0.27219504211097956,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -621,17 +621,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:34"
+   "when": "21:54:37"
   },
   {
    "rc": 0,
-   "process_wall": 0.5031420420855284,
+   "process_wall": 0.49851049995049834,
    "records": [
     {
-     "wall": 0.36467829206958413,
-     "z3": 0.001991122495383024,
-     "sympy_numpy": 0.2722844588570297,
-     "quantum_incl_z3": 0.2741989567875862,
+     "wall": 0.3615147923119366,
+     "z3": 0.001958496868610382,
+     "sympy_numpy": 0.2699702950194478,
+     "quantum_incl_z3": 0.271850167773664,
      "numeric_context": false,
      "loops": 0,
      "invariants": 0,
@@ -647,19 +647,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:35"
+   "when": "21:54:38"
   }
  ],
  "qftloop": [
   {
    "rc": 0,
-   "process_wall": 0.5249514579772949,
+   "process_wall": 0.5610477076843381,
    "records": [
     {
-     "wall": 0.16768637485802174,
-     "z3": 0.031442162580788136,
-     "sympy_numpy": 0.11417275154963136,
-     "quantum_incl_z3": 0.14260820858180523,
+     "wall": 0.19513749983161688,
+     "z3": 0.045555423479527235,
+     "sympy_numpy": 0.12170204054564238,
+     "quantum_incl_z3": 0.15684329299256206,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -673,10 +673,10 @@
      }
     },
     {
-     "wall": 0.16104450030252337,
-     "z3": 0.04331454401835799,
-     "sympy_numpy": 0.10688212374225259,
-     "quantum_incl_z3": 0.14245300134643912,
+     "wall": 0.1665706248022616,
+     "z3": 0.04615383455529809,
+     "sympy_numpy": 0.10824825102463365,
+     "quantum_incl_z3": 0.1440265835262835,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -695,17 +695,17 @@
     "generated in 0.2s  (ok)"
    ],
    "stderr_tail": "",
-   "when": "02:47:35"
+   "when": "21:54:38"
   },
   {
    "rc": 0,
-   "process_wall": 0.5285767498426139,
+   "process_wall": 0.5699839168228209,
    "records": [
     {
-     "wall": 0.16858174977824092,
-     "z3": 0.03149624587967992,
-     "sympy_numpy": 0.11510450439527631,
-     "quantum_incl_z3": 0.14352787472307682,
+     "wall": 0.19909233413636684,
+     "z3": 0.04518150258809328,
+     "sympy_numpy": 0.12481558043509722,
+     "quantum_incl_z3": 0.159962457139045,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -719,10 +719,10 @@
      }
     },
     {
-     "wall": 0.16555858310312033,
-     "z3": 0.04562758421525359,
-     "sympy_numpy": 0.10887570772320032,
-     "quantum_incl_z3": 0.14637283282354474,
+     "wall": 0.16403287509456277,
+     "z3": 0.044362081214785576,
+     "sympy_numpy": 0.10725554451346397,
+     "quantum_incl_z3": 0.1414981265552342,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -741,17 +741,17 @@
     "generated in 0.2s  (ok)"
    ],
    "stderr_tail": "",
-   "when": "02:47:36"
+   "when": "21:54:39"
   },
   {
    "rc": 0,
-   "process_wall": 0.5225966665893793,
+   "process_wall": 0.568879459053278,
    "records": [
     {
-     "wall": 0.16675424994900823,
-     "z3": 0.031231082044541836,
-     "sympy_numpy": 0.1137507101520896,
-     "quantum_incl_z3": 0.14191616605967283,
+     "wall": 0.2011845000088215,
+     "z3": 0.04528333432972431,
+     "sympy_numpy": 0.12857483606785536,
+     "quantum_incl_z3": 0.16380291851237416,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -765,10 +765,10 @@
      }
     },
     {
-     "wall": 0.1608980419114232,
-     "z3": 0.04364533256739378,
-     "sympy_numpy": 0.10623379284515977,
-     "quantum_incl_z3": 0.14220095984637737,
+     "wall": 0.16620308300480247,
+     "z3": 0.045335040893405676,
+     "sympy_numpy": 0.10843195859342813,
+     "quantum_incl_z3": 0.14356099860742688,
      "numeric_context": false,
      "loops": 1,
      "invariants": 1,
@@ -787,19 +787,19 @@
     "generated in 0.2s  (ok)"
    ],
    "stderr_tail": "",
-   "when": "02:47:36"
+   "when": "21:54:40"
   }
  ],
  "hubbardlcu": [
   {
    "rc": 0,
-   "process_wall": 2.2701990408822894,
+   "process_wall": 2.2517896252684295,
    "records": [
     {
-     "wall": 2.12331062508747,
-     "z3": 0.15590699575841427,
-     "sympy_numpy": 1.9096652492880821,
-     "quantum_incl_z3": 1.9928819173946977,
+     "wall": 2.09634366678074,
+     "z3": 0.15536453621461987,
+     "sympy_numpy": 1.8811744661070406,
+     "quantum_incl_z3": 1.957960122730583,
      "numeric_context": true,
      "loops": 4,
      "invariants": 4,
@@ -816,17 +816,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:39"
+   "when": "21:54:42"
   },
   {
    "rc": 0,
-   "process_wall": 2.3090396667830646,
+   "process_wall": 2.2295770002529025,
    "records": [
     {
-     "wall": 2.1561574172228575,
-     "z3": 0.15728208608925343,
-     "sympy_numpy": 1.942708999849856,
-     "quantum_incl_z3": 2.0276114610023797,
+     "wall": 2.082395290955901,
+     "z3": 0.15557924611493945,
+     "sympy_numpy": 1.8671631244942546,
+     "quantum_incl_z3": 1.9429256282746792,
      "numeric_context": true,
      "loops": 4,
      "invariants": 4,
@@ -843,17 +843,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:41"
+   "when": "21:54:44"
   },
   {
    "rc": 0,
-   "process_wall": 2.422844374552369,
+   "process_wall": 2.23469804180786,
    "records": [
     {
-     "wall": 2.2689489158801734,
-     "z3": 0.1701645045541227,
-     "sympy_numpy": 2.0382824894040823,
-     "quantum_incl_z3": 2.1316620809957385,
+     "wall": 2.086697665974498,
+     "z3": 0.1561768795363605,
+     "sympy_numpy": 1.8709232457913458,
+     "quantum_incl_z3": 1.9464318309910595,
      "numeric_context": true,
      "loops": 4,
      "invariants": 4,
@@ -870,19 +870,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:43"
+   "when": "21:54:46"
   }
  ],
  "hubbardqsp": [
   {
    "rc": 0,
-   "process_wall": 7.730614500120282,
+   "process_wall": 7.397875166963786,
    "records": [
     {
-     "wall": 7.557484542019665,
-     "z3": 0.5886669140309095,
-     "sympy_numpy": 6.39246672205627,
-     "quantum_incl_z3": 6.772695501334965,
+     "wall": 7.245342833921313,
+     "z3": 0.5816590478643775,
+     "sympy_numpy": 6.07793587539345,
+     "quantum_incl_z3": 6.425950959324837,
      "numeric_context": true,
      "loops": 7,
      "invariants": 7,
@@ -899,17 +899,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:51"
+   "when": "21:54:54"
   },
   {
    "rc": 0,
-   "process_wall": 7.492485499940813,
+   "process_wall": 7.349844332784414,
    "records": [
     {
-     "wall": 7.3328430419787765,
-     "z3": 0.5757816764526069,
-     "sympy_numpy": 6.1927567813545465,
-     "quantum_incl_z3": 6.560903535690159,
+     "wall": 7.195516208186746,
+     "z3": 0.5777578335255384,
+     "sympy_numpy": 6.036450822837651,
+     "quantum_incl_z3": 6.380703200120479,
      "numeric_context": true,
      "loops": 7,
      "invariants": 7,
@@ -926,17 +926,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:47:59"
+   "when": "21:55:01"
   },
   {
    "rc": 0,
-   "process_wall": 7.717188166920096,
+   "process_wall": 7.438947082962841,
    "records": [
     {
-     "wall": 7.550800082739443,
-     "z3": 0.6048835744149983,
-     "sympy_numpy": 6.35269822133705,
-     "quantum_incl_z3": 6.744956836570054,
+     "wall": 7.276397250127047,
+     "z3": 0.5873003383167088,
+     "sympy_numpy": 6.097910555545241,
+     "quantum_incl_z3": 6.449568546842784,
      "numeric_context": true,
      "loops": 7,
      "invariants": 7,
@@ -953,19 +953,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:06"
+   "when": "21:55:08"
   }
  ],
  "qpe": [
   {
    "rc": 0,
-   "process_wall": 1.8860495421104133,
+   "process_wall": 1.8682943750172853,
    "records": [
     {
-     "wall": 1.7525772918015718,
-     "z3": 0.28169868793338537,
-     "sympy_numpy": 1.3926514433696866,
-     "quantum_incl_z3": 1.6228612079285085,
+     "wall": 1.7349355830810964,
+     "z3": 0.28155823796987534,
+     "sympy_numpy": 1.3698702636174858,
+     "quantum_incl_z3": 1.586639256682247,
      "numeric_context": false,
      "loops": 5,
      "invariants": 5,
@@ -981,17 +981,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:08"
+   "when": "21:55:10"
   },
   {
    "rc": 0,
-   "process_wall": 1.8661068747751415,
+   "process_wall": 1.9011872080154717,
    "records": [
     {
-     "wall": 1.7346657919697464,
-     "z3": 0.2795025915838778,
-     "sympy_numpy": 1.3809768669307232,
-     "quantum_incl_z3": 1.609187122900039,
+     "wall": 1.7559492909349501,
+     "z3": 0.2843521758913994,
+     "sympy_numpy": 1.385416784323752,
+     "quantum_incl_z3": 1.6048102928325534,
      "numeric_context": false,
      "loops": 5,
      "invariants": 5,
@@ -1007,17 +1007,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:10"
+   "when": "21:55:12"
   },
   {
    "rc": 0,
-   "process_wall": 1.8632171656936407,
+   "process_wall": 1.8961240421049297,
    "records": [
     {
-     "wall": 1.7326468750834465,
-     "z3": 0.2812545131891966,
-     "sympy_numpy": 1.3770932359620929,
-     "quantum_incl_z3": 1.608084665145725,
+     "wall": 1.7627103752456605,
+     "z3": 0.2866026717238128,
+     "sympy_numpy": 1.3940682872198522,
+     "quantum_incl_z3": 1.6144734960980713,
      "numeric_context": false,
      "loops": 5,
      "invariants": 5,
@@ -1033,19 +1033,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:12"
+   "when": "21:55:14"
   }
  ],
  "qftq": [
   {
    "rc": 0,
-   "process_wall": 1.7573412079364061,
+   "process_wall": 1.7523706671781838,
    "records": [
     {
-     "wall": 1.6197318746708333,
-     "z3": 0.21152096893638372,
-     "sympy_numpy": 1.3566305763088167,
-     "quantum_incl_z3": 1.5420220014639199,
+     "wall": 1.6110114590264857,
+     "z3": 0.20866224402561784,
+     "sympy_numpy": 1.3458071304485202,
+     "quantum_incl_z3": 1.5209470405243337,
      "numeric_context": false,
      "loops": 3,
      "invariants": 3,
@@ -1061,17 +1061,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:14"
+   "when": "21:55:16"
   },
   {
    "rc": 0,
-   "process_wall": 1.7753171660006046,
+   "process_wall": 1.7356354999355972,
    "records": [
     {
-     "wall": 1.636954250279814,
-     "z3": 0.21005871426314116,
-     "sympy_numpy": 1.37568145012483,
-     "quantum_incl_z3": 1.561995459254831,
+     "wall": 1.6009742906317115,
+     "z3": 0.2070851600728929,
+     "sympy_numpy": 1.339717005379498,
+     "quantum_incl_z3": 1.5132711245678365,
      "numeric_context": false,
      "loops": 3,
      "invariants": 3,
@@ -1087,17 +1087,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:15"
+   "when": "21:55:18"
   },
   {
    "rc": 0,
-   "process_wall": 1.827496707905084,
+   "process_wall": 1.7357882498763502,
    "records": [
     {
-     "wall": 1.6791479173116386,
-     "z3": 0.21293426025658846,
-     "sympy_numpy": 1.4119659489952028,
-     "quantum_incl_z3": 1.6012859605252743,
+     "wall": 1.6029009157791734,
+     "z3": 0.20452207932248712,
+     "sympy_numpy": 1.344675709027797,
+     "quantum_incl_z3": 1.5162622523494065,
      "numeric_context": false,
      "loops": 3,
      "invariants": 3,
@@ -1113,19 +1113,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:17"
+   "when": "21:55:19"
   }
  ],
  "bk": [
   {
    "rc": 0,
-   "process_wall": 2.104649582877755,
+   "process_wall": 2.0613152501173317,
    "records": [
     {
-     "wall": 1.9592673326842487,
-     "z3": 0.14304528897628188,
-     "sympy_numpy": 1.252465876750648,
-     "quantum_incl_z3": 1.3580984161235392,
+     "wall": 1.9114504172466695,
+     "z3": 0.13985636224970222,
+     "sympy_numpy": 1.2220352599397302,
+     "quantum_incl_z3": 1.3190109147690237,
      "numeric_context": false,
      "loops": 2,
      "invariants": 2,
@@ -1141,17 +1141,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:19"
+   "when": "21:55:21"
   },
   {
    "rc": 0,
-   "process_wall": 2.0842344579286873,
+   "process_wall": 2.0160188330337405,
    "records": [
     {
-     "wall": 1.9251650837250054,
-     "z3": 0.1413444997742772,
-     "sympy_numpy": 1.2489305804483593,
-     "quantum_incl_z3": 1.3534604567103088,
+     "wall": 1.8816864578984678,
+     "z3": 0.14261553389951587,
+     "sympy_numpy": 1.2246460393071175,
+     "quantum_incl_z3": 1.3228401215746999,
      "numeric_context": false,
      "loops": 2,
      "invariants": 2,
@@ -1167,17 +1167,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:21"
+   "when": "21:55:23"
   },
   {
    "rc": 0,
-   "process_wall": 2.057388875167817,
+   "process_wall": 2.0646010409109294,
    "records": [
     {
-     "wall": 1.9124132501892745,
-     "z3": 0.13867636304348707,
-     "sympy_numpy": 1.248127507045865,
-     "quantum_incl_z3": 1.3506506658159196,
+     "wall": 1.9195084171369672,
+     "z3": 0.14796508708968759,
+     "sympy_numpy": 1.2442784113809466,
+     "quantum_incl_z3": 1.3462637891061604,
      "numeric_context": false,
      "loops": 2,
      "invariants": 2,
@@ -1193,19 +1193,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:24"
+   "when": "21:55:26"
   }
  ],
  "trotter": [
   {
    "rc": 0,
-   "process_wall": 0.32502299966290593,
+   "process_wall": 0.3417289168573916,
    "records": [
     {
-     "wall": 0.16388633288443089,
-     "z3": 0.05562858749181032,
-     "sympy_numpy": 0.08694507973268628,
-     "quantum_incl_z3": 0.12409233255311847,
+     "wall": 0.18209408316761255,
+     "z3": 0.06740841688588262,
+     "sympy_numpy": 0.0871079619973898,
+     "quantum_incl_z3": 0.1234472100622952,
      "numeric_context": true,
      "loops": 3,
      "invariants": 3,
@@ -1222,17 +1222,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:24"
+   "when": "21:55:33"
   },
   {
    "rc": 0,
-   "process_wall": 0.31960041681304574,
+   "process_wall": 0.33927283296361566,
    "records": [
     {
-     "wall": 0.1626760410144925,
-     "z3": 0.054655912797898054,
-     "sympy_numpy": 0.08681183122098446,
-     "quantum_incl_z3": 0.12318349722772837,
+     "wall": 0.1799757913686335,
+     "z3": 0.06660004006698728,
+     "sympy_numpy": 0.0861905887722969,
+     "quantum_incl_z3": 0.12217641994357109,
      "numeric_context": true,
      "loops": 3,
      "invariants": 3,
@@ -1249,17 +1249,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:24"
+   "when": "21:55:34"
   },
   {
    "rc": 0,
-   "process_wall": 0.3181081246584654,
+   "process_wall": 0.3407487920485437,
    "records": [
     {
-     "wall": 0.16131220804527402,
-     "z3": 0.0544235878624022,
-     "sympy_numpy": 0.08561003860086203,
-     "quantum_incl_z3": 0.12191454088315368,
+     "wall": 0.18206524988636374,
+     "z3": 0.06783720897510648,
+     "sympy_numpy": 0.08688012463971972,
+     "quantum_incl_z3": 0.12338491855189204,
      "numeric_context": true,
      "loops": 3,
      "invariants": 3,
@@ -1276,19 +1276,19 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:24"
+   "when": "21:55:34"
   }
  ],
  "iqft": [
   {
    "rc": 0,
-   "process_wall": 1.4660306670702994,
+   "process_wall": 1.512309208046645,
    "records": [
     {
-     "wall": 1.3348194998688996,
-     "z3": 0.21337374579161406,
-     "sympy_numpy": 1.0665175118483603,
-     "quantum_incl_z3": 1.2481821682304144,
+     "wall": 1.3754388340748847,
+     "z3": 0.2214556224644184,
+     "sympy_numpy": 1.092736538965255,
+     "quantum_incl_z3": 1.2709811264649034,
      "numeric_context": false,
      "loops": 3,
      "invariants": 3,
@@ -1304,17 +1304,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:26"
+   "when": "21:55:28"
   },
   {
    "rc": 0,
-   "process_wall": 1.456708749756217,
+   "process_wall": 1.4911420000717044,
    "records": [
     {
-     "wall": 1.3253987501375377,
-     "z3": 0.21347370278090239,
-     "sympy_numpy": 1.057923671323806,
-     "quantum_incl_z3": 1.239699540194124,
+     "wall": 1.3507853336632252,
+     "z3": 0.21476746536791325,
+     "sympy_numpy": 1.0738912909291685,
+     "quantum_incl_z3": 1.247139543760568,
      "numeric_context": false,
      "loops": 3,
      "invariants": 3,
@@ -1330,17 +1330,17 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:27"
+   "when": "21:55:30"
   },
   {
    "rc": 0,
-   "process_wall": 1.471571790985763,
+   "process_wall": 1.4810951249673963,
    "records": [
     {
-     "wall": 1.340049957856536,
-     "z3": 0.2145070438273251,
-     "sympy_numpy": 1.0705339987762272,
-     "quantum_incl_z3": 1.253269460517913,
+     "wall": 1.3412524997256696,
+     "z3": 0.2161989090964198,
+     "sympy_numpy": 1.0635834643617272,
+     "quantum_incl_z3": 1.2379525839351118,
      "numeric_context": false,
      "loops": 3,
      "invariants": 3,
@@ -1356,7 +1356,7 @@
    ],
    "generated_in": [],
    "stderr_tail": "",
-   "when": "02:48:29"
+   "when": "21:55:31"
   }
  ]
 }

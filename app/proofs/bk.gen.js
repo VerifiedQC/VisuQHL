@@ -914,7 +914,7 @@
                  "I"
                 ],
                 "rhs": [
-                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1",
+                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                  "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "lines": [],
@@ -943,11 +943,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1",
+                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                  "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "post": [
-                 "4 − (k + 1) &lt; z1",
+                 "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                  "I"
                 ],
                 "prog": "<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>",
@@ -964,11 +964,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
+                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
                    "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "4 − (k + 1) &lt; z1",
+                   "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                    "I"
                   ],
                   "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]",
@@ -983,11 +983,11 @@
                     "note": "classical: Z3; quantum: equal for k=0, l=0 (SymPy); equal for k=0, l=1 (SymPy); equal for k=1, l=0 (SymPy)",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
                      "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "4 − (k + 1) &lt; z1",
+                     "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]"
                     ],
                     "lines": [],
@@ -1000,7 +1000,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
                      ""
                     ],
                     "rhs": [
@@ -1016,11 +1016,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "4 − (k + 1) &lt; z1",
+                     "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]"
                     ],
                     "post": [
-                     "4 − (k + 1) &lt; z1",
+                     "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                      "I"
                     ],
                     "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]",
@@ -1037,11 +1037,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
+                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
                    "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "4 − (k + 1) &lt; z1",
+                   "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                    "I"
                   ],
                   "prog": "<b>skip</b>",
@@ -1053,14 +1053,14 @@
                     "id": "n23_ent",
                     "rule": "Conseq",
                     "status": "checked",
-                    "note": "classical: Z3; quantum: equal for k=0, l=2 (SymPy); equal for k=1, l=1 (SymPy); equal for k=1, l=2 (SymPy); equal for k=2, l=0 (SymPy); equal for k=2, l=1 (SymPy); equal for k=2, l=2 (SymPy); equal for k=3, l=0 (SymPy); equal for k=3, l=1 (SymPy); equal for k=3, l=2 (SymPy); equal for k=4, l=0 (SymPy); equal for k=4, l=1 (SymPy); equal for k=4, l=2 (SymPy)",
+                    "note": "classical: Z3; quantum: equal for k=0, l=2 (SymPy); equal for k=1, l=1 (SymPy); equal for k=1, l=2 (SymPy); equal for k=2, l=0 (SymPy); equal for k=2, l=1 (SymPy); equal for k=2, l=2 (SymPy); equal for k=3, l=0 (SymPy); equal for k=3, l=1 (SymPy); equal for k=3, l=2 (SymPy)",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
                      "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "4 − (k + 1) &lt; z1",
+                     "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                      "I"
                     ],
                     "lines": [],
@@ -1073,7 +1073,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
                      ""
                     ],
                     "rhs": [
@@ -1089,11 +1089,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "4 − (k + 1) &lt; z1",
+                     "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                      "I"
                     ],
                     "post": [
-                     "4 − (k + 1) &lt; z1",
+                     "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                      "I"
                     ],
                     "prog": "<b>skip</b>",
@@ -1112,7 +1112,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "4 − (k + 1) &lt; z1",
+                 "4 − (k + 1) &lt; z1 ∧ k + 1 ≤ 4",
                  "I"
                 ],
                 "post": [
@@ -1125,7 +1125,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "4 − <span class=\"sb\">(k + 1)</span> &lt; z1",
+                  "4 − <span class=\"sb\">(k + 1)</span> &lt; z1 ∧ <span class=\"sb\">k + 1</span> ≤ 4",
                   "I"
                  ],
                  "post": [
@@ -1245,7 +1245,7 @@
            "I"
           ],
           "rhs": [
-           "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+           "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
            "I"
           ],
           "lines": [],
@@ -1257,11 +1257,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+           "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ 0 ∧ 0 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+           "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
            "I"
           ],
           "prog": "k := 0",
@@ -1270,11 +1270,11 @@
           ],
           "marks": {
            "pre": [
-            "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+            "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ <span class=\"sb\">0</span> ∧ <span class=\"sb\">0</span> ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
             "I"
            ],
            "post": [
-            "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ <span class=\"sbx\">k</span> ∧ <span class=\"sbx\">k</span> ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+            "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ <span class=\"sbx\">k</span> ∧ <span class=\"sbx\">k</span> ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
             "I"
            ],
            "subst": "[<span class=\"sb\">0</span>/<span class=\"sbx\">k</span>]"
@@ -1287,11 +1287,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+           "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
            "I"
           ],
           "post": [
-           "2 − (l + 1) &lt; z2",
+           "2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
            "I"
           ],
           "prog": "<b>while</b> k &lt; 4 <b>do</b> <span class=\"sub\"><b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>; k := k + 1</span> <b>od</b>",
@@ -1311,11 +1311,11 @@
             "status": "rule",
             "note": "",
             "pre": [
-             "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+             "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
              "I"
             ],
             "post": [
-             "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ ¬(k &lt; 4)",
+             "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∧ ¬(k &lt; 4)",
              "I"
             ],
             "prog": "<b>while</b> k &lt; 4 <b>do</b> <span class=\"sub\"><b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>; k := k + 1</span> <b>od</b>",
@@ -1335,11 +1335,11 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ k &lt; 4",
+               "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∧ k &lt; 4",
                "I"
               ],
               "post": [
-               "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+               "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                "I"
               ],
               "prog": "<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>; k := k + 1",
@@ -1358,11 +1358,11 @@
                 "note": "classical: Z3; quantum: equal for k=0, l=0 (SymPy); equal for k=0, l=1 (SymPy); equal for k=1, l=0 (SymPy); equal for k=1, l=1 (SymPy); equal for k=2, l=0 (SymPy); equal for k=2, l=1 (SymPy); equal for k=3, l=0 (SymPy); equal for k=3, l=1 (SymPy)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ k &lt; 4",
+                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∧ k &lt; 4",
                  "I"
                 ],
                 "rhs": [
-                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                  "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "lines": [],
@@ -1375,7 +1375,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ k &lt; 4",
+                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∧ k &lt; 4",
                  ""
                 ],
                 "rhs": [
@@ -1391,11 +1391,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                  "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "post": [
-                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>",
@@ -1412,11 +1412,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
+                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
                    "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                   "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                    "I"
                   ],
                   "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]",
@@ -1431,11 +1431,11 @@
                     "note": "classical: Z3; quantum: equal for k=0, l=0 (SymPy); equal for k=0, l=1 (SymPy); equal for k=1, l=0 (SymPy)",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
                      "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]"
                     ],
                     "lines": [],
@@ -1448,7 +1448,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
                      ""
                     ],
                     "rhs": [
@@ -1464,11 +1464,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]"
                     ],
                     "post": [
-                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                      "I"
                     ],
                     "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]",
@@ -1485,11 +1485,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
+                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
                    "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                   "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                    "I"
                   ],
                   "prog": "<b>skip</b>",
@@ -1504,11 +1504,11 @@
                     "note": "classical: Z3; quantum: equal for k=1, l=1 (SymPy); equal for k=2, l=0 (SymPy); equal for k=2, l=1 (SymPy); equal for k=3, l=0 (SymPy); equal for k=3, l=1 (SymPy)",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
                      "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                      "I"
                     ],
                     "lines": [],
@@ -1521,7 +1521,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
                      ""
                     ],
                     "rhs": [
@@ -1537,11 +1537,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                      "I"
                     ],
                     "post": [
-                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                     "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                      "I"
                     ],
                     "prog": "<b>skip</b>",
@@ -1560,11 +1560,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k + 1 ∧ k + 1 ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                  "I"
                 ],
                 "post": [
-                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                  "I"
                 ],
                 "prog": "k := k + 1",
@@ -1573,11 +1573,11 @@
                 ],
                 "marks": {
                  "pre": [
-                  "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ <span class=\"sb\">k + 1</span> ∧ <span class=\"sb\">k + 1</span> ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                  "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ <span class=\"sb\">k + 1</span> ∧ <span class=\"sb\">k + 1</span> ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                   "I"
                  ],
                  "post": [
-                  "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ <span class=\"sbx\">k</span> ∧ <span class=\"sbx\">k</span> ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+                  "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ <span class=\"sbx\">k</span> ∧ <span class=\"sbx\">k</span> ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                   "I"
                  ],
                  "subst": "[<span class=\"sb\">k + 1</span>/<span class=\"sbx\">k</span>]"
@@ -1592,7 +1592,7 @@
               "status": "rule",
               "note": "",
               "pre": [
-               "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ k &lt; 4 ∧ 4 − k = z3",
+               "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∧ k &lt; 4 ∧ 4 − k = z3",
                "I"
               ],
               "post": [
@@ -1615,11 +1615,11 @@
                 "note": "classical: Z3; quantum: equal for k=0, l=0 (SymPy); equal for k=0, l=1 (SymPy); equal for k=1, l=0 (SymPy); equal for k=1, l=1 (SymPy); equal for k=2, l=0 (SymPy); equal for k=2, l=1 (SymPy); equal for k=3, l=0 (SymPy); equal for k=3, l=1 (SymPy)",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ k &lt; 4 ∧ 4 − k = z3",
+                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∧ k &lt; 4 ∧ 4 − k = z3",
                  "I"
                 ],
                 "rhs": [
-                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3",
+                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                  "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "lines": [],
@@ -1632,7 +1632,7 @@
                 "note": "different qubits: Z3",
                 "entail": true,
                 "lhs": [
-                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ k &lt; 4 ∧ 4 − k = z3",
+                 "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∧ k &lt; 4 ∧ 4 − k = z3",
                  ""
                 ],
                 "rhs": [
@@ -1648,11 +1648,11 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3",
+                 "(k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                  "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                 ],
                 "post": [
-                 "4 − (k + 1) &lt; z3",
+                 "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                  "I"
                 ],
                 "prog": "<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]] <b>else</b> <b>skip</b> <b>fi</b>",
@@ -1669,11 +1669,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
+                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
                    "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "4 − (k + 1) &lt; z3",
+                   "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                    "I"
                   ],
                   "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]",
@@ -1688,11 +1688,11 @@
                     "note": "classical: Z3; quantum: equal for k=0, l=0 (SymPy); equal for k=0, l=1 (SymPy); equal for k=1, l=0 (SymPy)",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
                      "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "4 − (k + 1) &lt; z3",
+                     "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]"
                     ],
                     "lines": [],
@@ -1705,7 +1705,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4) ∧ (k + 1)·2<sup>l + 1</sup> ≤ 4",
                      ""
                     ],
                     "rhs": [
@@ -1721,11 +1721,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "4 − (k + 1) &lt; z3",
+                     "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                      "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]"
                     ],
                     "post": [
-                     "4 − (k + 1) &lt; z3",
+                     "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                      "I"
                     ],
                     "prog": "<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]",
@@ -1742,11 +1742,11 @@
                   "status": "rule",
                   "note": "",
                   "pre": [
-                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
+                   "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
                    "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                   ],
                   "post": [
-                   "4 − (k + 1) &lt; z3",
+                   "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                    "I"
                   ],
                   "prog": "<b>skip</b>",
@@ -1758,14 +1758,14 @@
                     "id": "n60_ent",
                     "rule": "Conseq",
                     "status": "checked",
-                    "note": "classical: Z3; quantum: equal for k=0, l=2 (SymPy); equal for k=1, l=1 (SymPy); equal for k=1, l=2 (SymPy); equal for k=2, l=0 (SymPy); equal for k=2, l=1 (SymPy); equal for k=2, l=2 (SymPy); equal for k=3, l=0 (SymPy); equal for k=3, l=1 (SymPy); equal for k=3, l=2 (SymPy); equal for k=4, l=0 (SymPy); equal for k=4, l=1 (SymPy); equal for k=4, l=2 (SymPy)",
+                    "note": "classical: Z3; quantum: equal for k=0, l=2 (SymPy); equal for k=1, l=1 (SymPy); equal for k=1, l=2 (SymPy); equal for k=2, l=0 (SymPy); equal for k=2, l=1 (SymPy); equal for k=2, l=2 (SymPy); equal for k=3, l=0 (SymPy); equal for k=3, l=1 (SymPy); equal for k=3, l=2 (SymPy)",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
                      "(<b>if</b> (k + 1)·2<sup>l + 1</sup> ≤ 4 <b>then</b> <span class=\"sub\"><span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CNOT\">CNOT</span>[q[k·2<sup>l + 1</sup> + 2<sup>l</sup> − 1], q[k·2<sup>l + 1</sup> + 2<sup>l + 1</sup> − 1]]</span> <b>else</b> <span class=\"sub\">I</span>)"
                     ],
                     "rhs": [
-                     "4 − (k + 1) &lt; z3",
+                     "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                      "I"
                     ],
                     "lines": [],
@@ -1778,7 +1778,7 @@
                     "note": "different qubits: Z3",
                     "entail": true,
                     "lhs": [
-                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
+                     "((k + 1)·2<sup>l + 1</sup> ≤ 4 ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4 ∨ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4) ∧ 4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4) ∧ ¬((k + 1)·2<sup>l + 1</sup> ≤ 4)",
                      ""
                     ],
                     "rhs": [
@@ -1794,11 +1794,11 @@
                     "status": "rule",
                     "note": "",
                     "pre": [
-                     "4 − (k + 1) &lt; z3",
+                     "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                      "I"
                     ],
                     "post": [
-                     "4 − (k + 1) &lt; z3",
+                     "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                      "I"
                     ],
                     "prog": "<b>skip</b>",
@@ -1817,7 +1817,7 @@
                 "status": "rule",
                 "note": "",
                 "pre": [
-                 "4 − (k + 1) &lt; z3",
+                 "4 − (k + 1) &lt; z3 ∧ k + 1 ≤ 4",
                  "I"
                 ],
                 "post": [
@@ -1830,7 +1830,7 @@
                 ],
                 "marks": {
                  "pre": [
-                  "4 − <span class=\"sb\">(k + 1)</span> &lt; z3",
+                  "4 − <span class=\"sb\">(k + 1)</span> &lt; z3 ∧ <span class=\"sb\">k + 1</span> ≤ 4",
                   "I"
                  ],
                  "post": [
@@ -1850,7 +1850,7 @@
               "note": "classical: Z3; quantum: same predicate",
               "entail": true,
               "lhs": [
-               "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2",
+               "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
                "I"
               ],
               "rhs": [
@@ -1869,11 +1869,11 @@
             "note": "classical: Z3; quantum: same predicate",
             "entail": true,
             "lhs": [
-             "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ ¬(k &lt; 4)",
+             "0 ≤ l ∧ l &lt; 2 ∧ 0 ≤ k ∧ k ≤ 4 ∧ 2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2 ∧ ¬(k &lt; 4)",
              "I"
             ],
             "rhs": [
-             "2 − (l + 1) &lt; z2",
+             "2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
              "I"
             ],
             "lines": [],
@@ -1887,7 +1887,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "2 − (l + 1) &lt; z2",
+           "2 − (l + 1) &lt; z2 ∧ l + 1 ≤ 2",
            "I"
           ],
           "post": [
@@ -1900,7 +1900,7 @@
           ],
           "marks": {
            "pre": [
-            "2 − <span class=\"sb\">(l + 1)</span> &lt; z2",
+            "2 − <span class=\"sb\">(l + 1)</span> &lt; z2 ∧ <span class=\"sb\">l + 1</span> ≤ 2",
             "I"
            ],
            "post": [

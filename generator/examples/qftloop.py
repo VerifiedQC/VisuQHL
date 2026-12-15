@@ -16,7 +16,8 @@ The specification is Ying's segment P1 -> Q1 of the QFT proof (steps (25)-(26)),
 
 Run:  generator/.venv/bin/python generator/examples/qftloop.py [--variant loose-bound]
 
-With --variant loose-bound the user's invariant (and the declared range of l) starts at 0 instead of 1.
+With --variant loose-bound the user's invariant starts at 0 instead of 1. Both versions declare l in 0..3, so they
+differ in this one annotation.
 The circuit is unchanged, but the invariant no longer rules out l = 0, where the body's gate would be
 C(R_1)[q[1], q[1]]: Ying's Dist(q[l + 1], q[1]) fails and the derivation reports it with l = 0. With the
 flag that version is only printed. A normal run also writes it for the viewer, as qftloop-loose.
@@ -32,7 +33,7 @@ from qhlgen import (TRUE, Bin, Context, Display, Generator, Num, QName, Var, exp
                     loops, parse_program, payload, print_tree, summarize)
 
 variant = sys.argv[sys.argv.index('--variant') + 1] if '--variant' in sys.argv else 'ok'
-LO = 0 if variant == 'loose-bound' else 1  # lower bound of l in the invariant and in its declared range
+LO = 0 if variant == 'loose-bound' else 1  # lower bound of l in the invariant
 kron = sp.kronecker_product
 J = (Var('j1'), Var('j2'), Var('j3'))
 
@@ -74,10 +75,11 @@ def CR(l):
     return sp.diag(1, 1, 1, sp.exp(2 * sp.pi * sp.I / 2 ** l))
 
 
-def make_ctx(lo):
+def make_ctx():
+    """l is declared in 0..3 in both versions, so that they differ in the invariant alone."""
     return Context(
         qubits=['q[1]', 'q[2]', 'q[3]'],
-        cvars={'j1': 'bit', 'j2': 'bit', 'j3': 'bit', 'l': (lo, 3)},
+        cvars={'j1': 'bit', 'j2': 'bit', 'j3': 'bit', 'l': (0, 3)},
         gates={'CR': CR},
         meas={},
         preds=preds,
@@ -85,7 +87,7 @@ def make_ctx(lo):
     )
 
 
-ctx = make_ctx(LO)
+ctx = make_ctx()
 
 SOURCE = """l := 1;
 while l < 3 do
@@ -172,11 +174,11 @@ extra = {'states': states, 'types': types, 'evo': evo, 'probs': probs, 'statesNo
 out = os.path.join(os.path.dirname(__file__), '..', '..', 'app', 'proofs', 'qftloop.gen.js')
 export_js(out, 'qftloop', payload(gen, root, prog, SOURCE, 'QFT rotations on q[1] as a loop (our rewrite)', extra=extra))
 print('wrote', os.path.normpath(out))
-# The loose bound, for the viewer: same program, so the same qubit states; its own context, since the
-# declared range of l starts at 0 there.
+# The loose bound, for the viewer: same program and declared range, so the same qubit states; a fresh context
+# for its own run.
 LOOSE_KEY, LOOSE_LABEL = 'qftloop-loose', 'invariant bound too loose (Dist fails)'
 vprog = parse_program(SOURCE)
-vgen, vroot = derive(make_ctx(0), vprog, 0)
+vgen, vroot = derive(make_ctx(), vprog, 0)
 vextra = dict(extra, group='Ours', variantOf='qftloop', variantLabel=LOOSE_LABEL)
 export_js(os.path.join(os.path.dirname(out), f'{LOOSE_KEY}.gen.js'), LOOSE_KEY,
           payload(vgen, vroot, vprog, SOURCE, f'QFT rotations on q[1] as a loop: {LOOSE_LABEL}', extra=vextra))

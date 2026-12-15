@@ -377,7 +377,7 @@
            "<span class=\"nm\" data-def=\"Had\">H</span><sub>fam</sub>(c)"
           ],
           "rhs": [
-           "true",
+           "c + 1 ≤ 3",
            "H[q[c]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Had\">H</span><sub>fam</sub>(c + 1)</span>)H[q[c]]"
           ],
           "lines": [],
@@ -389,11 +389,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "c + 1 ≤ 3",
            "H[q[c]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Had\">H</span><sub>fam</sub>(c + 1)</span>)H[q[c]]"
           ],
           "post": [
-           "true",
+           "c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Had\">H</span><sub>fam</sub>(c + 1)"
           ],
           "prog": "H[q[c]]",
@@ -408,7 +408,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Had\">H</span><sub>fam</sub>(c + 1)"
           ],
           "post": [
@@ -421,7 +421,7 @@
           ],
           "marks": {
            "pre": [
-            "true",
+            "<span class=\"sb\">c + 1</span> ≤ 3",
             "<span class=\"nm\" data-def=\"Had\">H</span><sub>fam</sub>(<span class=\"sb\">c + 1</span>)"
            ],
            "post": [
@@ -464,7 +464,7 @@
            "I"
           ],
           "rhs": [
-           "3 ∸ (c + 1) &lt; z2",
+           "3 ∸ (c + 1) &lt; z2 ∧ c + 1 ≤ 3",
            "H[q[c]]<sup>†</sup>IH[q[c]]"
           ],
           "lines": [],
@@ -476,11 +476,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (c + 1) &lt; z2",
+           "3 ∸ (c + 1) &lt; z2 ∧ c + 1 ≤ 3",
            "H[q[c]]<sup>†</sup>IH[q[c]]"
           ],
           "post": [
-           "3 ∸ (c + 1) &lt; z2",
+           "3 ∸ (c + 1) &lt; z2 ∧ c + 1 ≤ 3",
            "I"
           ],
           "prog": "H[q[c]]",
@@ -495,7 +495,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "3 ∸ (c + 1) &lt; z2",
+           "3 ∸ (c + 1) &lt; z2 ∧ c + 1 ≤ 3",
            "I"
           ],
           "post": [
@@ -508,7 +508,7 @@
           ],
           "marks": {
            "pre": [
-            "3 ∸ <span class=\"sb\">(c + 1)</span> &lt; z2",
+            "3 ∸ <span class=\"sb\">(c + 1)</span> &lt; z2 ∧ <span class=\"sb\">c + 1</span> ≤ 3",
             "I"
            ],
            "post": [
@@ -661,7 +661,7 @@
            "<span class=\"nm\" data-def=\"Cl\">C</span><sub>fam</sub>(c)"
           ],
           "rhs": [
-           "true",
+           "c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Cl\">C</span><sub>fam</sub>(c + 1)</span>)<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]"
           ],
           "lines": [],
@@ -690,11 +690,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]<sup>†</sup>(<span class=\"sub\"><span class=\"nm\" data-def=\"Cl\">C</span><sub>fam</sub>(c + 1)</span>)<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]"
           ],
           "post": [
-           "true",
+           "c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Cl\">C</span><sub>fam</sub>(c + 1)"
           ],
           "prog": "<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]",
@@ -709,7 +709,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "true",
+           "c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"Cl\">C</span><sub>fam</sub>(c + 1)"
           ],
           "post": [
@@ -722,7 +722,7 @@
           ],
           "marks": {
            "pre": [
-            "true",
+            "<span class=\"sb\">c + 1</span> ≤ 3",
             "<span class=\"nm\" data-def=\"Cl\">C</span><sub>fam</sub>(<span class=\"sb\">c + 1</span>)"
            ],
            "post": [
@@ -765,7 +765,7 @@
            "I"
           ],
           "rhs": [
-           "2 ∸ (c + 1) &lt; z1",
+           "2 ∸ (c + 1) &lt; z1 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]"
           ],
           "lines": [],
@@ -794,11 +794,11 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "2 ∸ (c + 1) &lt; z1",
+           "2 ∸ (c + 1) &lt; z1 ∧ c + 1 ≤ 3",
            "<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]<sup>†</sup>I<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]"
           ],
           "post": [
-           "2 ∸ (c + 1) &lt; z1",
+           "2 ∸ (c + 1) &lt; z1 ∧ c + 1 ≤ 3",
            "I"
           ],
           "prog": "<span class=\"nm\" data-def=\"CZ\">CZ</span>[q[c], q[c + 1]]",
@@ -813,7 +813,7 @@
           "status": "rule",
           "note": "",
           "pre": [
-           "2 ∸ (c + 1) &lt; z1",
+           "2 ∸ (c + 1) &lt; z1 ∧ c + 1 ≤ 3",
            "I"
           ],
           "post": [
@@ -826,7 +826,7 @@
           ],
           "marks": {
            "pre": [
-            "2 ∸ <span class=\"sb\">(c + 1)</span> &lt; z1",
+            "2 ∸ <span class=\"sb\">(c + 1)</span> &lt; z1 ∧ <span class=\"sb\">c + 1</span> ≤ 3",
             "I"
            ],
            "post": [
